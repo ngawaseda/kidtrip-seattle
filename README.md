@@ -27,6 +27,8 @@ python scripts/00_smoke_check.py
 | Seattle reviews with text | `data/processed/seattle_review.parquet` (local) | training corpus |
 | Businesses, list entries, labels, forecasts | **Render Postgres** via `DATABASE_URL` | shared, small |
 
+Shared DB host: Render Postgres in Oregon (`*.oregon-postgres.render.com`, database `kidtrip_sea`). Paste the External Database URL into `.env` as `DATABASE_URL` (add `?sslmode=require` if missing). Never commit `.env`.
+
 Render free DBs are deleted after ~30 days; for a ~10-week project prefer a paid small plan or upgrade before day 30.
 
 ## Week 1 pipeline
