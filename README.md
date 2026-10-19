@@ -43,18 +43,28 @@ Render free DBs are deleted after ~30 days; for a ~10-week project prefer a paid
    python scripts/02_extract_seattle.py
    python scripts/04_push_businesses.py
    ```
-3. **Open data** — download GeoJSON/CSV into `data/raw/opendata/`, then load (see examples in `scripts/03_load_open_data.py`):
+3. **Open data (Track 1 P0)** — allowlisted sources in `data/allowlist/`; download + upsert:
    ```bash
-   python scripts/03_load_open_data.py data/raw/opendata/play_area.geojson --inspect
+   python scripts/06_validate_allowlist.py
+   python scripts/03_load_open_data.py --from-allowlist --download --dry-run
+   python scripts/03_load_open_data.py --from-allowlist --download
    ```
-4. **Agree** `docs/labels.md` and fill `docs/team-charter.md`.
-5. Track progress with `docs/FIRST_TASKS.md` and later fill `docs/data_summary.md`.
+   Or inspect a local file: `python scripts/03_load_open_data.py data/raw/opendata/play_area.geojson --inspect`
+4. **HTML allowlist scraper (skeleton)** — robots + rate limit + cache under `data/raw/scrapes/`:
+   ```bash
+   python scripts/05_scrape_allowlist.py --list
+   python scripts/05_scrape_allowlist.py --source-id visit_seattle_top10_family --dry-run
+   ```
+5. **Agree** `docs/labels.md` and fill `docs/team-charter.md`.
+6. Track progress with `docs/FIRST_TASKS.md` and `docs/data_summary.md`.
 
-### Catalog links
+### Catalog links (P0)
 
-- Seattle Parks Play Area: catalog.data.gov/dataset/seattle-parks-and-recreation-gis-map-layer-web-services-url-play-area-e568d
-- Park Features by PMAID: catalog.data.gov/dataset/park-features-by-pmaid
-- Seattle Public Libraries: data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::seattle-public-libraries-1
+- Seattle Parks Play Area: https://catalog.data.gov/dataset/play-area
+- Park Features by PMAID: https://catalog.data.gov/dataset/park-features-by-pmaid
+- Seattle Public Libraries: https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::seattle-public-libraries-1
+
+Full allowlist (official + blog seeds): `data/allowlist/seattle_kid_sources.yaml`.
 
 ## Week 1 done when
 
