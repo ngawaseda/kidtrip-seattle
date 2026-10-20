@@ -29,6 +29,15 @@ python scripts/00_smoke_check.py
 
 Shared DB host: Render Postgres in Oregon (`*.oregon-postgres.render.com`, database `kidtrip_sea`). Paste the External Database URL into `.env` as `DATABASE_URL` (add `?sslmode=require` if missing). Never commit `.env`.
 
+Pull a local copy of shared tables for IDE / DuckDB work (writes gitignored Parquet + CSV):
+
+```bash
+python scripts/07_pull_render_to_local.py
+# → data/processed/render_export/{source,list_entry,...}.parquet + manifest.json
+```
+
+Do **not** commit `data/processed/render_export/` (covered by `data/processed/**` in `.gitignore`).
+
 Render free DBs are deleted after ~30 days; for a ~10-week project prefer a paid small plan or upgrade before day 30.
 
 ## Week 1 pipeline

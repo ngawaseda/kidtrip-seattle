@@ -5,6 +5,7 @@ data/raw/**
 data/processed/**
 !data/processed/**/
 !data/processed/**/.gitkeep
+# Includes Render dumps: data/processed/render_export/ (scripts/07_pull_render_to_local.py)
 *.parquet
 *.json.gz
 *.duckdb
