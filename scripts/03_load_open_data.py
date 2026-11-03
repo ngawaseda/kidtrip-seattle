@@ -120,6 +120,7 @@ def main():
     load_env()
     import psycopg
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn, conn.cursor() as cur:
+        # conn.execute(Path("./scripts/03_create_tables.sql").read_text()) # uncomment if need to create tables
         cur.execute(
             """INSERT INTO source (source_id, name, url, kind) VALUES (%s, %s, %s, %s)
                ON CONFLICT (source_id) DO UPDATE SET name = EXCLUDED.name, url = EXCLUDED.url,
