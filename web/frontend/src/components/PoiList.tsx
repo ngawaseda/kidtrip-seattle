@@ -5,6 +5,7 @@ interface Props {
   pois: Poi[];
   totalFiltered: number;
   selected: Set<string>;
+  maxSelected: number;
   weather: WeatherPayload | null;
   onToggle: (id: string) => void;
   onSelectVisible: () => void;
@@ -15,11 +16,13 @@ export function PoiList({
   pois,
   totalFiltered,
   selected,
+  maxSelected,
   weather,
   onToggle,
   onSelectVisible,
   onClear,
 }: Props) {
+  const full = selected.size >= maxSelected;
   return (
     <section className="panel list">
       <div className="list-head">
@@ -32,13 +35,14 @@ export function PoiList({
         </h2>
         <div className="list-actions">
           <button type="button" onClick={onSelectVisible}>
-            Select visible
+            Select first {Math.min(maxSelected, pois.length)}
           </button>
           <button type="button" className="ghost" onClick={onClear}>
-            Clear ({selected.size})
+            Clear ({selected.size}/{maxSelected})
           </button>
         </div>
       </div>
+      {full && <p className="muted">Maximum of {maxSelected} places selected.</p>}
       <ul className="poi-ul">
         {pois.map((p) => {
           const dim = outdoorDimmed(p, weather);
@@ -48,6 +52,8 @@ export function PoiList({
                 <input
                   type="checkbox"
                   checked={selected.has(p.gmap_id)}
+                  disabled={full && !selected.has(p.gmap_id)}
+                  title={full && !selected.has(p.gmap_id) ? `Max ${maxSelected} places` : undefined}
                   onChange={() => onToggle(p.gmap_id)}
                 />
                 <span className="poi-main">

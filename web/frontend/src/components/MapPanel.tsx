@@ -40,16 +40,14 @@ function DirectionsLayer({ pois, mode }: { pois: Poi[]; mode: TransportMode }) {
       rendererRef.current.setMap(map);
     }
 
+    // Always start at Seattle Center (same as "Open in Google Maps").
     const req: google.maps.DirectionsRequest = {
-      origin:
-        pois.length === 1
-          ? SEATTLE_CENTER
-          : { lat: pois[0].lat, lng: pois[0].lon },
+      origin: SEATTLE_CENTER,
       destination: { lat: pois[pois.length - 1].lat, lng: pois[pois.length - 1].lon },
       travelMode: mode as google.maps.TravelMode,
     };
-    if (pois.length > 2) {
-      req.waypoints = pois.slice(1, -1).map((p) => ({
+    if (pois.length > 1) {
+      req.waypoints = pois.slice(0, -1).map((p) => ({
         location: { lat: p.lat, lng: p.lon },
         stopover: true,
       }));

@@ -1,0 +1,158 @@
+{
+  "A1_formulas": {
+    "heat": [
+      {
+        "T": 90,
+        "RH": 70,
+        "nws": 105,
+        "ours": 105.9,
+        "abs_err": 0.9
+      },
+      {
+        "T": 90,
+        "RH": 50,
+        "nws": 95,
+        "ours": 94.6,
+        "abs_err": 0.4
+      },
+      {
+        "T": 95,
+        "RH": 50,
+        "nws": 105,
+        "ours": 105.2,
+        "abs_err": 0.2
+      },
+      {
+        "T": 100,
+        "RH": 40,
+        "nws": 109,
+        "ours": 109.3,
+        "abs_err": 0.3
+      },
+      {
+        "T": 85,
+        "RH": 60,
+        "nws": 90,
+        "ours": 89.3,
+        "abs_err": 0.7
+      }
+    ],
+    "chill": [
+      {
+        "T": 30,
+        "wind": 15,
+        "nws": 19,
+        "ours": 19.0,
+        "abs_err": 0.0
+      },
+      {
+        "T": 20,
+        "wind": 10,
+        "nws": 9,
+        "ours": 8.9,
+        "abs_err": 0.1
+      },
+      {
+        "T": 40,
+        "wind": 10,
+        "nws": 34,
+        "ours": 33.6,
+        "abs_err": 0.4
+      },
+      {
+        "T": 10,
+        "wind": 20,
+        "nws": -9,
+        "ours": -8.9,
+        "abs_err": 0.1
+      },
+      {
+        "T": 0,
+        "wind": 15,
+        "nws": -19,
+        "ours": -19.4,
+        "abs_err": 0.4
+      }
+    ],
+    "max_abs_err_heat": 0.9000000000000057,
+    "max_abs_err_chill": 0.3999999999999986
+  },
+  "A2_rules": [
+    {
+      "scenario": "clear mild",
+      "expected_indoor": false,
+      "got_indoor": false,
+      "ok": true,
+      "heat_index": 65,
+      "wind_chill": 65
+    },
+    {
+      "scenario": "rain likely",
+      "expected_indoor": true,
+      "got_indoor": true,
+      "ok": true,
+      "heat_index": 50,
+      "wind_chill": 46.8
+    },
+    {
+      "scenario": "showers keyword only",
+      "expected_indoor": true,
+      "got_indoor": true,
+      "ok": true,
+      "heat_index": 55,
+      "wind_chill": 55
+    },
+    {
+      "scenario": "hot humid (HI>=90)",
+      "expected_indoor": true,
+      "got_indoor": true,
+      "ok": true,
+      "heat_index": 104.7,
+      "wind_chill": 92
+    },
+    {
+      "scenario": "hot dry (HI<90)",
+      "expected_indoor": false,
+      "got_indoor": false,
+      "ok": true,
+      "heat_index": 84.5,
+      "wind_chill": 88
+    },
+    {
+      "scenario": "bitter wind chill",
+      "expected_indoor": true,
+      "got_indoor": true,
+      "ok": true,
+      "heat_index": 22,
+      "wind_chill": 6.9
+    },
+    {
+      "scenario": "cold but calm",
+      "expected_indoor": false,
+      "got_indoor": false,
+      "ok": true,
+      "heat_index": 30,
+      "wind_chill": 30
+    }
+  ],
+  "A3_ranking": {
+    "n_pois": 4655,
+    "indoor_share_all": 0.731,
+    "indoor_share_top10_default": 0.6,
+    "indoor_share_top10_unsafe_weather": 1.0
+  },
+  "A4_api": {
+    "seattle": {
+      "first_ms": 96.2,
+      "warm_median_ms": 78.5,
+      "payload_mb": 1.65,
+      "n": 4655
+    },
+    "wa": {
+      "first_ms": 636.7,
+      "warm_median_ms": 554.9,
+      "payload_mb": 10.87,
+      "n": 32250
+    }
+  }
+}

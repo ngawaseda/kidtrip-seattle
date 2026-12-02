@@ -8,6 +8,8 @@ import { filterPois, sortForWeather } from "./lib/recommend";
 import type { Filters, Poi, TransportMode, WeatherPayload } from "./types";
 
 const LIST_CAP = 250;
+// Google Directions allows 25 stops (origin + destination + 23 waypoints); keep a safe cap.
+const MAX_SELECTED = 20;
 
 const defaultFilters: Filters = {
   scope: "seattle",
@@ -106,7 +108,7 @@ export default function App() {
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
-      else next.add(id);
+      else if (next.size < MAX_SELECTED) next.add(id);
       return next;
     });
   };
@@ -143,7 +145,10 @@ export default function App() {
               selected={selected}
               weather={weather}
               onToggle={toggle}
-              onSelectVisible={() => setSelected(new Set(visible.map((p) => p.gmap_id)))}
+              maxSelected={MAX_SELECTED}
+              onSelectVisible={() =>
+                setSelected(new Set(visible.slice(0, MAX_SELECTED).map((p) => p.gmap_id)))
+              }
               onClear={() => setSelected(new Set())}
             />
           )}

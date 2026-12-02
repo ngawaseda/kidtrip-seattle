@@ -1,8 +1,8 @@
 {
-  "n_kept": 31073,
-  "n_seattle": 4429,
-  "n_outside": 26644,
-  "n_excluded_adult": 3910,
+  "n_kept": 32250,
+  "n_seattle": 4655,
+  "n_outside": 27595,
+  "n_excluded_adult": 2733,
   "n_excluded_not_relevant_category": 0,
   "n_relevant_categories": 513,
   "n_skipped_no_coords": 0

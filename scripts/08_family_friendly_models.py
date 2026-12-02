@@ -62,7 +62,7 @@ from sklearn.svm import LinearSVC
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "processed" / "ml"
 sys.path.insert(0, str(ROOT / "scripts"))
-from relevant_filter import has_relevant_category  # noqa: E402
+from relevant_filter import business_path  # noqa: E402
 
 # --- category heuristics (align with docs/labels.md) ----------------------------
 KID_CATEGORY_SUBSTR = (
@@ -109,6 +109,25 @@ def category_hit(categories: list[str] | None, needles: tuple[str, ...]) -> bool
     return any(n in cats for n in needles)
 
 
+# Adult categories are matched on WORD BOUNDARIES (plain substring wrongly hit "Barber shop",
+# "Barbecue restaurant"), and "<food> bar" (Juice bar, Sushi bar, Espresso bar, Snack bar ...)
+# is a food counter, not an adult venue. Keep in sync with scripts/19_build_explorer_pois.py.
+FAMILY_BAR_RE = re.compile(
+    r"\b(juice|sushi|espresso|coffee|snack|salad|poke|salsa|oyster|smoothie|ice cream|yogurt|"
+    r"frozen yogurt|tea|boba|milk tea|milkshake|dessert|candy|chocolate|crepe|waffle|donut|bagel|"
+    r"taco|burrito|sandwich|noodle|ramen|soup|pizza|breakfast|brunch|raw|fruit|health|protein|"
+    r"cereal|cookie|pretzel)\s+bars?\b",
+    re.I,
+)
+ADULT_CATEGORY_RE = re.compile(
+    r"\b(" + "|".join(re.escape(n) for n in ADULT_CATEGORY_SUBSTR) + r")\b", re.I
+)
+
+
+def adult_category_hit(categories: list[str] | None) -> bool:
+    return any(ADULT_CATEGORY_RE.search(FAMILY_BAR_RE.sub(" ", c or "")) for c in (categories or []))
+
+
 def parse_jsonl_gz(path: Path):
     with gzip.open(path, "rt", encoding="utf-8") as f:
         for line in f:
@@ -127,20 +146,16 @@ def load_visit_seattle_venues() -> list[str]:
     ]
 
 
-def load_businesses(scope: str) -> pd.DataFrame:
-    """Load WA meta (Seattle split files) into a DataFrame."""
+def load_businesses(scope: str, relevant: bool = True) -> pd.DataFrame:
+    """Load WA meta (Seattle split files) into a DataFrame.
+
+    relevant=True reads the pre-filtered dataset (data/processed/relevant/, built by
+    scripts/23_build_relevant_dataset.py); False reads the full local extracts.
+    """
     rows = []
-    files = []
-    if scope == "seattle":
-        files = [ROOT / "data" / "processed" / "Seattle_WA.json.gz"]
-    else:
-        files = [
-            ROOT / "data" / "processed" / "Seattle_WA.json.gz",
-            ROOT / "data" / "processed" / "Outside_Seattle_WA.json.gz",
-        ]
+    names = ["Seattle_WA"] if scope == "seattle" else ["Seattle_WA", "Outside_Seattle_WA"]
+    files = [business_path(n, relevant) for n in names]
     for path in files:
-        if not path.exists():
-            raise SystemExit(f"Missing {path}; run scripts/06_split_wa_seattle_distance.py first")
         for rec in parse_jsonl_gz(path):
             rows.append({
                 "gmap_id": rec.get("gmap_id"),
@@ -274,7 +289,7 @@ def build_seed_labels(
         cats = row.category or []
         visit_matched = any(visit_name_match(name_n, vn) for vn in visit_norm)
         cat_pos = category_hit(cats, KID_CATEGORY_SUBSTR)
-        cat_neg = category_hit(cats, ADULT_CATEGORY_SUBSTR)
+        cat_neg = adult_category_hit(cats)
         n21 = gid in neg_21plus
 
         use_cat_neg = negatives in ("category", "both")
@@ -378,13 +393,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    biz = load_businesses(a.scope)
-    if a.all_categories:
-        print("category filter: OFF (all categories)")
-    else:
-        n0 = len(biz)
-        biz = biz[biz["category"].apply(has_relevant_category)].reset_index(drop=True)
-        print(f"category filter: kept {len(biz):,} / {n0:,} businesses with a relevant category")
+    biz = load_businesses(a.scope, relevant=not a.all_categories)
+    print("category filter: OFF (full extracts)" if a.all_categories
+          else "category filter: pre-filtered relevant dataset")
     visit_names = load_visit_seattle_venues()
     neg_21 = load_21plus_hard_negatives()
     if a.negatives in ("21plus", "both") and not neg_21:
@@ -419,7 +430,7 @@ def main() -> None:
         biz["lexicon_score"],
     )
     biz["lexicon_score"] = np.where(
-        biz["category"].apply(lambda c: category_hit(c, ADULT_CATEGORY_SUBSTR)),
+        biz["category"].apply(adult_category_hit),
         biz["lexicon_score"] - 0.5,
         biz["lexicon_score"],
     )

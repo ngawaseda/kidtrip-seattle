@@ -1,0 +1,9 @@
+{
+  "trainer": "18_classify_all_pois.py",
+  "relevant_only": true,
+  "tasks": [
+    "age_group",
+    "exposure",
+    "seasonality"
+  ]
+}

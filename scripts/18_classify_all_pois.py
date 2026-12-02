@@ -16,7 +16,10 @@ Outputs under data/processed/ml/:
   poi_label_predictions.csv.gz
   poi_label_predictions_summary.json
   poi_label_predictions_report.md
-  models/{exposure,age_group,seasonality}.joblib
+  models/{exposure,age_group,seasonality}.joblib + models/manifest.json
+
+Reads the pre-filtered dataset in data/processed/relevant/ (built once by
+scripts/23_build_relevant_dataset.py); no category filtering happens here.
 """
 from __future__ import annotations
 
@@ -40,7 +43,7 @@ from sklearn.pipeline import Pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from relevant_filter import filter_seed_frame, has_relevant_category  # noqa: E402
+from relevant_filter import BUSINESS_NAMES, business_path, seed_path  # noqa: E402
 from label_rules import (  # noqa: E402
     age_bands_from_text,
     age_label_from_bands,
@@ -62,6 +65,13 @@ SEED_FILES = [
     ("seed_age_play_equipment.csv", "play_equipment"),
 ]
 
+# Models written here are ONLY produced by this script. scripts/14 (CV experiments) writes to
+# models/label_seed/ so the two can never overwrite each other. manifest.json records which
+# script / data universe produced the files; a mismatch forces a retrain instead of silently
+# loading a mixture.
+MODEL_TRAINER = "18_classify_all_pois.py"
+MANIFEST = MODELS / "manifest.json"
+
 
 def load_category_rules() -> list[dict]:
     path = OUT / "category_label_defaults.json"
@@ -79,11 +89,11 @@ def match_category_rule(cats: list[str], rules: list[dict]) -> dict | None:
     return None
 
 
-def load_seed_overrides() -> dict[str, dict]:
+def load_seed_overrides(relevant: bool = True) -> dict[str, dict]:
     """gmap_id → {exposure, age_group, seasonality, origin}."""
     out: dict[str, dict] = {}
     for name, origin in SEED_FILES:
-        path = OUT / name
+        path = seed_path(name, relevant)
         if not path.exists():
             continue
         with path.open(encoding="utf-8") as f:
@@ -110,10 +120,11 @@ def load_seed_overrides() -> dict[str, dict]:
     return out
 
 
-def load_seeds_for_training() -> pd.DataFrame:
+def load_seeds_for_training(relevant: bool = True) -> pd.DataFrame:
+    """Seed rows; relevant=True reads the pre-filtered copies (data/processed/relevant/)."""
     frames = []
     for name, src in SEED_FILES:
-        path = OUT / name
+        path = seed_path(name, relevant)
         if not path.exists():
             continue
         df = pd.read_csv(path)
@@ -163,6 +174,17 @@ def train_model(texts: list[str], labels: list[str], task: str) -> tuple[Pipelin
     return pipe, meta
 
 
+def models_are_current(paths: dict[str, Path], category_filter: bool) -> bool:
+    """True only if every model exists AND was written by this script for the same data universe."""
+    if not all(p.exists() for p in paths.values()) or not MANIFEST.exists():
+        return False
+    try:
+        m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return False
+    return m.get("trainer") == MODEL_TRAINER and m.get("relevant_only") == category_filter
+
+
 def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipeline]:
     MODELS.mkdir(parents=True, exist_ok=True)
     paths = {
@@ -170,26 +192,21 @@ def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipe
         "age_group": MODELS / "age_group.joblib",
         "seasonality": MODELS / "seasonality.joblib",
     }
-    need = retrain or not all(p.exists() for p in paths.values())
+    need = retrain or not models_are_current(paths, category_filter)
     metrics_path = OUT / "all_poi_model_metrics.json"
     if not need:
         print("loading existing models …")
         return {k: joblib.load(p) for k, p in paths.items()}
 
+    if not retrain:
+        print("models missing or not produced by this script / data universe → retraining")
     print("training models from seed labels …")
-    seeds = load_seeds_for_training()
-    if category_filter:
-        n_before = len(seeds)
-        seeds = filter_seed_frame(seeds).reset_index(drop=True)
-        print(f"  relevant-category filter: {len(seeds)} / {n_before} seed rows kept")
+    # category_filter=True -> pre-filtered seeds + business files (data/processed/relevant/)
+    seeds = load_seeds_for_training(relevant=category_filter)
+    print(f"  seed rows: {len(seeds)} (relevant-only={category_filter})")
     # enrich with GL name+category when matched
     gl_index = {}
-    for gz in (
-        ROOT / "data" / "processed" / "Seattle_WA.json.gz",
-        ROOT / "data" / "processed" / "Outside_Seattle_WA.json.gz",
-    ):
-        if not gz.exists():
-            continue
+    for gz in (business_path(n, category_filter) for n in BUSINESS_NAMES):
         with gzip.open(gz, "rt", encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
@@ -225,21 +242,25 @@ def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipe
         print(f"    macro_f1={meta.get('macro_f1')} cv={meta.get('cv')}")
 
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    MANIFEST.write_text(
+        json.dumps({"trainer": MODEL_TRAINER, "relevant_only": category_filter,
+                    "tasks": sorted(models)}, indent=2),
+        encoding="utf-8",
+    )
     return models
 
 
 def iter_pois(scope: str, category_filter: bool = True):
+    """Yield POIs. category_filter=True reads the pre-filtered files (no per-row filtering)."""
     files = []
     if scope in ("all", "seattle"):
-        files.append(("seattle", ROOT / "data" / "processed" / "Seattle_WA.json.gz"))
+        files.append(("seattle", business_path("Seattle_WA", category_filter)))
     if scope in ("all", "outside"):
-        files.append(("outside", ROOT / "data" / "processed" / "Outside_Seattle_WA.json.gz"))
+        files.append(("outside", business_path("Outside_Seattle_WA", category_filter)))
     for region, path in files:
         with gzip.open(path, "rt", encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
-                if category_filter and not has_relevant_category(r.get("category") or []):
-                    continue
                 r["_region"] = region
                 yield r
 
@@ -278,15 +299,15 @@ def main() -> None:
     ap.add_argument("--retrain", action="store_true")
     ap.add_argument("--batch-size", type=int, default=5000)
     ap.add_argument("--all-categories", action="store_true",
-                    help="disable the relevant-category filter (default: only POIs with a "
-                         "category in data/processed/explorer/relevant_categories.tsv)")
+                    help="use the FULL local extracts + unfiltered seeds instead of the pre-filtered "
+                         "data/processed/relevant/ dataset (built by scripts/23_build_relevant_dataset.py)")
     a = ap.parse_args()
     cat_filter = not a.all_categories
 
     t0 = time.time()
     models = ensure_models(a.retrain, cat_filter)
     rules = load_category_rules()
-    overrides = load_seed_overrides()
+    overrides = load_seed_overrides(relevant=cat_filter)
     print(f"seed overrides: {len(overrides)}")
 
     # First pass: collect rows + texts for batch predict

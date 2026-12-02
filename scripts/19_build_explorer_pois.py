@@ -11,28 +11,60 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from relevant_filter import BUSINESS_NAMES, business_path  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "processed" / "explorer"
 ML = ROOT / "data" / "processed" / "ml"
 
-ADULT_CATEGORY_SUBSTR = (
-    "bar", "pub", "night club", "nightclub", "cocktail", "wine bar",
-    "liquor store", "beer store", "hookah", "strip club", "adult entertainment",
-    "casino", "cannabis", "marijuana", "vape", "tobacco", "brewery", "distillery",
-    "wine store", "beer garden",
+# Adult-only category terms, matched on WORD BOUNDARIES within a single category string
+# (plain substring matching wrongly flagged "Barbecue", "Public ..." etc.).
+ADULT_CATEGORY_RE = re.compile(
+    r"\b(bar|pub|gastropub|night ?club|cocktail|liquor store|beer store|hookah|strip club|"
+    r"adult entertainment|casino|cannabis|marijuana|vape|tobacco|brewery|distillery|"
+    r"wine store|beer garden)\b",
+    re.I,
+)
+
+
+# "<food/drink> bar" is a food counter, not an adult venue: Juice bar, Sushi bar, Espresso bar,
+# Snack bar, Poke bar, Oyster bar ... The leading food word is the main keyword, so these
+# phrases are blanked out before the adult regex runs. Plain "Bar", "Wine bar", "Sports bar",
+# "Cocktail bar" etc. are NOT listed here and stay adult-only.
+FAMILY_BAR_RE = re.compile(
+    r"\b(juice|sushi|espresso|coffee|snack|salad|poke|salsa|oyster|smoothie|ice cream|yogurt|"
+    r"frozen yogurt|tea|boba|milk tea|milkshake|dessert|candy|chocolate|crepe|waffle|donut|bagel|"
+    r"taco|burrito|sandwich|noodle|ramen|soup|pizza|breakfast|brunch|raw|fruit|health|protein|"
+    r"cereal|cookie|pretzel)\s+bars?\b",
+    re.I,
+)
+
+
+def adult_category_hit(cat: str) -> bool:
+    """True if a single category string is an adult-only category (word-boundary match)."""
+    return bool(ADULT_CATEGORY_RE.search(FAMILY_BAR_RE.sub(" ", cat)))
+
+
+# Name cues for adult-only venues whose Google category is generic (e.g. a winery listed only as
+# "Tourist attraction"). "bar" is NOT used on names: "Bar-B-Que", "Barbecue" would match.
+ADULT_NAME_RE = re.compile(
+    r"\b(winery|wineries|wine|wines|cellars?|wine tasting|brewing|brewhouse|brewery|brewpub|taproom|"
+    r"tap house|distillery|ciderworks|cideries|cidery|cannabis|dispensary|marijuana|tavern|saloon|night ?club|strip club|"
+    r"casino|vape|smoke shop|hookah|public house|speakeasy)\b",
+    re.I,
 )
 
 
 def load_coords() -> dict[str, dict]:
     out: dict[str, dict] = {}
-    for path in (
-        ROOT / "data" / "processed" / "Seattle_WA.json.gz",
-        ROOT / "data" / "processed" / "Outside_Seattle_WA.json.gz",
-    ):
+    for path in (business_path(n) for n in BUSINESS_NAMES):  # pre-filtered relevant dataset
         with gzip.open(path, "rt", encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
@@ -76,11 +108,36 @@ def theme_from_cats(cats: list[str], rules: list[dict]) -> str:
 
 
 def is_adult_category(cats: list[str] | str) -> bool:
+    """True if ANY category looks adult-only (used for the legacy/loose check)."""
     if isinstance(cats, str):
-        text = cats.lower()
-    else:
-        text = " ".join(cats).lower()
-    return any(a in text for a in ADULT_CATEGORY_SUBSTR)
+        cats = [c for c in cats.split(";") if c]
+    return any(adult_category_hit(c) for c in cats)
+
+
+def is_adult_poi(cats: list[str], core: set[str], name: str = "") -> bool:
+    """Adult-only decision for a POI.
+
+    * primary (first) category is adult -> adult;
+    * otherwise adult only when it has an adult category AND no core family/leisure category,
+      so e.g. the Space Needle (observation deck + wine bar) stays but a "Restaurant, Bar" is dropped.
+    """
+    if name and ADULT_NAME_RE.search(name):
+        return True
+    if not cats:
+        return False
+    if adult_category_hit(cats[0]):
+        return True
+    if is_adult_category(cats) and not any(c in core for c in cats):
+        return True
+    return False
+
+
+def load_core_categories() -> set[str]:
+    path = OUT / "relevant_categories.tsv"
+    if not path.exists():
+        return set()
+    df = pd.read_csv(path, sep="\t")
+    return set(df.loc[df["tier"] == "core", "category"].astype(str))
 
 
 def load_relevant_categories() -> set[str]:
@@ -161,6 +218,7 @@ def main() -> None:
 
     cat_group = load_category_groups()
     relevant = load_relevant_categories()
+    core_cats = load_core_categories()
     print(f"relevant categories (core+dining): {len(relevant)}")
 
     rows = []
@@ -178,23 +236,7 @@ def main() -> None:
         )
         cats = [x for x in cats if x]
 
-        adult = False
-        if gid in adult_ids:
-            adult = True
-        elif is_adult_category(cats):
-            adult = True
-        else:
-            seed = getattr(r, "seed_label", None)
-            pred_bin = getattr(r, "sup_logit_pred", None)
-            try:
-                if seed is not None and not (isinstance(seed, float) and pd.isna(seed)):
-                    if int(seed) == 0:
-                        adult = True
-                elif pred_bin is not None and not (isinstance(pred_bin, float) and pd.isna(pred_bin)):
-                    if int(pred_bin) == 0 and is_adult_category(str(getattr(r, "categories", "") or "")):
-                        adult = True
-            except (TypeError, ValueError):
-                pass
+        adult = gid in adult_ids or is_adult_poi(cats, core_cats, str(r.name or ""))
 
         if adult:
             n_adult += 1

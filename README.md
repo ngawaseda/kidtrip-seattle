@@ -59,15 +59,23 @@ forecast.
 | 4 | **Family-friendly scoring & adult filter.** Unsupervised + supervised family scores; city/state 21+ lists cleaned into hard negatives | `08_family_friendly_models.py`, `09_clean_21plus_negatives.py` | `ml/predictions.csv`, `ml/seed_negatives_21plus.csv`, `ml/report.md` |
 | 5 | **Label rules & classifiers.** Category → default labels; TF-IDF + LogisticRegression for exposure / age / theme; seasonality rules; accessibility from Google `MISC` + list text | `label_rules.py`, `13_build_category_defaults.py`, `14_train_label_classifiers.py`, `15_assign_seasonality.py`, `16_accessibility_from_misc.py`, `17_export_venue_labels.py` | `ml/category_label_defaults.csv`, `ml/models/*.joblib`, `ml/venue_{seasonality,accessibility}.csv`, `ml/venue_labels_export.csv` |
 | 6 | **Classify all POIs** (Seattle + Outside). Priority: seed override → category default → ML model → keyword rule | `18_classify_all_pois.py` | `ml/poi_label_predictions.{parquet,csv.gz}`, `ml/poi_label_predictions_report.md` |
-| 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining); cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (4,429), `explorer/pois_wa.json` (31,073), `explorer/category_groups.tsv` |
+| 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining); cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (~4.5K), `explorer/pois_wa.json` (~31K), `explorer/category_groups.tsv` |
 | 8 | **Web app** | `web/` | – |
+| 9 | **Evaluation.** Label-source comparison on curated seeds, landmark and adult-leakage audits; weather-formula checks vs NWS charts, ranking effect, API latency | `21_evaluate_labels.py`, `22_evaluate_app.py` | `ml/label_eval.{json,md}`, `ml/app_eval.{json,md}` |
 
 Scripts are numbered in run order; each docstring lists its inputs and outputs.
 
-**Relevant-category filter.** Stages 4–6 (`08`, `14`, `18`) fit and score models only on POIs with
-at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
-all dining; ~34.9k of 120.6k WA businesses), via `scripts/relevant_filter.py`. Pass
-`--all-categories` to `08` / `18` to model everything. Before/after metrics:
+**Relevant-category filter (applied once).** `scripts/23_build_relevant_dataset.py` keeps only POIs
+with at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
+all dining; ~34.9k of 120.6k WA businesses) and writes the result to `data/processed/relevant/`
+(`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered `seed_*.csv`). Only that filtered
+dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read it directly — retraining never
+re-filters. Re-run `23` only if `relevant_categories.tsv` or the full extracts change (the full
+extracts stay local). Pass `--all-categories` to `08` / `18` to use the full local extracts instead.
+
+**Models.** `18_classify_all_pois.py` owns `ml/models/{exposure,age_group,seasonality}.joblib` (+
+`manifest.json`; a mismatching manifest forces a retrain). `14_train_label_classifiers.py` writes its
+CV-experiment models to `ml/models/label_seed/`, so the two never overwrite each other. Before/after metrics:
 `data/processed/ml/comparison_before_after_category_filter.md`.
 
 ### Label scheme
@@ -140,6 +148,7 @@ python scripts/10_curate_seattleattractions_labels.py
 python scripts/11_scrape_seed_list_pages.py
 python scripts/12_ingest_play_equipment_ages.py
 python scripts/13_build_category_defaults.py
+python scripts/23_build_relevant_dataset.py   # filter once -> data/processed/relevant/
 python scripts/14_train_label_classifiers.py
 python scripts/15_assign_seasonality.py
 python scripts/16_accessibility_from_misc.py
@@ -157,7 +166,9 @@ python scripts/19_build_explorer_pois.py
 |---|---|---|
 | Raw Google Local dumps (GB) | `data/raw/google_local/` | no — `01_download_google_local.sh` |
 | Seattle review text corpus (~210 MB) | `data/processed/seattle_review.parquet` | no — GitHub 100 MB limit; rebuild with `02_extract_seattle.py` |
-| Seattle / Outside WA business metadata | `data/processed/*_WA.json.gz`, `seattle_business.parquet` | yes |
+| Relevant-category business metadata + seeds (filtered once) | `data/processed/relevant/` | yes |
+| Full Seattle / Outside WA business extracts (unfiltered) | `data/processed/*_WA.json.gz` | no — rebuild with `06_split_wa_seattle_distance.py` |
+| Seattle business table | `data/processed/seattle_business.parquet` | yes |
 | Open data, 21+ lists, scraped list pages | `data/raw/opendata/`, `data/raw/21plus_*.csv`, `data/raw/scrapes/` | yes |
 | Seeds, models, predictions, reports | `data/processed/ml/` | yes |
 | Explorer dataset + category groups | `data/processed/explorer/` | yes |
@@ -194,6 +205,33 @@ web/           FastAPI app + React frontend
 - **National Weather Service** (api.weather.gov) — hourly forecast.
 
 The Google Local data is for academic use under its original terms; keep this repository private.
+
+## Results at a glance
+
+Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) (source:
+`team162report.tex`). Headline findings (details and caveats in the report, Sec. 5–6):
+
+- **Catalogue:** ~31K family-relevant POIs (~4.5K in Seattle) after the relevant-category and
+  adult-only filters; 9 category groups.
+- **Labels:** a cascade of seeds → category defaults → TF-IDF + logistic regression → keywords reaches
+  macro-F1 ≈ 0.85 for exposure and ≈ 0.51 for seasonality on curated seeds, but only ≈ 0.4 for age
+  group (preschool / children have ≤ 23 seeds). ~78% of POIs inherit a category default.
+- **Adult filter:** plain substring matching silently removed family attractions (e.g. the Space
+  Needle via a secondary *Wine bar* category); word-boundary matching + primary-category logic fixes it.
+- **Weather rules:** heat-index and wind-chill formulas match NWS charts within 1 °F; unsafe weather
+  moves indoor POIs to the top of the list.
+- **Limitations:** small gold set, no human audit or user study, accessibility data only for Seattle.
+
+Reproduce the numbers with `python scripts/21_evaluate_labels.py` and `python scripts/22_evaluate_app.py`.
+
+## Course submission (`team162final.zip`)
+
+`bash scripts/package_final.sh` builds the archive required by the course (needs `web/frontend/dist`
+built and `docs/report/team162report.pdf`): `README.txt` (user guide: description, installation,
+execution, optional demo-video URL), `DOC/` (report PDF; add `team162poster.pdf` at
+`docs/report/team162poster.pdf` first) and `CODE/` (scripts, web app with prebuilt frontend, DB
+schema, and only the data needed to run the demo and the evaluation). `README.txt` is the concise
+user guide; this file is the full project description.
 
 ## Team rules & status
 

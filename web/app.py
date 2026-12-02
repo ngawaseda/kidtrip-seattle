@@ -135,6 +135,15 @@ def pois(scope: str = Query("seattle", pattern="^(seattle|wa)$")):
     return {"scope": scope, "n": len(data), "pois": data}
 
 
+def to_fahrenheit(value, unit):
+    """NWS periods report temperature in `temperatureUnit` ("F" or "C"); the UI expects °F."""
+    if value is None:
+        return None
+    if str(unit or "F").upper() == "C":
+        return round(value * 9 / 5 + 32, 1)
+    return value
+
+
 @app.get("/api/weather")
 async def weather(
     lat: float = Query(SEATTLE_LAT),
@@ -157,9 +166,7 @@ async def weather(
         raise HTTPException(502, "NWS returned no hourly periods")
 
     cur = periods[0]
-    temp_f = cur.get("temperature")
-    if cur.get("temperatureUnit") == "C" and temp_f is not None:
-        temp_f = temp_f * 9 / 5 + 32
+    temp_f = to_fahrenheit(cur.get("temperature"), cur.get("temperatureUnit"))
     precip = cur.get("probabilityOfPrecipitation", {}) or {}
     precip_prob = precip.get("value")
     wind_raw = cur.get("windSpeed") or ""
@@ -177,7 +184,7 @@ async def weather(
     for p in periods[:12]:
         upcoming.append({
             "startTime": p.get("startTime"),
-            "temperature_f": p.get("temperature"),
+            "temperature_f": to_fahrenheit(p.get("temperature"), p.get("temperatureUnit")),
             "precip_prob": (p.get("probabilityOfPrecipitation") or {}).get("value"),
             "short_forecast": p.get("shortForecast"),
         })

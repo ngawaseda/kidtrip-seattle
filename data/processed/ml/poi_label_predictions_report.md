@@ -1,6 +1,6 @@
 # All-POI label classification
 
-- scope: `all` · n=34,983 · 5.3s
+- scope: `all` · n=34,983 · 2.6s
 
 ## Label counts
 
