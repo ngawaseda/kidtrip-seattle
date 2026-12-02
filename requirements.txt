@@ -3,6 +3,8 @@ duckdb>=1.0
 pyarrow>=15
 psycopg[binary]>=3.1
 requests>=2.31
+pyyaml>=6
+beautifulsoup4>=4.12
 
 scikit-learn>=1.4
 pandas>=2.0

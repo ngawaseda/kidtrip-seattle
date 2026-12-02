@@ -104,6 +104,38 @@ Full mapping: `data/processed/explorer/category_groups.tsv`.
 - **Secrets** — `GOOGLE_MAPS_API_KEY` lives only in the git-ignored `.env`, is served to the
   browser through `/api/config`, and must be restricted (APIs + HTTP referrers) in Google Cloud.
 
+1. **Schema** — create Render Postgres, then:
+   ```bash
+   psql "$DATABASE_URL" -f db/schema.sql
+   ```
+2. **Google Local (WA)** — download, extract Seattle, push businesses:
+   ```bash
+   bash scripts/01_download_google_local.sh
+   python scripts/02_extract_seattle.py
+   python scripts/04_push_businesses.py
+   ```
+3. **Open data (Track 1 P0)** — allowlisted sources in `data/allowlist/`; download + upsert:
+   ```bash
+   python scripts/06_validate_allowlist.py
+   python scripts/03_load_open_data.py --from-allowlist --download --dry-run
+   python scripts/03_load_open_data.py --from-allowlist --download
+   ```
+   Or inspect a local file: `python scripts/03_load_open_data.py data/raw/opendata/play_area.geojson --inspect`
+4. **HTML allowlist scraper (skeleton)** — robots + rate limit + cache under `data/raw/scrapes/`:
+   ```bash
+   python scripts/05_scrape_allowlist.py --list
+   python scripts/05_scrape_allowlist.py --source-id visit_seattle_top10_family --dry-run
+   ```
+5. **Agree** `docs/labels.md` and fill `docs/team-charter.md`.
+6. Track progress with `docs/FIRST_TASKS.md` and `docs/data_summary.md`.
+
+### Catalog links (P0)
+
+- Seattle Parks Play Area: https://catalog.data.gov/dataset/play-area
+- Park Features by PMAID: https://catalog.data.gov/dataset/park-features-by-pmaid
+- Seattle Public Libraries: https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::seattle-public-libraries-1
+
+Full allowlist (official + blog seeds): `data/allowlist/seattle_kid_sources.yaml`.
 Run and deploy instructions: [`web/README.md`](web/README.md). Quick version:
 
 ```bash

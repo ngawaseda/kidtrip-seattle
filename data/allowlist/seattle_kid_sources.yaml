@@ -1,0 +1,346 @@
+# KidTrip Seattle — Track 1 allowlisted sources (seed lists only).
+# Scrape / download ONLY ids listed here. Verified HTTP 200 on 2026-10-20 unless noted.
+# Add new rows via data/allowlist/README.md; run scripts/06_validate_allowlist.py.
+
+sources:
+  # --- P0 open data (Week 1) ---
+  - id: seattle_parks_play_area
+    kind: open_data
+    name: Seattle Parks Play Area
+    url: https://catalog.data.gov/dataset/play-area
+    download_url: https://data-seattlecitygis.opendata.arcgis.com/api/download/v1/items/fd066ef7ac434c6789cfa94d6e738129/geojson?layers=0
+    notes: "GeoJSON play areas; README legacy catalog slug 404s — use this catalog page. Name field PROPNAME, key OBJECTID."
+    priority: P0
+    scrape_method: download
+    local_file: data/raw/opendata/play_area.geojson
+    name_field: PROPNAME
+    key_field: OBJECTID
+    address_field: ADDRESS
+    lat_field: LATITUDE
+    lon_field: LONGITUDE
+    label: play area
+
+  - id: seattle_park_features_pmaid
+    kind: open_data
+    name: Park Features by PMAID
+    url: https://catalog.data.gov/dataset/park-features-by-pmaid
+    download_url: https://cos-data.seattle.gov/api/views/xrnu-8eiq/rows.csv?accessType=DOWNLOAD
+    notes: "CSV of feature desc + PMAID (no lat/lon). Composite source_key PMAID:ServiceLayerID:desc; join geo later via PMAID."
+    priority: P0
+    scrape_method: download
+    local_file: data/raw/opendata/park_features_by_pmaid.csv
+    name_field: feature desc
+    key_field: Service Layer ID
+    label: park feature
+
+  - id: spl_branches
+    kind: open_data
+    name: Seattle Public Library branches
+    url: https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::seattle-public-libraries-1
+    download_url: https://data-seattlecitygis.opendata.arcgis.com/api/download/v1/items/1f1acee596164245968375e9a456e07c/geojson?layers=0
+    notes: "Branch points; University branch omitted while renovating. Name NAME, address ADDRESS."
+    priority: P0
+    scrape_method: download
+    local_file: data/raw/opendata/libraries.geojson
+    name_field: NAME
+    key_field: OBJECTID
+    address_field: ADDRESS
+    label: library
+
+  # --- P1 official (Visit Seattle / city / institutions) ---
+  - id: visit_seattle_families_hub
+    kind: official
+    name: Visit Seattle — Families hub
+    url: https://visitseattle.org/things-to-do/families/
+    notes: Index of family guides; start here for official tourism lists.
+    priority: P1
+    scrape_method: html
+
+  - id: visit_seattle_top10_family
+    kind: official
+    name: Visit Seattle — Top 10 family-friendly activities
+    url: https://visitseattle.org/things-to-do/families/seattles-top-10-family-friendly-activities/
+    notes: Curated attractions (Seattle Center, museums, aquarium, zoo mentions).
+    priority: P1
+    scrape_method: html
+
+  - id: visit_seattle_playgrounds
+    kind: official
+    name: Visit Seattle — Kids playgrounds and parks
+    url: https://visitseattle.org/things-to-do/families/seattle-kids-playgrounds-parks/
+    notes: Named playgrounds with nearby attractions.
+    priority: P1
+    scrape_method: html
+
+  - id: visit_seattle_family_friendly
+    kind: official
+    name: Visit Seattle — Family-friendly Seattle by age
+    url: https://visitseattle.org/things-to-do/families/family-friendly-seattle/
+    notes: Toddler / kid / teen sections with venue names.
+    priority: P1
+    scrape_method: html
+
+  - id: visit_seattle_indoor_attractions
+    kind: official
+    name: Visit Seattle — Indoor attractions and kid menus
+    url: https://visitseattle.org/things-to-do/families/family-friendly-seattle-indoor-attractions-kid-menus/
+    notes: Rainy-day indoor venues; facts only.
+    priority: P1
+    scrape_method: html
+
+  - id: visit_seattle_family_fun_press
+    kind: official
+    name: Visit Seattle — Family fun press kit
+    url: https://visitseattle.org/press/press-kit/family-fun-in-seattle/
+    notes: Address-rich blurb list (museum, aquarium, zoo, science center).
+    priority: P1
+    scrape_method: html
+
+  - id: seattle_gov_parks_find
+    kind: official
+    name: Seattle Parks — Find parks / facilities
+    url: https://www.seattle.gov/parks/find
+    notes: Official finder landing; prefer open-data layers for bulk POIs.
+    priority: P1
+    scrape_method: manual
+
+  - id: seattle_gov_parks_recreation
+    kind: official
+    name: Seattle Parks — Recreation programs
+    url: https://www.seattle.gov/parks/recreation
+    notes: Program hub (pools, classes); use as seed URLs, not full crawl.
+    priority: P1
+    scrape_method: manual
+
+  - id: seattle_gov_community_centers
+    kind: official
+    name: Seattle Parks — Community centers finder
+    url: https://www.seattle.gov/parks/find/centers
+    notes: Community center list page.
+    priority: P1
+    scrape_method: html
+
+  - id: spl_hours_locations
+    kind: official
+    name: Seattle Public Library — Hours and locations
+    url: https://www.spl.org/hours-and-locations
+    notes: Human-readable branch list; prefer spl_branches GeoJSON for coords.
+    priority: P1
+    scrape_method: html
+
+  - id: seattle_center_museums
+    kind: official
+    name: Seattle Center — Museums
+    url: https://www.seattlecenter.com/explore/museums
+    notes: Campus museum list (science center, children's museum, MoPOP, etc.).
+    priority: P1
+    scrape_method: html
+
+  - id: seattle_center_attractions
+    kind: official
+    name: Seattle Center — Attractions
+    url: https://www.seattlecenter.com/explore/attractions
+    notes: Fountain, playground, theater, and campus attractions.
+    priority: P1
+    scrape_method: html
+
+  - id: seattle_aquarium
+    kind: official
+    name: Seattle Aquarium — Visit
+    url: https://www.seattleaquarium.org/visit
+    notes: Official visit facts; single venue seed.
+    priority: P1
+    scrape_method: manual
+
+  - id: pacific_science_center
+    kind: official
+    name: Pacific Science Center — Visit
+    url: https://www.pacificsciencecenter.org/visit
+    notes: Official visit facts; single venue seed.
+    priority: P1
+    scrape_method: manual
+
+  - id: museum_of_flight
+    kind: official
+    name: Museum of Flight — Visit
+    url: https://www.museumofflight.org/visit
+    notes: Official visit facts; single venue seed.
+    priority: P1
+    scrape_method: manual
+
+  - id: burke_museum
+    kind: official
+    name: Burke Museum — Visit
+    url: https://www.burkemuseum.org/visit
+    notes: UW natural history museum; official visit page.
+    priority: P1
+    scrape_method: manual
+
+  - id: seattle_childrens_museum
+    kind: official
+    name: Seattle Children's Museum — Visit
+    url: https://www.thechildrensmuseum.org/visit
+    notes: Seattle Center children's museum visit page.
+    priority: P1
+    scrape_method: manual
+
+  - id: mopop
+    kind: official
+    name: MoPOP — Visit
+    url: https://www.mopop.org/visit
+    notes: Museum of Pop Culture visit page.
+    priority: P1
+    scrape_method: manual
+
+  - id: wing_luke
+    kind: official
+    name: Wing Luke Museum — Visit
+    url: https://www.wingluke.org/visit
+    notes: Asian Pacific American museum; official visit.
+    priority: P1
+    scrape_method: manual
+
+  - id: nordic_museum
+    kind: official
+    name: National Nordic Museum — Visit
+    url: https://nordicmuseum.org/visit
+    notes: Ballard museum; official visit.
+    priority: P1
+    scrape_method: manual
+
+  - id: mohai
+    kind: official
+    name: MOHAI — home
+    url: https://mohai.org/
+    notes: Museum of History & Industry; visit facts from home/press lists.
+    priority: P1
+    scrape_method: manual
+
+  - id: gates_discovery_center
+    kind: official
+    name: Gates Foundation Discovery Center — Visit
+    url: https://discoverycenter.gatesfoundation.org/visit
+    notes: Seattle Center discovery exhibits.
+    priority: P1
+    scrape_method: manual
+
+  - id: chihuly_garden
+    kind: official
+    name: Chihuly Garden and Glass — Visit
+    url: https://www.chihulygardenandglass.com/visit
+    notes: Seattle Center attraction; family-friendly museum seed.
+    priority: P1
+    scrape_method: manual
+
+  - id: seattle_pinball_museum
+    kind: official
+    name: Seattle Pinball Museum
+    url: https://www.seattlepinballmuseum.com/
+    notes: Chinatown-ID playable museum; listed on Visit Seattle family guides.
+    priority: P1
+    scrape_method: manual
+
+  - id: seattle_childrens_theatre
+    kind: official
+    name: Seattle Children's Theatre
+    url: https://www.sct.org/
+    notes: Seattle Center kids theater hub (shows page intermittently 5xx — use home).
+    priority: P1
+    scrape_method: manual
+
+  - id: uw_botanic_gardens
+    kind: official
+    name: UW Botanic Gardens
+    url: https://www.uwbotanicgardens.org/
+    notes: Washington Park Arboretum / Center for Urban Horticulture family nature seed.
+    priority: P1
+    scrape_method: manual
+
+  - id: pike_place_market
+    kind: official
+    name: Pike Place Market
+    url: https://www.pikeplacemarket.org/
+    notes: Market as family outing seed (food theme); facts only.
+    priority: P1
+    scrape_method: manual
+
+  - id: seattle_great_wheel
+    kind: official
+    name: Seattle Great Wheel
+    url: https://www.seattlegreatwheel.com/
+    notes: Waterfront family attraction near Jellyfish playground / aquarium.
+    priority: P1
+    scrape_method: manual
+
+  # --- P1 blog / editorial lists ---
+  - id: seattles_child_best_parks
+    kind: blog
+    name: Seattle's Child — Best parks for playgrounds, beaches, views
+    url: https://www.seattleschild.com/best-seattle-parks-for-playgrounds-beaches-views-or-nature/
+    notes: Curated park list; short extract + name/address only; respect ToS.
+    priority: P1
+    scrape_method: html
+
+  - id: seattles_child_things_to_do
+    kind: blog
+    name: Seattle's Child — Things to do category
+    url: https://www.seattleschild.com/category/things-to-do/
+    notes: Index of kid outing articles; pick specific posts into allowlist before scrape.
+    priority: P1
+    scrape_method: manual
+
+  - id: parentmap_things_to_do
+    kind: blog
+    name: ParentMap — Things to do hub
+    url: https://www.parentmap.com/things-to-do/
+    notes: Hub for Seattle-area family outings; do not crawl whole site.
+    priority: P1
+    scrape_method: manual
+
+  - id: parentmap_childrens_museums
+    kind: blog
+    name: ParentMap — Children's museums guide
+    url: https://www.parentmap.com/things-to-do/best-childrens-museum-guide-seattle-eastside-puget-sound/
+    notes: Museum list with addresses/fees; facts-only extract.
+    priority: P1
+    scrape_method: html
+
+  - id: parentmap_biggest_parks
+    kind: blog
+    name: ParentMap — Biggest parks for kids
+    url: https://www.parentmap.com/things-to-do/seattle-area-biggest-parks-fun-kids-families/
+    notes: Large regional parks with playgrounds/trails.
+    priority: P1
+    scrape_method: html
+
+  - id: parentmap_new_playgrounds_2025
+    kind: blog
+    name: ParentMap — Best new playgrounds 2025
+    url: https://www.parentmap.com/things-to-do/best-seattle-playgrounds-new-2025/
+    notes: Newer playgrounds including Pier 58 Jellyfish.
+    priority: P1
+    scrape_method: html
+
+  - id: parentmap_adventure_playgrounds
+    kind: blog
+    name: ParentMap — Adventurous playgrounds
+    url: https://www.parentmap.com/things-to-do/seattle-playgrounds-adventure/
+    notes: Climbers / zip lines / tall play structures.
+    priority: P1
+    scrape_method: html
+
+  - id: parentmap_rainy_day_parks
+    kind: blog
+    name: ParentMap — Rainy-day parks and playgrounds
+    url: https://www.parentmap.com/things-to-do/best-rainy-day-parks-playgrounds-seattle-bellevue-eastside/
+    notes: Covered / tree-cover outdoor play options.
+    priority: P1
+    scrape_method: html
+
+  - id: parentmap_indoor_play
+    kind: blog
+    name: ParentMap — Indoor playgrounds
+    url: https://www.parentmap.com/things-to-do/rainy-day-recess-places-to-play-inside-seattle-area/
+    notes: Indoor play gyms; apply adult/blocklist to any bar-adjacent venues.
+    priority: P1
+    scrape_method: html
