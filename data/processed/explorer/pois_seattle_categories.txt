@@ -1,0 +1,2182 @@
+1078	Restaurant
+447	Park
+402	Cafe
+377	Coffee shop
+371	Tourist attraction
+245	Apartment building
+238	Non-profit organization
+238	Sandwich shop
+235	Fast food restaurant
+222	Hair salon
+206	Clothing store
+193	Bakery
+193	Mexican restaurant
+192	Beauty salon
+191	Apartment complex
+191	Auto repair shop
+182	Takeout Restaurant
+181	Caterer
+180	Pizza restaurant
+174	Grocery store
+172	Event venue
+167	Corporate office
+161	Gift shop
+160	Massage therapist
+157	Asian restaurant
+153	Gas station
+148	Dentist
+144	Convenience store
+144	Gym
+143	American restaurant
+141	Breakfast restaurant
+140	Nail salon
+139	Japanese restaurant
+135	Women's clothing store
+128	Italian restaurant
+127	Hamburger restaurant
+127	Hotel
+126	Thai restaurant
+119	Vietnamese restaurant
+118	Chinese restaurant
+110	Doctor
+108	Bus stop
+106	Church
+106	Shoe store
+104	ATM
+104	Parking lot
+101	Men's clothing store
+98	Medical clinic
+94	Apartment rental agency
+92	Seafood restaurant
+91	Deli
+90	Bank
+89	Parking garage
+89	Playground
+85	Condominium complex
+84	Ice cream shop
+83	Home goods store
+82	Physical fitness program
+82	Sushi restaurant
+81	Art gallery
+81	Fashion accessories store
+76	Attorney
+76	Business center
+75	Cosmetic dentist
+73	Chiropractor
+73	Furniture store
+72	Pharmacy
+71	Oil change service
+70	Personal trainer
+69	Insurance agency
+69	Jewelry store
+69	Pizza delivery
+67	Dessert shop
+67	Social services organization
+66	Cell phone store
+66	Delivery Restaurant
+66	Fitness center
+66	Mediterranean restaurant
+65	Brake shop
+65	Community center
+65	Electronics store
+64	Software company
+63	Vegetarian restaurant
+63	Waxing hair removal service
+62	Dental clinic
+62	Real estate agency
+62	Spa
+61	Car repair and maintenance
+61	Tire shop
+60	Veterinarian
+59	Auto body shop
+58	Brunch restaurant
+56	Yoga studio
+55	Wedding venue
+54	Law firm
+54	Pizza Takeout
+54	Toy store
+53	Beauty supply store
+53	Book store
+53	Hardware store
+53	Property management company
+53	Self-storage facility
+52	Moving supply store
+51	Auto insurance agency
+51	Optometrist
+51	Shipping and mailing service
+51	Sportswear store
+51	Store
+51	Tattoo shop
+50	Bubble tea store
+50	Lunch restaurant
+50	Performing arts theater
+49	Home insurance agency
+49	Pet supply store
+49	Print shop
+48	Boutique
+48	Cosmetics store
+48	Drug store
+47	Life insurance agency
+47	Salad shop
+47	Shopping mall
+47	Southeast Asian restaurant
+46	Bicycle Shop
+46	Facial spa
+46	Legal services
+46	Vegan restaurant
+45	Supermarket
+45	Used car dealer
+44	Auto parts store
+44	Day spa
+44	Eye care center
+44	Korean restaurant
+44	Real estate agents
+44	Renter's insurance agency
+44	Transportation service
+43	Children's clothing store
+43	Storage facility
+42	General contractor
+42	Indian restaurant
+42	Tennis court
+41	Association or organization
+41	Car rental agency
+41	Dry cleaner
+41	Medical Center
+41	Mortgage lender
+41	Paint store
+40	Historical landmark
+40	Home improvement store
+39	Juice shop
+39	Marina
+39	Pet groomer
+39	Skin care clinic
+38	Health food store
+37	Animal hospital
+37	Car wash
+37	Florist
+37	Massage spa
+37	Moving and storage service
+37	Sporting goods store
+36	Coworking space
+36	Recreation center
+36	Tea house
+36	Telephone company
+35	Department store
+35	Family restaurant
+35	Greeting card shop
+35	Lighting store
+35	Packaging supply store
+35	Sign shop
+35	Truck rental agency
+34	Donut shop
+34	Emergency dental service
+34	Garden
+34	Laundromat
+34	New American restaurant
+34	Optician
+34	Physical therapy clinic
+33	Bicycle repair shop
+33	Car battery store
+33	Chicken restaurant
+33	Dental implants periodontist
+33	Museum
+33	Tool store
+32	Acupuncture clinic
+32	Teeth whitening service
+32	Van rental agency
+31	Dessert restaurant
+31	Mailing service
+31	Plumber
+31	Wellness center
+30	Auditorium
+30	Auto glass shop
+30	Mechanic
+30	Natural goods store
+30	Office space rental agency
+30	Pet store
+30	Sunglasses store
+30	Transmission shop
+29	Car detailing service
+29	Catholic church
+29	Consignment shop
+29	Greek restaurant
+29	Hair removal service
+29	Manufacturer
+29	Money order service
+29	Perfume store
+29	Personal injury attorney
+29	Telecommunications service provider
+28	Auto tune up service
+28	Business to business service
+28	Car dealer
+28	Craft store
+28	Financial consultant
+28	Gluten-free restaurant
+28	Health food restaurant
+28	Locksmith
+28	Logistics service
+28	Office supply store
+28	Physical therapist
+28	Post office
+28	Sports massage therapist
+27	Bagel shop
+27	Live music venue
+27	Mover
+27	Picture frame shop
+27	Propane supplier
+26	Architect
+26	Asian fusion restaurant
+26	Boat repair shop
+26	Chocolate shop
+26	Electric vehicle charging station
+26	Engineering consultant
+26	Jeweler
+26	Kitchen supply store
+26	Outdoor sports store
+26	Passport photo processor
+26	Pastry shop
+26	School
+25	Antique store
+25	Automobile storage facility
+25	Bridal shop
+25	Commercial printer
+25	Computer repair service
+25	Consultant
+25	Electronic parts supplier
+25	Ethiopian restaurant
+25	Family practice physician
+25	Garden center
+25	Grocery delivery service
+25	Interior designer
+25	Lounge
+25	Organic restaurant
+25	Orthodontist
+25	Pediatric dentist
+25	Plant nursery
+25	Scenic spot
+25	Soccer field
+25	Urgent care center
+25	Vitamin & supplements store
+25	Wheel alignment service
+24	Chauffeur service
+24	Community garden
+24	Contractor
+24	Dog day care center
+24	Financial planner
+24	Flooring store
+24	Hawaiian restaurant
+24	Market
+24	Middle Eastern restaurant
+24	Poster store
+24	Taco restaurant
+24	Towing service
+23	Banquet hall
+23	Construction company
+23	Dance school
+23	Electrician
+23	Key duplication service
+23	Latin American restaurant
+23	Loan agency
+23	Produce market
+22	Boat storage facility
+22	Computer store
+22	Delivery service
+22	Hairdresser
+22	Music store
+22	Noodle shop
+22	Plumbing supply store
+22	Thrift store
+22	Used book store
+21	Asian grocery store
+21	Building materials store
+21	Conference center
+21	Diner
+21	Event planner
+21	Marketing consultant
+21	Oral surgeon
+21	Pet boarding service
+21	Real estate consultant
+21	Record store
+21	Religious organization
+20	Boat dealer
+20	Boat rental service
+20	Business management consultant
+20	Computer consultant
+20	Credit union
+20	Electronics repair shop
+20	Fine dining restaurant
+20	Jewelry designer
+20	Lingerie store
+20	Martial arts school
+20	Mental health service
+20	Movie theater
+20	Security system installer
+20	Travel agency
+20	Truck repair shop
+20	Vintage clothing store
+19	Auto dent removal service
+19	Bathroom supply store
+19	Catering food and drink supplier
+19	Dog park
+19	E-commerce service
+19	Employment agency
+19	European restaurant
+19	Farmers' market
+19	HVAC contractor
+19	Kitchen remodeler
+19	Marketing agency
+19	Mattress store
+19	Motorcycle insurance agency
+19	Orthopedic surgeon
+19	Recycling center
+19	Rug store
+19	RV storage facility
+19	Sports medicine clinic
+19	Stationery store
+19	Tanning salon
+18	Baseball field
+18	City government office
+18	Clothing alteration service
+18	Gourmet grocery store
+18	Marine supply store
+18	Naturopathic practitioner
+18	Photo shop
+18	Steak house
+18	Tailor
+18	Tile store
+18	Tour operator
+18	Trailer supply store
+18	University department
+18	Used truck dealer
+18	Wedding store
+17	Airline
+17	Alternative medicine practitioner
+17	Appliance store
+17	Basketball court
+17	Cabinet store
+17	Contact lenses supplier
+17	Emergency locksmith service
+17	Endodontist
+17	General practitioner
+17	Government office
+17	Graphic designer
+17	Hiking area
+17	Hospital
+17	Indoor lodging
+17	Low income housing program
+17	Photographer
+17	Preschool
+17	Promotional products supplier
+17	Ramen restaurant
+17	School supply store
+17	Seafood market
+17	Student dormitory
+17	Tax preparation service
+17	Tea store
+17	University
+17	Watch repair service
+17	Weight loss service
+16	Art studio
+16	Assisted living facility
+16	Bathroom remodeler
+16	Bedding store
+16	Bedroom furniture store
+16	Cake shop
+16	Cantonese restaurant
+16	Carpet cleaning service
+16	Diesel fuel supplier
+16	Distribution service
+16	Equipment rental agency
+16	Fax service
+16	Food bank
+16	Frozen yogurt shop
+16	Gas company
+16	Heating contractor
+16	Holistic medicine practitioner
+16	Internet service provider
+16	Mobile phone repair shop
+16	Painting
+16	Pho restaurant
+16	Retirement community
+16	Trucking company
+16	Vacation home rental agency
+16	Wholesaler
+15	Art center
+15	Arts organization
+15	Building materials supplier
+15	Butcher shop
+15	Camping store
+15	Carpet store
+15	Cookie shop
+15	Donations center
+15	East African restaurant
+15	Escape room center
+15	Fish & chips restaurant
+15	Food court
+15	Fraternal organization
+15	Fuel pump
+15	Glass & mirror shop
+15	Halal restaurant
+15	Insurance company
+15	Internet marketing service
+15	Light rail station
+15	Lumber store
+15	Medical spa
+15	Motel
+15	Office furniture store
+15	Outdoor furniture store
+15	Pet sitter
+15	Recording studio
+15	Roofing contractor
+15	Shipping service
+15	Sightseeing tour agency
+15	Surgeon
+15	Used clothing store
+15	Video game store
+15	Video production service
+15	Window installation service
+15	Winery
+14	Air conditioning contractor
+14	Auto electrical service
+14	Boat ramp
+14	Bridge
+14	Candy store
+14	Chicken wings restaurant
+14	Commercial real estate agency
+14	Denture care center
+14	DVD store
+14	Electrical supply store
+14	Elementary school
+14	Family law attorney
+14	Furnished apartment building
+14	Gift basket store
+14	Immigration attorney
+14	Internist
+14	Novelty store
+14	Organic food store
+14	Outdoor clothing and equipment shop
+14	Photo lab
+14	Pilates studio
+14	Running store
+14	Skateboard park
+14	Swimwear store
+14	T-shirt store
+14	Tax consultant
+14	Trailer rental service
+14	Truck accessories store
+14	Warehouse
+14	Watch store
+14	Window supplier
+13	Advertising agency
+13	Auto body parts supplier
+13	Auto radiator repair service
+13	Bicycle rental service
+13	Body piercing shop
+13	Burrito restaurant
+13	Charity
+13	Computer support and services
+13	Construction equipment supplier
+13	Copy shop
+13	Countertop store
+13	Digital printing service
+13	General practice attorney
+13	Herb shop
+13	Homeless shelter
+13	Kennel
+13	Landscaper
+13	Lutheran church
+13	Mental health clinic
+13	Motorcycle parts store
+13	Neurologist
+13	Nutritionist
+13	Party store
+13	Periodontist
+13	Recruiter
+13	Rehabilitation center
+13	Safety equipment supplier
+13	Tool rental service
+13	Trial attorney
+12	Amusement center
+12	Auto restoration service
+12	Cell phone accessory store
+12	Chinese noodle restaurant
+12	County government office
+12	Dental hygienist
+12	Dermatologist
+12	Diagnostic center
+12	Dim sum restaurant
+12	Driving school
+12	Dumpling restaurant
+12	Employment attorney
+12	Flooring contractor
+12	French restaurant
+12	Fruit and vegetable store
+12	Game store
+12	Housing complex
+12	Laboratory
+12	Library
+12	Lodge
+12	Lodging
+12	Luggage store
+12	Make-up artist
+12	Movie rental store
+12	Pacific Northwest restaurant (US)
+12	Repair service
+12	Soup restaurant
+12	Volunteer organization
+12	Wedding service
+12	Window treatment store
+12	Women's health clinic
+11	African restaurant
+11	Air conditioning repair service
+11	Art supply store
+11	Artist
+11	Baby clothing store
+11	Baby store
+11	Baptist church
+11	Collectibles store
+11	Day care center
+11	Dental implants provider
+11	Discount store
+11	Door supplier
+11	Fabric store
+11	Fire station
+11	Freight forwarding service
+11	Guitar store
+11	Gutter cleaning service
+11	Hat shop
+11	Health and beauty shop
+11	Hot dog restaurant
+11	House cleaning service
+11	Investment service
+11	Jewelry repair service
+11	Meeting planning service
+11	Money transfer service
+11	Motorcycle repair shop
+11	Musical instrument store
+11	Pawn shop
+11	Performing arts group
+11	Place of worship
+11	Professional services
+11	Psychologist
+11	Radio broadcaster
+11	Real estate developer
+11	Research institute
+11	Shoe repair shop
+11	Skate shop
+11	Stadium
+11	Taiwanese restaurant
+11	Temp agency
+11	Tex-Mex restaurant
+11	Tour agency
+11	Training centre
+11	United Methodist church
+11	Variety store
+11	Waste management service
+11	Window tinting service
+10	Alternative fuel station
+10	Animal feed store
+10	Bed & breakfast
+10	Botanical garden
+10	Buddhist temple
+10	Business development service
+10	Car stereo store
+10	College
+10	Comic book store
+10	Corporate campus
+10	Counselor
+10	Cupcake shop
+10	Digital printer
+10	Divorce lawyer
+10	Dog trainer
+10	Dress store
+10	Emergency room
+10	Environmental consultant
+10	General store
+10	Glass repair service
+10	Hobby store
+10	Homeless service
+10	Jeans shop
+10	Laundry service
+10	Leather goods store
+10	Meditation center
+10	Movie rental kiosk
+10	Musical instrument repair shop
+10	Obstetrician-gynecologist
+10	Ophthalmologist
+10	Picnic ground
+10	Podiatrist
+10	Reflexologist
+10	Remodeler
+10	Sculpture
+10	Senior citizen center
+10	Shipping company
+10	Sichuan restaurant
+10	Sleep clinic
+10	Sports medicine physician
+10	Truck dealer
+10	Turkish restaurant
+10	Upholstery shop
+10	Used tire shop
+10	Vaporizer store
+10	Wedding bakery
+10	Yacht broker
+9	Acupuncturist
+9	Airport shuttle service
+9	Art school
+9	Auto air conditioning service
+9	Beach
+9	Boat club
+9	Bus charter
+9	Cable company
+9	Car finance and loan company
+9	Car leasing service
+9	Chinese takeaway
+9	Christian church
+9	City park
+9	Coffee roasters
+9	Costume store
+9	Criminal justice attorney
+9	Custom t-shirt store
+9	Emergency veterinarian service
+9	Employment center
+9	Extended stay hotel
+9	Furnace repair service
+9	Gold dealer
+9	High school
+9	Hot pot restaurant
+9	Investment company
+9	Landscape designer
+9	Learning center
+9	Machine shop
+9	Mailbox rental service
+9	Media company
+9	Mosque
+9	Motorcycle dealer
+9	Muffler shop
+9	Pain control clinic
+9	Painter
+9	Pediatrician
+9	Portrait studio
+9	Private educational institution
+9	Real estate attorney
+9	Security service
+9	Security system supplier
+9	Souvenir store
+9	Website designer
+9	Wholesale bakery
+9	Yacht club
+9	Yarn store
+8	Accountant
+8	Art museum
+8	Athletic field
+8	Audiologist
+8	Bankruptcy attorney
+8	Banner store
+8	Cancer treatment center
+8	Candle store
+8	Car accessories store
+8	Coin dealer
+8	Concert hall
+8	Dance company
+8	Data recovery service
+8	Design agency
+8	Exhibit
+8	Glass blower
+8	Glassware store
+8	Health consultant
+8	Hot dog stand
+8	Indoor cycling
+8	Industrial equipment supplier
+8	Inn
+8	Lebanese restaurant
+8	Mechanical engineer
+8	Medical laboratory
+8	Middle school
+8	Music instructor
+8	Music school
+8	Paint manufacturer
+8	Paintings store
+8	Pasta shop
+8	Pipe supplier
+8	Plastic surgeon
+8	Railroad company
+8	Reiki therapist
+8	Retirement home
+8	Sauna
+8	Seafood wholesaler
+8	Swim club
+8	Thai massage therapist
+8	Walk-in clinic
+8	Wallpaper store
+8	Wedding photographer
+8	Wellness program
+8	Wood and laminate flooring supplier
+8	Youth organization
+7	After school program
+7	Antique furniture store
+7	Bird shop
+7	Bistro
+7	Boat tour agency
+7	Buffet restaurant
+7	Burglar alarm store
+7	Cemetery
+7	Church of Jesus Christ of Latter-day Saints
+7	Club
+7	Cold storage facility
+7	Comedy club
+7	Computer security service
+7	Cruise agency
+7	Crêperie
+7	Cultural center
+7	Dog walker
+7	Drainage service
+7	Drug testing service
+7	Employment search service
+7	Engineer
+7	Episcopal church
+7	Escrow service
+7	Federal government office
+7	Ferry terminal
+7	Filipino restaurant
+7	Fire damage restoration service
+7	Fish store
+7	Fishing store
+7	Foot massage parlor
+7	Granite supplier
+7	Guitar instructor
+7	Home audio store
+7	Home builder
+7	Insurance attorney
+7	Jewelry engraver
+7	Labor union
+7	Laundry
+7	Leasing service
+7	Limousine service
+7	Linens store
+7	Mechanical contractor
+7	Meditation instructor
+7	Muay Thai boxing gym
+7	Non-denominational church
+7	Nursing home
+7	Ophthalmology clinic
+7	Police department
+7	Pressure washing service
+7	Psychiatrist
+7	Psychotherapist
+7	Rock climbing gym
+7	Roofing supply store
+7	Russian restaurant
+7	Sewing shop
+7	Ski shop
+7	Small engine repair service
+7	Solar energy equipment supplier
+7	Student housing center
+7	Summer camp
+7	Swimming pool
+7	Theater company
+7	Tool repair shop
+7	Tropical fish store
+7	Used furniture store
+7	Water damage restoration service
+7	Wholesale grocer
+7	Window cleaning service
+7	Wood floor installation service
+7	Work clothes store
+6	Air duct cleaning service
+6	Apartments
+6	Appliance repair service
+6	Aromatherapy service
+6	Auto broker
+6	Balloon store
+6	Blood testing service
+6	Boat accessories supplier
+6	Boot store
+6	Boxing gym
+6	Brazilian restaurant
+6	Bus tour agency
+6	Canoe & kayak rental service
+6	Canoe & kayak store
+6	Caribbean restaurant
+6	Childrens store
+6	Class
+6	Commercial cleaning service
+6	Computer service
+6	Concrete contractor
+6	Cruise terminal
+6	Culinary school
+6	Cutlery store
+6	Dance hall
+6	Delivery Chinese restaurant
+6	Dollar store
+6	Eclectic restaurant
+6	Educational institution
+6	Electrical engineer
+6	Embroidery shop
+6	Endocrinologist
+6	Estate planning attorney
+6	Fashion designer
+6	Fence contractor
+6	Festival
+6	Financial institution
+6	Food products supplier
+6	Foreign consulate
+6	Foundation
+6	Gastroenterologist
+6	Handyman
+6	Health spa
+6	Heating equipment supplier
+6	Indian takeaway
+6	Insurance broker
+6	Laser hair removal service
+6	Masonry contractor
+6	Maternity store
+6	Meat wholesaler
+6	Medical diagnostic imaging center
+6	Methodist church
+6	Mobile caterer
+6	Motorcycle shop
+6	Neurosurgeon
+6	Occupational health service
+6	Office equipment supplier
+6	Otolaryngologist
+6	Pain management physician
+6	Piano instructor
+6	Piano moving service
+6	Pottery store
+6	Prosthodontist
+6	Psychic
+6	Rare book store
+6	Real estate rental agency
+6	Reproductive health clinic
+6	Reptile store
+6	Rowing club
+6	Sailing school
+6	Self service car wash
+6	Sharpening service
+6	Shipyard
+6	Skateboard shop
+6	Snowboard shop
+6	Social club
+6	Social security attorney
+6	South Asian restaurant
+6	Sports complex
+6	Stone supplier
+6	Surgical center
+6	Technical service
+6	Television station
+6	Traditional American restaurant
+6	Transit station
+6	Tree service
+6	Tuxedo shop
+6	Vegetarian cafe and deli
+6	Water sports equipment rental service
+6	Wedding planner
+6	Wheel store
+6	Yoga instructor
+5	Addiction treatment center
+5	Airport
+5	Allergist
+5	Athletic club
+5	Authentic Japanese restaurant
+5	Bay
+5	Beauty school
+5	Beverage distributor
+5	Biotechnology company
+5	Bus company
+5	Bus station
+5	Cabinet maker
+5	Camera store
+5	Canoe & kayak tour agency
+5	Cardiologist
+5	Children's party service
+5	Church of Christ
+5	Convention center
+5	Cruise line company
+5	Deck builder
+5	Design
+5	Diamond dealer
+5	Diesel engine repair service
+5	Dive shop
+5	Dry wall supply store
+5	Electric utility company
+5	Engine rebuilding service
+5	Excavating contractor
+5	Executive suite rental agency
+5	Fastener supplier
+5	Ferry service
+5	Fire protection equipment supplier
+5	Food and drink
+5	Fried chicken takeaway
+5	General hospital
+5	Gift wrap store
+5	Glass industry
+5	Glass shop
+5	Golf course
+5	Grill
+5	Gymnastics center
+5	Gyro restaurant
+5	Hearing aid repair service
+5	Hearing aid store
+5	Herbal medicine store
+5	Home inspector
+5	Indian grocery store
+5	Insulation contractor
+5	Invitation printing service
+5	Izakaya restaurant
+5	Janitorial service
+5	Jewelry buyer
+5	Kickboxing school
+5	Labor relations attorney
+5	Landscaping supply store
+5	Lawn equipment rental service
+5	Life coach
+5	Marble supplier
+5	Masonry supply store
+5	Material handling equipment supplier
+5	Medical group
+5	Metal fabricator
+5	Metal supplier
+5	Mexican grocery store
+5	Modern Indian restaurant
+5	Mortgage broker
+5	Oral and maxillofacial surgeon
+5	Orthopedic clinic
+5	Outboard motor store
+5	Outdoor activity organiser
+5	Outlet store
+5	Paper distributor
+5	Party planner
+5	Patisserie
+5	Permanent make-up clinic
+5	Pest control service
+5	Photography studio
+5	Presbyterian church
+5	Produce wholesaler
+5	Screen printer
+5	Screen repair service
+5	Second hand store
+5	Shredding service
+5	Ski rental service
+5	Small plates restaurant
+5	Southern restaurant (US)
+5	Stage
+5	Technical school
+5	Tile contractor
+5	Title company
+5	Townhouse complex
+5	Truck parts supplier
+5	Used bicycle shop
+5	Used musical instrument store
+5	Used office furniture store
+5	Video store
+5	Violin shop
+5	Virtual office rental
+5	Visitor center
+5	Welding supply store
+4	Adult education school
+4	Aerospace company
+4	African goods store
+4	Architecture firm
+4	Audio visual equipment rental service
+4	Audio visual equipment supplier
+4	Baking supply store
+4	Beer hall
+4	Boat cover supplier
+4	Boating instructor
+4	Business park
+4	Cajun restaurant
+4	Camera repair shop
+4	Camp
+4	Carpenter
+4	Carpet installer
+4	Cathedral
+4	Children's furniture store
+4	Childrens book store
+4	Chocolate artisan
+4	Christmas store
+4	Christmas tree farm
+4	Coffee stand
+4	Coffee store
+4	Commercial agent
+4	Construction
+4	Construction material wholesaler
+4	Conveyor belt sushi restaurant
+4	Corporate entertainment service
+4	Corporate gift supplier
+4	Craniosacral therapy
+4	Cuban restaurant
+4	Custom home builder
+4	Dairy store
+4	Demolition contractor
+4	Dialysis center
+4	Diesel engine dealer
+4	Dinner theater
+4	Disability services & support organisation
+4	Driver's license office
+4	Ear piercing service
+4	Education
+4	Education center
+4	Electrical installation service
+4	Engraver
+4	Entertainment agency
+4	Evangelical church
+4	Exporter
+4	Falafel restaurant
+4	Family counselor
+4	Farm
+4	Fertility clinic
+4	Fire alarm supplier
+4	Fishing charter
+4	Fishing pier
+4	Flower designer
+4	Furniture maker
+4	Glass cutting service
+4	Grill store
+4	Hair extension technician
+4	Hand surgeon
+4	Heating oil supplier
+4	HIV testing center
+4	Holiday apartment rental
+4	Home health care service
+4	Home theater store
+4	Homeowners' association
+4	Hostel
+4	Hot tub store
+4	Housing development
+4	Human resource consulting
+4	Hypnotherapy service
+4	Internet cafe
+4	Jehovah's Witness Kingdom Hall
+4	Jewelry appraiser
+4	Kosher restaurant
+4	Landscape architect
+4	Laotian restaurant
+4	Lasik surgeon
+4	Lawn mower repair service
+4	Lawn mower store
+4	Leather cleaning service
+4	Light bulb supplier
+4	Lighting consultant
+4	Lighting contractor
+4	Local government office
+4	Lymph drainage therapist
+4	Market researcher
+4	Mediation service
+4	Mobile home park
+4	Modeling agency
+4	Motor scooter dealer
+4	Musical instrument rental service
+4	Musician
+4	Organic shop
+4	Outerwear store
+4	Pan-Asian restaurant
+4	Passport office
+4	Pet adoption service
+4	Pet trainer
+4	Phone repair service
+4	Photography service
+4	Pier
+4	Pretzel store
+4	Radiator repair service
+4	Refrigerator repair service
+4	Resume service
+4	Sand & gravel supplier
+4	Scooter repair shop
+4	Scrapbooking store
+4	Septic system service
+4	Seventh-day Adventist church
+4	Ski repair service
+4	Smog inspection station
+4	Solar energy company
+4	Solar energy contractor
+4	Soul food restaurant
+4	Southwestern restaurant (US)
+4	Spanish restaurant
+4	Specialized clinic
+4	Sports club
+4	Sports memorabilia store
+4	Statuary
+4	Steel distributor
+4	Stores and shopping
+4	Surf shop
+4	Synagogue
+4	Takeout restaurant
+4	Tapas restaurant
+4	Tax preparation
+4	Taxi service
+4	Tennis club
+4	Trade school
+4	Translator
+4	Underwear store
+4	Uniform store
+4	University library
+4	Upholstery cleaning service
+4	Urologist
+4	Used computer store
+4	Vacuum cleaner store
+4	Valet parking service
+4	Veterans organization
+4	Video arcade
+4	Vista point
+4	Zoo
+3	Air compressor repair service
+3	Airbrushing service
+3	Aircraft maintenance company
+3	Aircraft rental service
+3	Alcoholism treatment program
+3	Amphitheater
+3	Art
+3	Auto auction
+3	Auto machine shop
+3	Auto upholsterer
+3	Bail bonds service
+3	Bait shop
+3	Baseball
+3	Battery store
+3	Bead store
+3	Bicycle rack
+3	Blood donation center
+3	Boat builders
+3	Bookkeeping service
+3	Brewing supply store
+3	Building design company
+3	Cafeteria
+3	Career guidance service
+3	Check cashing service
+3	Cheesesteak restaurant
+3	Chicken shop
+3	Child care agency
+3	Chimney services
+3	Circus
+3	Cleaning service
+3	Coaching center
+3	Cold noodle restaurant
+3	Commercial photographer
+3	Company
+3	Computer networking center
+3	Condominium rental agency
+3	Container terminal
+3	Cooking class
+3	Courier service
+3	Crane rental agency
+3	Creole restaurant
+3	Custom label printer
+3	Department of motor vehicles
+3	Department of Transportation
+3	Diamond buyer
+3	Dressmaker
+3	Eastern European restaurant
+3	Electrical equipment supplier
+3	Electrical wholesaler
+3	Electrolysis hair removal service
+3	Emergency care service
+3	Employment consultant
+3	Entertainer
+3	Environmental program
+3	Equipment supplier
+3	Eyelash salon
+3	Fence supply store
+3	Fencing school
+3	Fire protection consultant
+3	Fire protection system supplier
+3	Fireplace store
+3	Flea market
+3	Flight school
+3	Floor refinishing service
+3	Flower delivery
+3	Food producer
+3	Football Field
+3	Forklift rental service
+3	Formal wear store
+3	Garage builder
+3	Garbage collection service
+3	Garbage dump
+3	German restaurant
+3	Glass etching service
+3	Group accommodation
+3	Guest house
+3	Handicraft
+3	Health
+3	Health insurance agency
+3	Herbalist
+3	History museum
+3	Honda dealer
+3	Hospital department
+3	Housing authority
+3	Immigration & naturalization service
+3	Industrial gas supplier
+3	Insulation materials store
+3	Janitorial equipment supplier
+3	Japanese grocery store
+3	Jujitsu school
+3	Karate school
+3	Kiosk
+3	Knit shop
+3	Landmark
+3	Linoleum store
+3	Mapping service
+3	Marriage or relationship counselor
+3	Martial arts club
+3	Massage
+3	Medical office
+3	Medical school
+3	Metaphysical supply store
+3	Military recruiting office
+3	Millwork shop
+3	Molding supplier
+3	Monument
+3	Motor vehicle dealer
+3	Nature preserve
+3	Neon sign shop
+3	Nepalese restaurant
+3	Observation deck
+3	Office
+3	Oncologist
+3	Orchestra
+3	Organic drug store
+3	Oriental rug store
+3	Orthodox church
+3	Orthotics & prosthetics service
+3	Otolaryngology clinic
+3	Oxygen equipment supplier
+3	Packaging company
+3	Painting studio
+3	Paternity testing service
+3	Paving contractor
+3	Peninsula
+3	Persian restaurant
+3	Photo restoration service
+3	Piano store
+3	Plaza
+3	Pond
+3	Private university
+3	Radiator shop
+3	Radiologist
+3	Ready mix concrete supplier
+3	Research foundation
+3	Rock climbing
+3	Sailing club
+3	Salvadoran restaurant
+3	Scaffolding rental service
+3	SCUBA instructor
+3	Security guard service
+3	Self defense school
+3	Sewage disposal service
+3	Shower door shop
+3	Siding contractor
+3	Sofa store
+3	Sports activity location
+3	Stage lighting equipment supplier
+3	Stylist
+3	Sushi takeaway
+3	Swimming lake
+3	Swimming school
+3	Talent agency
+3	Tamale shop
+3	Tattoo and piercing shop
+3	Tattoo artist
+3	Tourist information center
+3	Trading card store
+3	Tram stop
+3	Trophy shop
+3	Truck stop
+3	Vacuum cleaner repair shop
+3	Volleyball court
+3	Warehouse store
+3	Water ski shop
+3	Wedding chapel
+3	Welding gas supplier
+3	Whale watching tour agency
+3	Wholesale jeweler
+3	Wood floor refinishing service
+3	Woodworking supply store
+2	Abrasives supplier
+2	Adventure sports
+2	Airplane
+2	Amusement park ride
+2	Anglican church
+2	Animal rescue service
+2	Animal shelter
+2	Animation studio
+2	Appliance parts supplier
+2	Aquatic centre
+2	Architectural salvage store
+2	Arena
+2	Argentinian restaurant
+2	Art dealer
+2	Art handcraft
+2	Asbestos testing service
+2	Audi dealer
+2	Audio visual consultant
+2	Auto tag agency
+2	Auto wrecker
+2	Aviation
+2	Bag shop
+2	Ballroom
+2	Ballroom dance instructor
+2	Bankruptcy service
+2	Beauty product supplier
+2	Bicycle club
+2	Bird watching area
+2	Birth center
+2	Blacksmith
+2	Blood bank
+2	Blueprint service
+2	Boat trailer dealer
+2	Boot camp
+2	Box lunch supplier
+2	Bus and coach company
+2	Business networking company
+2	Cabin rental agency
+2	Cambodian restaurant
+2	Campground
+2	Car inspection station
+2	Car manufacturer
+2	Cat boarding service
+2	Catholic school
+2	Channel
+2	Cheese shop
+2	Children's amusement center
+2	Children's hospital
+2	Childrens theater
+2	Chimney sweep
+2	Chocolate cafe
+2	Chocolate factory
+2	City courthouse
+2	City Hall
+2	Civil engineer
+2	Civil law attorney
+2	Cleaners
+2	Cleaning products supplier
+2	Clock repair service
+2	Coffee machine supplier
+2	Coin cashing machine
+2	Commercial refrigerator supplier
+2	Community college
+2	Community school
+2	Computer accessories store
+2	Computer wholesaler
+2	Construction machine rental service
+2	Cooking school
+2	Country club
+2	Court reporter
+2	Credit counseling service
+2	Custom tailor
+2	Customs broker
+2	Dance store
+2	Dental insurance agency
+2	Department of Social Services
+2	Direct mail advertising
+2	Disc golf course
+2	Divorce service
+2	Drama school
+2	Drama theater
+2	Eastern Orthodox Church
+2	Educational supply store
+2	Elder law attorney
+2	Electrical repair shop
+2	Electrical substation
+2	Electronics manufacturer
+2	Elevator service
+2	Emergency training
+2	Emergency training school
+2	Environmental engineer
+2	Environmental organization
+2	Eritrean restaurant
+2	Event management company
+2	Event ticket seller
+2	Exercise equipment store
+2	Family planning center
+2	Federal credit union
+2	Ferris wheel
+2	Film production company
+2	Fish processing
+2	Fishing camp
+2	Flower market
+2	Foam rubber supplier
+2	Food
+2	Food and beverage consultant
+2	Food manufacturing supply
+2	Food processing company
+2	Food store
+2	Forensic consultant
+2	Fountain
+2	Free parking lot
+2	Fresh food market
+2	Function room facility
+2	Funeral home
+2	Furniture repair shop
+2	Fusion restaurant
+2	Futon store
+2	Garden furniture shop
+2	Gardener
+2	Gated community
+2	Gay & lesbian organization
+2	Gay sauna
+2	Generator shop
+2	Glass manufacturer
+2	Glass merchant
+2	Glazier
+2	Goldsmith
+2	Golf instructor
+2	GPS supplier
+2	Grain elevator
+2	Greek Orthodox church
+2	Group home
+2	Gun shop
+2	Hair care
+2	Helium gas supplier
+2	Hip hop dance class
+2	Historical place
+2	Hoagie restaurant
+2	Holiday apartment
+2	Houseboat rental service
+2	Hydroponics equipment supplier
+2	IMAX theater
+2	Immunologist
+2	Indonesian restaurant
+2	Indoor playground
+2	Indoor swimming pool
+2	Infectious disease physician
+2	Insurance
+2	International airport
+2	Island
+2	Japanese confectionery shop
+2	Jewish restaurant
+2	Kebab shop
+2	Kindergarten
+2	Kitchen furniture store
+2	Knitting instructor
+2	Kosher grocery store
+2	Kung fu school
+2	Lake
+2	Lamination service
+2	Lamp shade supplier
+2	Landscape lighting designer
+2	Leather repair service
+2	Leather wholesaler
+2	Lighting wholesaler
+2	Machining manufacturer
+2	Magician
+2	Map store
+2	Marine engineer
+2	Masonic center
+2	Massage school
+2	Massage supply store
+2	Meat products
+2	Medical lawyer
+2	Mercedes-Benz dealer
+2	Metal working shop
+2	Mexican goods store
+2	Military base
+2	MINI dealer
+2	Mobile hairdresser
+2	Model shop
+2	Modern European restaurant
+2	Modern izakaya restaurants
+2	Monastery
+2	Monorail station
+2	Mountain peak
+2	Natural stone supplier
+2	Needlework shop
+2	News service
+2	Newsstand
+2	Nursery school
+2	Nursing agency
+2	Observatory
+2	Office equipment rental service
+2	Orthodox synagogue
+2	Orthopedic shoe store
+2	Outdoor swimming pool
+2	Package locker
+2	Pakistani restaurant
+2	Paper store
+2	Parasailing ride service
+2	Park & ride
+2	Parking lot for bicycles
+2	Party equipment rental service
+2	Patent attorney
+2	Pediatric ophthalmologist
+2	Pentecostal church
+2	Pet friendly accommodation
+2	Physician referral service
+2	Pie shop
+2	Pizza
+2	Plus size clothing store
+2	Pneumatic tools supplier
+2	Popcorn store
+2	Pregnancy care center
+2	Prison
+2	Private golf course
+2	Private investigator
+2	Process server
+2	Property investment
+2	Property maintenance
+2	Puerto Rican restaurant
+2	PVC windows supplier
+2	Quilt shop
+2	Racing car parts store
+2	Raw food restaurant
+2	Recreational vehicle rental agency
+2	Religious goods store
+2	Religious institution
+2	Research and product development
+2	Resort hotel
+2	Rest stop
+2	Restaurant supply store
+2	Road construction company
+2	Rock shop
+2	Rustic furniture store
+2	RV park
+2	RV supply store
+2	Safe & vault shop
+2	Sailing event area
+2	Sailmaker
+2	Sandblasting service
+2	Scandinavian restaurant
+2	School bus service
+2	Scooter rental service
+2	Seaplane base
+2	Self-catering accommodation
+2	Serviced apartment
+2	Sewing machine repair service
+2	Sheet music store
+2	Shelter
+2	Sheltered housing
+2	Shoe shining service
+2	Short term apartment rental agency
+2	Small appliance repair service
+2	Snowboard rental service
+2	Social security office
+2	Soil testing service
+2	South American restaurant
+2	Southern Italian restaurant
+2	Spa and health club
+2	Spice store
+2	Sports equipment rental service
+2	Stained glass studio
+2	State Department of Transportation
+2	State government office
+2	Steel fabricator
+2	Stereo repair service
+2	Structural engineer
+2	Surplus store
+2	Tai chi school
+2	Tax attorney
+2	Tea wholesaler
+2	Technology museum
+2	Technology park
+2	Telecommunications contractor
+2	Telephone answering service
+2	Tempura restaurant
+2	Tennis instructor
+2	Tennis store
+2	Teppanyaki restaurant
+2	Tool wholesaler
+2	Topsoil supplier
+2	Toyota dealer
+2	Traditional restaurant
+2	Training school
+2	Transcription service
+2	Transportation infrastructure
+2	Udon noodle restaurant
+2	United Church of Christ
+2	Used CD store
+2	Used motorcycle dealer
+2	Vehicle inspection
+2	Venezuelan restaurant
+2	Veterinary care
+2	Video camera repair service
+2	Video conferencing service
+2	Video editing service
+2	Visa and passport office
+2	Visa consultant
+2	Volkswagen dealer
+2	Volvo dealer
+2	Warehouse club
+2	Washer & dryer repair service
+2	Water jet cutting service
+2	Water park
+2	Water testing service
+2	Welder
+2	Wholesale florist
+2	Wi-Fi spot
+2	Wig shop
+2	Wine club
+2	Wine wholesaler and importer
+2	Winemaking supply store
+2	Wood supplier
+2	Woodworker
+2	Youth social services organization
+1	Abortion clinic
+1	Accounting firm
+1	Acoustical consultant
+1	Acrylic store
+1	Adventure sports center
+1	Advertising
+1	Aerobics instructor
+1	Afghani restaurant
+1	Aged care
+1	Agricultural
+1	Agricultural service
+1	Aikido school
+1	Air compressor supplier
+1	Air conditioning store
+1	Air conditioning system supplier
+1	Air filter supplier
+1	Aircraft supply store
+1	Airport parking lot
+1	Airport terminal
+1	Airsoft supply store
+1	Alfa Romeo dealer
+1	Aluminum welder
+1	Aluminum window
+1	Ambulance service
+1	Antique furniture restoration service
+1	Aquarium
+1	Arborist and tree surgeon
+1	Architectural designer
+1	Army & navy surplus shop
+1	Army facility
+1	Aromatherapy supply store
+1	Asphalt contractor
+1	Assemblies of God church
+1	Athletic park
+1	Athletic track
+1	Auction house
+1	Auto bodywork mechanic
+1	Auto painting
+1	Auto parts market
+1	Automation company
+1	Aviation consultant
+1	Balloon artist
+1	Bank or ATM
+1	Banking and finance
+1	Baseball club
+1	Baseball goods store
+1	Basketball club
+1	Battery manufacturer
+1	BBQ area
+1	Beach clothing store
+1	Beach volleyball club
+1	Beach volleyball court
+1	Bead wholesaler
+1	Beauty
+1	Bed shop
+1	Belgian restaurant
+1	Bicycle store
+1	Bike sharing station
+1	Biofeedback therapist
+1	Biryani restaurant
+1	Blinds shop
+1	BMW dealer
+1	BMW motorcycle dealer
+1	Board game club
+1	Bocce ball court
+1	Body arts
+1	Boiler supplier
+1	Bookbinder
+1	Bowling alley
+1	Bowling supply shop
+1	Boxing club
+1	Boxing ring
+1	Bridge club
+1	Buddhist supplies store
+1	Building consultant
+1	Building firm
+1	Business administration service
+1	Business broker
+1	Business school
+1	Butcher shop deli
+1	Cake decorating equipment shop
+1	Canadian restaurant
+1	Canal
+1	Canoe and kayak club
+1	Carvery
+1	Catering
+1	Catholic cathedral
+1	CD store
+1	Chamber of Commerce
+1	Cheese manufacturer
+1	Chemistry lab
+1	Chevrolet dealer
+1	Child psychologist
+1	Childbirth class
+1	Children's museum
+1	Chinaware store
+1	Chinese bakery
+1	Chinese food
+1	Chinese language instructor
+1	Chinese language school
+1	Chinese tea house
+1	Christian book store
+1	Christmas market
+1	Chrysler dealer
+1	Church of the Nazarene
+1	Church supply store
+1	Cigar shop
+1	Civil engineering company
+1	Cliff
+1	Clock watch maker
+1	Clothing wholesaler
+1	Coast guard station
+1	Coffee wholesaler
+1	Community health centre
+1	Computer software store
+1	Computer training school
+1	Confectionery
+1	Container service
+1	Convention information bureau
+1	Copying supply store
+1	Cosmetics
+1	Costume jewelry shop
+1	Costume rental service
+1	Countertop contractor
+1	County court
+1	Courthouse
+1	Crane service
+1	Cremation service
+1	Crushed stone supplier
+1	Cultural landmark
+1	Curling club
+1	Curtain and upholstery cleaning service
+1	Curtain store
+1	Dan Dan noodle restaurant
+1	Dance restaurant
+1	Dating service
+1	Deaf school
+1	Deaf service
+1	Debt collection agency
+1	Decal supplier
+1	Dental laboratory
+1	Dental school
+1	Design engineer
+1	Diabetes center
+1	Dirt supplier
+1	Disciples of Christ Church
+1	District court
+1	District office
+1	Diving center
+1	Diving contractor
+1	DJ service
+1	DJ supply store
+1	Do-it-yourself shop
+1	Dodge dealer
+1	Down home cooking restaurant
+1	Dried seafood store
+1	Driveshaft shop
+1	Driving test centre
+1	Drum school
+1	Drum store
+1	Ducati dealer
+1	Duty free store
+1	Ecological park
+1	Egg supplier
+1	Egyptian restaurant
+1	Electric motor repair shop
+1	Electric motor store
+1	Electrical appliance wholesaler
+1	Electronics accessories wholesaler
+1	Electronics wholesaler
+1	Embroidery service
+1	Emergency care physician
+1	Endoscopist
+1	Energy equipment and solutions
+1	Entertainment
+1	Environment renewable natural resources
+1	Environmental health service
+1	Establishment
+1	Ethnic restaurant
+1	Executive search firm
+1	Fabric wholesaler
+1	Fair trade organization
+1	Fairground
+1	Family day care service
+1	Farm shop
+1	Federal courthouse
+1	Federal reserve bank
+1	Fertility physician
+1	Fiberglass repair service
+1	Figurine shop
+1	Film and photograph library
+1	Financial audit
+1	Fingerprinting service
+1	Fire protection service
+1	Firewood supplier
+1	Fish and chips takeaway
+1	Fish farm
+1	Fishing club
+1	Fixed-base operator
+1	Flamenco school
+1	Food broker
+1	Food machinery supplier
+1	Food manufacturer
+1	Food products
+1	Foot care
+1	Ford dealer
+1	Foreclosure service
+1	Foreign languages program school
+1	Forklift dealer
+1	Foster care service
+1	Foundry
+1	Foursquare church
+1	Fruit wholesaler
+1	Fugu restaurant
+1	Furnace store
+1	Furniture manufacturer
+1	Furniture rental service
+1	Garbage dump service
+1	Garden building supplier
+1	Gardening products and services
+1	Gas cylinders supplier
+1	Gasket manufacturer
+1	Georgian restaurant
+1	Girls' high school
+1	Glass block supplier
+1	Glass engraver
+1	Glassware manufacturer
+1	Golf club
+1	Golf driving range
+1	Golf shop
+1	Gospel church
+1	Government
+1	Graduate school
+1	Green energy supplier
+1	Greenhouse
+1	Guizhou restaurant
+1	Handbags shop
+1	Handball court
+1	Handicapped transportation service
+1	Handicraft museum
+1	Harbor
+1	Haunted house
+1	Health and beauty
+1	Health counselor
+1	Helicopter tour agency
+1	Higher education
+1	Historical place museum
+1	Historical society
+1	Hockey club
+1	Holding company
+1	Holiday accommodation service
+1	Holiday home
+1	Holiday park
+1	Home automation company
+1	Home help
+1	Home help service agency
+1	Homeopath
+1	Honduran restaurant
+1	Hong Kong style fast food restaurant
+1	Hose supplier
+1	Hospice
+1	Hot tub repair service
+1	Hot water system supplier
+1	Housing association
+1	Housing cooperative
+1	Housing society
+1	Hunan restaurant
+1	Hunting and fishing store
+1	Hydraulic equipment supplier
+1	Hydraulic repair service
+1	Hygiene station
+1	Hyundai dealer
+1	Importer
+1	Income protection insurance
+1	Industrial chemicals wholesaler
+1	Industrial consultant
+1	Industrial design company
+1	Industrial vacuum equipment supplier
+1	Information desk
+1	Information services
+1	Interior architect office
+1	Interior plant service
+1	Internal medicine ward
+1	Investment bank
+1	Irrigation equipment supplier
+1	Jaguar dealer
+1	Japanese curry restaurant
+1	Japanese delicatessen
+1	Japanese food
+1	Japanese regional restaurant
+1	Japanese steakhouse
+1	Japanese sweets restaurant
+1	Jeep dealer
+1	Jewelry equipment supplier
+1	Junk dealer
+1	Junk store
+1	Karaoke
+1	Kawasaki motorcycle dealer
+1	Kia dealer
+1	Kite shop
+1	Knife manufacturing
+1	Korean beef restaurant
+1	Korean grocery store
+1	Korean rib restaurant
+1	Kyoto style Japanese restaurant
+1	Land Rover dealer
+1	Land surveyor
+1	Language school
+1	Law library
+1	Law school
+1	Lawn bowls club
+1	Lawn care service
+1	Lawn sprinkler system contractor
+1	Lawyer
+1	Leather coats store
+1	Leather goods supplier
+1	License bureau
+1	Lighthouse
+1	Liquor wholesaler
+1	Local medical services
+1	Logistics
+1	Lottery retailer
+1	Luggage storage facility
+1	Machine construction
+1	Machine maintenance
+1	Machine workshop
+1	Magazine store
+1	Magic store
+1	Malaysian restaurant
+1	Mandarin restaurant
+1	Marble contractor
+1	Marine
+1	Marines facility
+1	Maritime museum
+1	Maserati dealer
+1	Mazda dealer
+1	Meal delivery
+1	Media consultant
+1	Medical equipment supplier
+1	Medical supply store
+1	Meeting room
+1	Memorial
+1	Memorial park
+1	Mennonite church
+1	Mens tailor
+1	Messianic synagogue
+1	Metal machinery supplier
+1	Metal workshop
+1	Microbiologist
+1	Midwife
+1	Milk delivery service
+1	Miniature golf course
+1	Mission
+1	Mitsubishi dealer
+1	Mobile home rental agency
+1	Montessori school
+1	Moped dealer
+1	Motorcycle rental agency
+1	Motorsports store
+1	Movie studio
+1	Moving company
+1	MRI center
+1	Museum of space history
+1	Music producer
+1	Musical instrument manufacturer
+1	Native american goods store
+1	Natural history museum
+1	Natural stone wholesaler
+1	Neapolitan restaurant
+1	Non-governmental organization
+1	North Eastern Indian restaurant
+1	Northern Italian restaurant
+1	Notable street
+1	Nursing school
+1	Occupational therapist
+1	Oil & natural gas company
+1	Opera company
+1	Orchard
+1	Outdoor bath
+1	Pacific Northwest restaurant (Canada)
+1	Paintball center
+1	Painting lessons
+1	Pancake restaurant
+1	Parking lot for motorcycles
+1	Part time daycare
+1	Passport agent
+1	Payphone
+1	Pen store
+1	Peruvian restaurant
+1	Pharmaceutical company
+1	Photo agency
+1	Photo booth
+1	Photography school
+1	Piano repair service
+1	Piano tuning service
+1	Planetarium
+1	Play school
+1	Playroom
+1	Plywood supplier
+1	Polish restaurant
+1	Pool billard club
+1	Pool cleaning service
+1	Pool hall
+1	Porsche dealer
+1	Port operating company
+1	Portable building manufacturer
+1	Portable toilet supplier
+1	Po’ boys restaurant
+1	Printer repair service
+1	Printing equipment supplier
+1	Proctologist
+1	Propeller shop
+1	Property administrator
+1	Provence restaurant
+1	Pump supplier
+1	Race car dealer
+1	Raft trip outfitter
+1	Real estate
+1	Records storage facility
+1	Reform synagogue
+1	Refrigerator store
+1	Religious school
+1	Reservoir
+1	Retaining wall supplier
+1	Rice restaurant
+1	Rock climbing instructor
+1	Roller skating rink
+1	Rubber products supplier
+1	Rugby field
+1	Russian Orthodox church
+1	RV dealer
+1	Salsa classes
+1	Sanitation service
+1	Satellite communication service
+1	Saw sharpening service
+1	Science academy
+1	Science museum
+1	Scientific equipment supplier
+1	Scrap metal dealer
+1	Screen printing shop
+1	SCUBA tour agency
+1	Sculpture museum
+1	Sea
+1	Seafood donburi restaurant
+1	Seal shop
+1	Seaport
+1	Seasonal goods store
+1	Seminary
+1	Service counter
+1	Serviced accommodation
+1	Services
+1	Sewage treatment plant
+1	Sewing company
+1	Shared-use commercial kitchen
+1	Sheet metal contractor
+1	Sheriff's department
+1	Shipbuilding and repair company
+1	Shipping and mailing
+1	Silversmith
+1	Singles organization
+1	Skittle club
+1	Skylight contractor
+1	Small claims assistance service
+1	Soccer
+1	Soccer club
+1	Soccer store
+1	Social services
+1	Social worker
+1	Sod supplier
+1	Softball field
+1	Soup kitchen
+1	Spa town
+1	Speech pathologist
+1	Sperm bank
+1	Sports
+1	Sports card store
+1	Sports school
+1	Sri Lankan restaurant
+1	Stamp shop
+1	State park
+1	Std clinic
+1	STD testing service
+1	Storage
+1	Stucco contractor
+1	Student career counseling office
+1	Student union
+1	Suburban train line
+1	Suzuki dealer
+1	Swimming
+1	Swimming instructor
+1	Swimming pool contractor
+1	Swimming pool repair service
+1	Swimming pool supply store
+1	Taekwondo school
+1	Takoyaki restaurant
+1	Tattoo removal service
+1	Tax department
+1	Tea and coffee merchant
+1	Tea exporter
+1	Tea manufacturer
+1	Telecommunications
+1	Telephone exchange
+1	Telescope store
+1	Television repair service
+1	Tenant's union
+1	Tesla showroom
+1	Theater supply store
+1	Tile manufacturer
+1	Toll booth
+1	Toner cartridge supplier
+1	Tool manufacturer
+1	Toolroom
+1	Trailer repair shop
+1	Train depot
+1	Train station
+1	Transit depot
+1	Transit platform group
+1	Transit stop
+1	Travel clinic
+1	Tree farm
+1	Triumph motorcycle dealer
+1	Truck farmer
+1	Trucking school
+1	Turkmen restaurant
+1	Unity church
+1	Urban planning department
+1	Utility contractor
+1	Vascular surgeon
+1	Vending machine
+1	Veterans affairs department
+1	Veterans hospital
+1	Veterinary pharmacy
+1	Video conferencing equipment supplier
+1	Vocational school
+1	Volleyball club
+1	Watch manufacturer
+1	Water
+1	Water filter supplier
+1	Water polo pool
+1	Water purification company
+1	Water softening equipment supplier
+1	Water tank cleaning service
+1	Water treatment plant
+1	Water utility company
+1	Water works equipment supplier
+1	Waterproofing company
+1	Weather forecast service
+1	Web hosting company
+1	Wedding souvenir shop
+1	Weigh station
+1	Wellness hotel
+1	West African restaurant
+1	Wetland
+1	Wheelchair rental service
+1	Wholesale market
+1	Wicker store
+1	Wine cellar
+1	Wine storage facility
+1	Wok restaurant
+1	Women's organization
+1	Womens personal trainer
+1	Womens protection service
+1	Wood stove shop
+1	Wood working class
+1	Wrestling school
+1	X-ray lab
+1	Yakitori restaurant
+1	Yoga retreat center
+1	Youth center
+1	Youth clothing store
+1	Youth club

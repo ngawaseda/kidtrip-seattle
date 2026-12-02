@@ -1,0 +1,12 @@
+{
+  "n_venues_scanned": 15168,
+  "n_venues_with_any_flag": 10786,
+  "label_counts": {
+    "wheelchair_friendly": 10786
+  },
+  "origin_counts": {
+    "none": 4382,
+    "misc": 10786
+  },
+  "note": "OSM/GTFS transit join deferred (phase 2)"
+}

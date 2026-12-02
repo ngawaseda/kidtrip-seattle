@@ -1,0 +1,16 @@
+{
+  "meta_lines": 121304,
+  "seattle_wa": 15168,
+  "outside_seattle_wa": 106136,
+  "outside_missing_coords": 0,
+  "outside_implausible_coords": 17,
+  "seattle_bbox": {
+    "lat_min": 47.48,
+    "lat_max": 47.74,
+    "lon_min": -122.46,
+    "lon_max": -122.22,
+    "note": "min/max km are to this bounding-box border, not the official city polygon"
+  },
+  "Seattle_WA_mb": 3.39,
+  "Outside_Seattle_WA_mb": 24.63
+}

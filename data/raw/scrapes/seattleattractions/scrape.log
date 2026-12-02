@@ -1,0 +1,7 @@
+Trying WordPress REST API ...
+  post: page 1, 35 items
+  page: page 1, 15 items
+  HTTP 401 https://www.seattleattractions.com/wp-json/wp/v2/elementor_library?per_page=100&page=1&_fields=link,title,content,type
+  elementor_snippet: page 1, 3 items
+  seattle-attractions: page 1, 22 items
+Saved 75 pages to /Users/nganguyen/Projects/kidtrip-seattle/data/raw/scrapes/seattleattractions/pages.jsonl

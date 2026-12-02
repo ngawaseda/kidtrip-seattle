@@ -60,14 +60,52 @@ CREATE TABLE IF NOT EXISTS venue_match (
 );
 
 -- Week 3+: labels per venue (from lists, the classifier, or annotators).
+-- label_type vocabulary (see docs/labels.md):
+--   theme | age_group | exposure | seasonality | accessibility | adult_only
+-- age_group labels: preschoolers | children | youth | mixed_age
+-- exposure: indoor | outdoor | mixed
+-- seasonality: summer | winter | yearround | seasonal_other
 CREATE TABLE IF NOT EXISTS venue_label (
     gmap_id       TEXT REFERENCES gl_business(gmap_id) ON DELETE CASCADE,
-    label_type    TEXT NOT NULL CHECK (label_type IN ('theme', 'age_group', 'exposure', 'adult_only')),
+    label_type    TEXT NOT NULL CHECK (label_type IN (
+                      'theme', 'age_group', 'exposure', 'seasonality',
+                      'accessibility', 'adult_only')),
     label         TEXT NOT NULL,
-    origin        TEXT NOT NULL CHECK (origin IN ('list', 'classifier', 'annotator')),
+    origin        TEXT NOT NULL CHECK (origin IN ('list', 'classifier', 'annotator', 'misc', 'category_default')),
     confidence    REAL,
     PRIMARY KEY (gmap_id, label_type, label, origin)
 );
+
+-- Re-runnable upgrade when venue_label already existed with the older CHECK.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'venue_label_label_type_check'
+  ) THEN
+    ALTER TABLE venue_label DROP CONSTRAINT venue_label_label_type_check;
+  END IF;
+  ALTER TABLE venue_label ADD CONSTRAINT venue_label_label_type_check
+    CHECK (label_type IN (
+      'theme', 'age_group', 'exposure', 'seasonality',
+      'accessibility', 'adult_only'));
+EXCEPTION WHEN duplicate_object THEN
+  NULL;
+END $$;
+
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'venue_label_origin_check'
+  ) THEN
+    ALTER TABLE venue_label DROP CONSTRAINT venue_label_origin_check;
+  END IF;
+  ALTER TABLE venue_label ADD CONSTRAINT venue_label_origin_check
+    CHECK (origin IN ('list', 'classifier', 'annotator', 'misc', 'category_default'));
+EXCEPTION WHEN duplicate_object THEN
+  NULL;
+END $$;
 
 -- Week 4+: hourly NWS forecast snapshots.
 CREATE TABLE IF NOT EXISTS forecast_hour (

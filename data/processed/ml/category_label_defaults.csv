@@ -1,0 +1,18 @@
+category_pattern,exposure,age_group,seasonality,themes,notes
+library,indoor,mixed_age,yearround,educational,first matching pattern wins when applying to a category string
+museum|planetarium|science center,indoor,mixed_age,yearround,educational;cultural,first matching pattern wins when applying to a category string
+art museum|history museum|theater|theatre|performing arts,indoor,mixed_age,yearround,cultural,first matching pattern wins when applying to a category string
+zoo,mixed,mixed_age,yearround,animals;nature,first matching pattern wins when applying to a category string
+aquarium,mixed,mixed_age,yearround,animals;educational,first matching pattern wins when applying to a category string
+indoor playground|play cafe|children's amusement,indoor,preschoolers,yearround,outdoor play,first matching pattern wins when applying to a category string
+playground,outdoor,,yearround,outdoor play,first matching pattern wins when applying to a category string
+park|botanical garden|garden|nature preserve|trail,outdoor,mixed_age,yearround,nature,first matching pattern wins when applying to a category string
+beach,outdoor,mixed_age,summer,nature;sports,first matching pattern wins when applying to a category string
+swimming pool,,mixed_age,seasonal_other,sports,first matching pattern wins when applying to a category string
+bowling|arcade|movie theater|cinema|climbing gym|climbing,indoor,youth,yearround,sports,first matching pattern wins when applying to a category string
+ice skating|ice rink,indoor,youth,yearround,sports,first matching pattern wins when applying to a category string
+ski|snow park|sno-park,outdoor,youth,winter,sports,first matching pattern wins when applying to a category string
+community center|ymca|recreation center,indoor,mixed_age,yearround,sports,first matching pattern wins when applying to a category string
+tourist attraction|amusement park,mixed,mixed_age,seasonal_other,,first matching pattern wins when applying to a category string
+ferry|train|monorail|airport,mixed,mixed_age,yearround,transportation,first matching pattern wins when applying to a category string
+restaurant|cafe|coffee|bakery|pizza|market,indoor,mixed_age,yearround,food,first matching pattern wins when applying to a category string

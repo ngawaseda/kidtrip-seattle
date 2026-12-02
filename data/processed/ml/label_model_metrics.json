@@ -1,0 +1,112 @@
+{
+  "exposure": {
+    "label_counts": {
+      "indoor": 21,
+      "outdoor": 230,
+      "mixed": 6
+    },
+    "n": 257,
+    "trainable": true,
+    "macro_f1": 0.5577380952380953,
+    "weighted_f1": 0.9281684269038355,
+    "classification_report": {
+      "indoor": {
+        "precision": 0.5384615384615384,
+        "recall": 1.0,
+        "f1-score": 0.7,
+        "support": 21.0
+      },
+      "mixed": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "outdoor": {
+        "precision": 1.0,
+        "recall": 0.9478260869565217,
+        "f1-score": 0.9732142857142857,
+        "support": 230.0
+      },
+      "accuracy": 0.9299610894941635,
+      "macro avg": {
+        "precision": 0.5128205128205128,
+        "recall": 0.6492753623188405,
+        "f1-score": 0.5577380952380953,
+        "support": 257.0
+      },
+      "weighted avg": {
+        "precision": 0.9389404369949118,
+        "recall": 0.9299610894941635,
+        "f1-score": 0.9281684269038355,
+        "support": 257.0
+      }
+    },
+    "n_splits": 5
+  },
+  "age_group": {
+    "label_counts": {
+      "mixed_age": 158,
+      "youth": 68,
+      "children": 23,
+      "preschoolers": 13
+    },
+    "n": 262,
+    "trainable": true,
+    "macro_f1": 0.41618398920845334,
+    "weighted_f1": 0.6454112980455385,
+    "classification_report": {
+      "children": {
+        "precision": 0.13793103448275862,
+        "recall": 0.17391304347826086,
+        "f1-score": 0.15384615384615385,
+        "support": 23.0
+      },
+      "mixed_age": {
+        "precision": 0.7428571428571429,
+        "recall": 0.6582278481012658,
+        "f1-score": 0.697986577181208,
+        "support": 158.0
+      },
+      "preschoolers": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 13.0
+      },
+      "youth": {
+        "precision": 0.7241379310344828,
+        "recall": 0.9264705882352942,
+        "f1-score": 0.8129032258064516,
+        "support": 68.0
+      },
+      "accuracy": 0.6526717557251909,
+      "macro avg": {
+        "precision": 0.4012315270935961,
+        "recall": 0.4396528699537052,
+        "f1-score": 0.41618398920845334,
+        "support": 262.0
+      },
+      "weighted avg": {
+        "precision": 0.6480351972323544,
+        "recall": 0.6526717557251909,
+        "f1-score": 0.6454112980455385,
+        "support": 262.0
+      }
+    },
+    "n_splits": 5
+  },
+  "theme": {
+    "label_counts": {
+      "educational": 10,
+      "nature": 2,
+      "food": 1,
+      "sports": 45,
+      "outdoor play": 170
+    },
+    "n": 228,
+    "trainable": true,
+    "reason": "class with <2 samples: Counter({'outdoor play': 170, 'sports': 45, 'educational': 10, 'nature': 2, 'food': 1})",
+    "cv": "skipped_rare_classes"
+  }
+}

@@ -1,0 +1,108 @@
+training models from seed labels …
+  exposure: 257 seeds Counter({'outdoor': 230, 'indoor': 21, 'mixed': 6})
+    macro_f1=0.5609703924603324 cv=stratified_5
+  age_group: 262 seeds Counter({'mixed_age': 158, 'youth': 68, 'children': 23, 'preschoolers': 13})
+    macro_f1=0.407258064516129 cv=stratified_5
+  seasonality: 229 seeds Counter({'yearround': 177, 'summer': 46, 'winter': 3, 'seasonal_other': 3})
+    macro_f1=0.47047586943086694 cv=stratified_3
+seed overrides: 117
+loading POIs scope=all …
+pois: 121304 (2.2s)
+predicting exposure …
+  done exposure
+predicting age_group …
+  done age_group
+predicting seasonality …
+  done seasonality
+{
+  "n": 121304,
+  "scope": "all",
+  "seconds": 9.7,
+  "label_counts": {
+    "exposure": {
+      "outdoor": 93145,
+      "indoor": 25865,
+      "mixed": 2294
+    },
+    "age_group": {
+      "mixed_age": 103482,
+      "youth": 15720,
+      "children": 1405,
+      "preschoolers": 697
+    },
+    "seasonality": {
+      "yearround": 104630,
+      "seasonal_other": 14844,
+      "summer": 1376,
+      "winter": 454
+    }
+  },
+  "origin_counts": {
+    "exposure": {
+      "model": 88730,
+      "category_default": 32402,
+      "seed": 110,
+      "keyword_rule": 62
+    },
+    "age_group": {
+      "model": 87890,
+      "category_default": 32478,
+      "keyword_rule": 834,
+      "seed": 102
+    },
+    "seasonality": {
+      "model": 74752,
+      "keyword_rule": 13790,
+      "category_default": 32653,
+      "seed": 109
+    }
+  },
+  "by_region": {
+    "seattle": {
+      "n": 15168,
+      "exposure": {
+        "outdoor": 10209,
+        "indoor": 4541,
+        "mixed": 418
+      },
+      "age_group": {
+        "mixed_age": 12691,
+        "youth": 2241,
+        "children": 133,
+        "preschoolers": 103
+      },
+      "seasonality": {
+        "yearround": 12844,
+        "seasonal_other": 2152,
+        "summer": 116,
+        "winter": 56
+      }
+    },
+    "outside": {
+      "n": 106136,
+      "exposure": {
+        "outdoor": 82936,
+        "indoor": 21324,
+        "mixed": 1876
+      },
+      "age_group": {
+        "mixed_age": 90791,
+        "youth": 13479,
+        "children": 1272,
+        "preschoolers": 594
+      },
+      "seasonality": {
+        "yearround": 91786,
+        "seasonal_other": 12692,
+        "summer": 1260,
+        "winter": 398
+      }
+    }
+  },
+  "outputs": {
+    "parquet": "data/processed/ml/poi_label_predictions.parquet",
+    "csv_gz": "data/processed/ml/poi_label_predictions.csv.gz"
+  }
+}
+wrote /Users/nganguyen/Projects/kidtrip-seattle/data/processed/ml/poi_label_predictions.parquet
+wrote /Users/nganguyen/Projects/kidtrip-seattle/data/processed/ml/poi_label_predictions.csv.gz
