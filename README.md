@@ -64,6 +64,12 @@ forecast.
 
 Scripts are numbered in run order; each docstring lists its inputs and outputs.
 
+**Relevant-category filter.** Stages 4–6 (`08`, `14`, `18`) fit and score models only on POIs with
+at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
+all dining; ~34.9k of 120.6k WA businesses), via `scripts/relevant_filter.py`. Pass
+`--all-categories` to `08` / `18` to model everything. Before/after metrics:
+`data/processed/ml/comparison_before_after_category_filter.md`.
+
 ### Label scheme
 
 Defined in [`docs/labels.md`](docs/labels.md): activity themes, **age group**

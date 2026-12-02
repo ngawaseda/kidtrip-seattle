@@ -35,6 +35,7 @@ import argparse
 import gzip
 import json
 import re
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -60,6 +61,8 @@ from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "processed" / "ml"
+sys.path.insert(0, str(ROOT / "scripts"))
+from relevant_filter import has_relevant_category  # noqa: E402
 
 # --- category heuristics (align with docs/labels.md) ----------------------------
 KID_CATEGORY_SUBSTR = (
@@ -365,6 +368,9 @@ def main() -> None:
                     help="seattle=Seattle_WA businesses + seattle_review.parquet (default); wa=all WA meta + stream reviews")
     ap.add_argument("--negatives", choices=("category", "21plus", "both"), default="both",
                     help="negative seed source: category heuristics, cleaned 21plus, or both (default)")
+    ap.add_argument("--all-categories", action="store_true",
+                    help="disable the relevant-category filter (default: keep only relevant "
+                         "categories from data/processed/explorer/relevant_categories.tsv)")
     ap.add_argument("--max-chars", type=int, default=2500, help="max aggregated review chars per business")
     ap.add_argument("--min-reviews-chars", type=int, default=40, help="drop businesses with less review text")
     a = ap.parse_args()
@@ -373,6 +379,12 @@ def main() -> None:
     t0 = time.time()
 
     biz = load_businesses(a.scope)
+    if a.all_categories:
+        print("category filter: OFF (all categories)")
+    else:
+        n0 = len(biz)
+        biz = biz[biz["category"].apply(has_relevant_category)].reset_index(drop=True)
+        print(f"category filter: kept {len(biz):,} / {n0:,} businesses with a relevant category")
     visit_names = load_visit_seattle_venues()
     neg_21 = load_21plus_hard_negatives()
     if a.negatives in ("21plus", "both") and not neg_21:
@@ -444,6 +456,7 @@ def main() -> None:
     metrics: dict = {
         "scope": a.scope,
         "negatives": a.negatives,
+        "category_filter": "off" if a.all_categories else "relevant_categories",
         "n_businesses_total": int(len(biz)),
         "n_businesses_modeled": int(len(data)),
         "n_seed_pos": int((seed_arr == 1).sum()),
@@ -622,7 +635,8 @@ def main() -> None:
     lines = [
         "# Family-friendly classification (unsupervised vs supervised)",
         "",
-        f"- Scope: **{a.scope}** · negatives: **{a.negatives}**",
+        f"- Scope: **{a.scope}** · negatives: **{a.negatives}** · "
+        f"category filter: **{'off' if a.all_categories else 'relevant categories only'}**",
         f"- Businesses modeled: **{len(data):,}** (of {len(biz):,})",
         f"- Seed labels: **{(seed_arr==1).sum():,}** positive / **{(seed_arr==0).sum():,}** negative "
         f"(Visit Seattle + kid categories; negatives={a.negatives})",

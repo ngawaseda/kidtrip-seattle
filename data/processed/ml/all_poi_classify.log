@@ -1,13 +1,14 @@
 training models from seed labels …
-  exposure: 257 seeds Counter({'outdoor': 230, 'indoor': 21, 'mixed': 6})
-    macro_f1=0.5609703924603324 cv=stratified_5
+  relevant-category filter: 313 / 316 seed rows kept
+  exposure: 254 seeds Counter({'outdoor': 228, 'indoor': 21, 'mixed': 5})
+    macro_f1=0.5616124599175447 cv=stratified_5
   age_group: 262 seeds Counter({'mixed_age': 158, 'youth': 68, 'children': 23, 'preschoolers': 13})
     macro_f1=0.407258064516129 cv=stratified_5
-  seasonality: 229 seeds Counter({'yearround': 177, 'summer': 46, 'winter': 3, 'seasonal_other': 3})
-    macro_f1=0.47047586943086694 cv=stratified_3
+  seasonality: 226 seeds Counter({'yearround': 176, 'summer': 44, 'winter': 3, 'seasonal_other': 3})
+    macro_f1=0.46644187540141296 cv=stratified_3
 seed overrides: 117
 loading POIs scope=all …
-pois: 121304 (2.2s)
+pois: 34983 (3.3s)
 predicting exposure …
   done exposure
 predicting age_group …
@@ -15,87 +16,88 @@ predicting age_group …
 predicting seasonality …
   done seasonality
 {
-  "n": 121304,
+  "n": 34983,
   "scope": "all",
-  "seconds": 9.7,
+  "category_filter": "relevant_categories",
+  "seconds": 5.3,
   "label_counts": {
     "exposure": {
-      "outdoor": 93145,
-      "indoor": 25865,
-      "mixed": 2294
+      "indoor": 21643,
+      "outdoor": 12170,
+      "mixed": 1170
     },
     "age_group": {
-      "mixed_age": 103482,
-      "youth": 15720,
-      "children": 1405,
-      "preschoolers": 697
+      "mixed_age": 33403,
+      "youth": 1024,
+      "children": 406,
+      "preschoolers": 150
     },
     "seasonality": {
-      "yearround": 104630,
-      "seasonal_other": 14844,
-      "summer": 1376,
-      "winter": 454
+      "yearround": 32933,
+      "seasonal_other": 1846,
+      "summer": 152,
+      "winter": 52
     }
   },
   "origin_counts": {
     "exposure": {
-      "model": 88730,
-      "category_default": 32402,
-      "seed": 110,
-      "keyword_rule": 62
+      "category_default": 27226,
+      "model": 7643,
+      "seed": 107,
+      "keyword_rule": 7
     },
     "age_group": {
-      "model": 87890,
-      "category_default": 32478,
-      "keyword_rule": 834,
-      "seed": 102
+      "category_default": 27205,
+      "model": 7591,
+      "seed": 102,
+      "keyword_rule": 85
     },
     "seasonality": {
-      "model": 74752,
-      "keyword_rule": 13790,
-      "category_default": 32653,
-      "seed": 109
+      "category_default": 27375,
+      "keyword_rule": 663,
+      "seed": 106,
+      "model": 6839
     }
   },
   "by_region": {
     "seattle": {
-      "n": 15168,
+      "n": 5375,
       "exposure": {
-        "outdoor": 10209,
-        "indoor": 4541,
-        "mixed": 418
+        "indoor": 4077,
+        "outdoor": 1183,
+        "mixed": 115
       },
       "age_group": {
-        "mixed_age": 12691,
-        "youth": 2241,
-        "children": 133,
-        "preschoolers": 103
+        "mixed_age": 5152,
+        "youth": 166,
+        "children": 44,
+        "preschoolers": 13
       },
       "seasonality": {
-        "yearround": 12844,
-        "seasonal_other": 2152,
-        "summer": 116,
-        "winter": 56
+        "yearround": 5125,
+        "seasonal_other": 225,
+        "summer": 23,
+        "winter": 2
       }
     },
     "outside": {
-      "n": 106136,
+      "n": 29608,
       "exposure": {
-        "outdoor": 82936,
-        "indoor": 21324,
-        "mixed": 1876
+        "outdoor": 10987,
+        "indoor": 17566,
+        "mixed": 1055
       },
       "age_group": {
-        "mixed_age": 90791,
-        "youth": 13479,
-        "children": 1272,
-        "preschoolers": 594
+        "mixed_age": 28251,
+        "youth": 858,
+        "children": 362,
+        "preschoolers": 137
       },
       "seasonality": {
-        "yearround": 91786,
-        "seasonal_other": 12692,
-        "summer": 1260,
-        "winter": 398
+        "yearround": 27808,
+        "seasonal_other": 1621,
+        "summer": 129,
+        "winter": 50
       }
     }
   },

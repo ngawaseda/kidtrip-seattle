@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import gzip
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -35,6 +36,8 @@ from sklearn.pipeline import Pipeline
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "processed" / "ml"
 MODELS = OUT / "models"
+sys.path.insert(0, str(ROOT / "scripts"))
+from relevant_filter import filter_seed_frame  # noqa: E402
 
 TASKS = {
     "exposure": ["indoor", "outdoor", "mixed"],
@@ -167,6 +170,9 @@ def train_task(df: pd.DataFrame, col: str, allowed: list[str] | None) -> dict:
 
 def main() -> None:
     seeds = load_seed_frames()
+    n_before = len(seeds)
+    seeds = filter_seed_frame(seeds).reset_index(drop=True)
+    print(f"relevant-category filter: {len(seeds)} / {n_before} seed rows kept")
     gl_text = load_gl_text()
     seeds["text"] = seeds.apply(lambda r: build_text(r, gl_text), axis=1)
 

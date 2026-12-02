@@ -5,516 +5,513 @@ seed_row_index,gmap_id,poi_name,task,true_label,pred_label,seed_source
 3,0x5490fc1b165897a1:0x2b97684b0b8d2184,Washington State Fair Events Center,exposure,outdoor,indoor,seattleattractions
 4,0x5490418768007907:0x141afaf310be2ae4,Tours Northwest,exposure,outdoor,indoor,seattleattractions
 5,0x5490151f4ed5b7f9:0xdb2ba8689ed0920d,Space Needle,exposure,mixed,indoor,seattleattractions
-6,0x54906ab4b179eecd:0x5f3a86ac744b9600,Seattle Center Monorail,exposure,mixed,indoor,seattleattractions
-7,0x54906ab22579184b:0x7b64e8eea04a8dc4,Seattle Art Museum,exposure,mixed,indoor,seattleattractions
-8,0x54906aad8804fa43:0x6b99e65de2d47683,Seattle Aquarium,exposure,mixed,indoor,seattleattractions
-9,0x5490154cbd561603:0x99a953b20bf0eb3e,Pacific Science Center,exposure,indoor,indoor,seattleattractions
-10,0x5490153bc0058c35:0x85f9776196864bd7,Museum of History & Industry (MOHAI),exposure,mixed,indoor,seattleattractions
-12,0x54901545d66b3b55:0x7b41db287e00e687,Chihuly Garden and Glass,exposure,outdoor,indoor,seattleattractions
-13,0x5490148b0b6c61a5:0xce1313c2cca564ca,Burke Museum of Natural History and Culture,exposure,indoor,indoor,seattleattractions
-15,,Wonders of the Seattle Center,exposure,indoor,indoor,youth_list
-16,,Waves of Adventure at Alki Beach,exposure,outdoor,indoor,youth_list
-17,,Thrills at iFLY Seattle,exposure,indoor,indoor,youth_list
-18,,Step into the Future at the Museum of Flight,exposure,indoor,indoor,youth_list
-20,,Seattle Asian Art Museum,exposure,indoor,indoor,youth_list
-23,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,exposure,indoor,indoor,youth_list
-27,,Games at the Seattle Pinball Museum,exposure,indoor,indoor,youth_list
-28,,Get Lost at the Olympic Sculpture Park,exposure,outdoor,indoor,youth_list
-29,,Final Thoughts,exposure,outdoor,indoor,youth_list
-31,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,exposure,indoor,indoor,youth_list
-32,,Water at Alki Beach,exposure,outdoor,indoor,youth_list
-33,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,exposure,outdoor,outdoor,youth_list
-35,0x54906abc593b1fe1:0x6b1488158843421b,the Seattle Pinball Museum,exposure,indoor,indoor,youth_list
-38,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,exposure,outdoor,outdoor,youth_list
-43,,Seattle Museums and Landmarks to See,exposure,indoor,indoor,youth_list
-47,,More tween and teen entertainment:,exposure,outdoor,outdoor,youth_list
-52,,Get them moving,exposure,outdoor,indoor,youth_list
-55,,Skate parks,exposure,outdoor,indoor,youth_list
-58,,"The Paramount, Moore and Neptune theaters",exposure,indoor,indoor,youth_list
-59,,Awesome Arcades,exposure,indoor,indoor,youth_list
-60,,Ice Box Arcade,exposure,indoor,indoor,youth_list
-61,,Dorky’s Arcade,exposure,indoor,indoor,youth_list
-62,,Memory Lane Arcade,exposure,indoor,indoor,youth_list
-69,,Step Inside Seattle’s Brand-New Christmas Towne,exposure,indoor,indoor,youth_list
-81,,Hat ‘n’ Boots,exposure,outdoor,indoor,youth_list
-83,,‘Crow With Fries’,exposure,outdoor,indoor,youth_list
-84,,Two-hump camels and the ‘Black Sun’,exposure,mixed,indoor,youth_list
-90,,Step Inside Seattle’s Brand-New Christmas Towne,exposure,indoor,indoor,youth_list
-100,,Fun fact:,exposure,indoor,indoor,youth_list
-101,,Seattle swimming pools,exposure,outdoor,outdoor,summer_pools
-102,0x5490414861294d1d:0x1f70c7a014dba65c,Colman Pool,exposure,outdoor,outdoor,summer_pools
-103,,Mounger Pool,exposure,outdoor,outdoor,summer_pools
-104,0x54901aec005f3107:0x7f987205bd881e2e,Yost Pool,exposure,outdoor,outdoor,summer_pools
-105,,Eastside outdoor pools,exposure,outdoor,outdoor,summer_pools
-106,0x549012e67d3dbccb:0xd5887be41230ed0,Peter Kirk Pool,exposure,outdoor,outdoor,summer_pools
-107,0x549067fe998f9aab:0x45b7e8ada0a876c,Henry Moses Aquatic Center,exposure,outdoor,outdoor,summer_pools
-108,,South Sound-area outdoor pools,exposure,outdoor,outdoor,summer_pools
-109,0x549054c1295aff8f:0xd7a16321cfcc7e7,Kandle Pool,exposure,outdoor,outdoor,summer_pools
-110,,Edwards Family Aquatic Center,exposure,outdoor,outdoor,summer_pools
-111,,"Vashon Pool , Vashon Island",exposure,outdoor,outdoor,summer_pools
-112,,"Tenino Quarry Pool , Tenino",exposure,outdoor,outdoor,summer_pools
-113,,Water parks around Washington,exposure,outdoor,outdoor,summer_pools
-114,,"Pasco Aquatic Center , Pasco",exposure,outdoor,outdoor,summer_pools
-115,0x549057d453f25869:0x1acef3554b163e2,Wild Waves Theme & Water Park,exposure,outdoor,outdoor,summer_pools
-116,,"Slidewaters , Lake Chelan",exposure,outdoor,outdoor,summer_pools
-117,,"Surf ‘n Slide Waterpark , Moses Lake",exposure,outdoor,outdoor,summer_pools
-118,,"Splash Zone , Ephrata",exposure,outdoor,outdoor,summer_pools
-119,,"Birch Bay Waterslides , Birch Bay",exposure,outdoor,outdoor,summer_pools
-120,,About the Author,exposure,outdoor,outdoor,summer_pools
-121,,Kali Sakai,exposure,outdoor,outdoor,summer_pools
-122,,Best Indoor Swimming Pools for Kids and Families Around Seattle,exposure,outdoor,outdoor,summer_pools
-123,,Bringing Home Baby: The 20 Essentials You Actually Need,exposure,outdoor,outdoor,summer_pools
-124,,Read More,exposure,outdoor,outdoor,summer_pools
-125,,Step Inside Seattle’s Brand-New Christmas Towne,exposure,outdoor,indoor,summer_pools
-126,,Magical Winter Activities for Families in Greater Seattle,exposure,outdoor,outdoor,summer_pools
-127,,The Weekender: Family Fun Ideas for Nov. 27–29,exposure,outdoor,outdoor,summer_pools
-128,,Free Family Activities in December Around Seattle and Beyond,exposure,outdoor,outdoor,summer_pools
-129,,Seattle-Area Family Calendar,exposure,outdoor,outdoor,summer_pools
-130,,Deck the Boughs,exposure,outdoor,outdoor,summer_pools
-131,,Story Time with Seattle Botanic Gardens,exposure,outdoor,outdoor,summer_pools
-132,,Seattle Festival of Trees,exposure,outdoor,outdoor,summer_pools
-133,,Open:,exposure,outdoor,outdoor,summer_pools
-134,,Water temp:,exposure,outdoor,outdoor,summer_pools
-135,,Overview:,exposure,outdoor,outdoor,summer_pools
-136,,Tips:,exposure,outdoor,outdoor,summer_pools
-137,,Reservations:,exposure,outdoor,outdoor,summer_pools
-138,,Reservations,exposure,outdoor,outdoor,summer_pools
-139,,Open,exposure,outdoor,outdoor,summer_pools
-140,,Water temp,exposure,outdoor,outdoor,summer_pools
-141,,Overview,exposure,outdoor,outdoor,summer_pools
-142,,Tips,exposure,outdoor,outdoor,summer_pools
-143,,For tots:,exposure,outdoor,outdoor,summer_pools
-144,,Deals:,exposure,outdoor,outdoor,summer_pools
-145,,Deals,exposure,outdoor,outdoor,summer_pools
-146,0x549040520c07593f:0xbc48eb3698c1b451,Delridge,exposure,outdoor,outdoor,play_equipment
-147,0x549041aa2a382ebd:0xa4989ef2ab1dec1c,Cottage grove,exposure,outdoor,outdoor,play_equipment
-148,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E. C. Hughes,exposure,outdoor,outdoor,play_equipment
-149,,EC Hughes,exposure,outdoor,outdoor,play_equipment
-150,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E.C. Hughes,exposure,outdoor,outdoor,play_equipment
-151,,West crest north,exposure,outdoor,outdoor,play_equipment
-152,,Highland Park,exposure,outdoor,outdoor,play_equipment
-153,,West crest south,exposure,outdoor,outdoor,play_equipment
-154,,Rox Hill,exposure,outdoor,outdoor,play_equipment
-155,0x54904139d8f5169d:0xe7921cfad18b2bfd,Lincoln park,exposure,outdoor,outdoor,play_equipment
-156,,Lincoln Park North,exposure,outdoor,outdoor,play_equipment
-157,,Lincoln Park Beach Swings,exposure,outdoor,outdoor,play_equipment
-158,,Rainier Plainfield,exposure,outdoor,outdoor,play_equipment
-159,,Rainier Play Field,exposure,outdoor,outdoor,play_equipment
-160,,Genesee community center,exposure,outdoor,outdoor,play_equipment
-161,,Gennesee Playfield Playground,exposure,outdoor,outdoor,play_equipment
-162,,Genesee Playfield Playground,exposure,outdoor,outdoor,play_equipment
-163,,Genesee HQ Play Area,exposure,outdoor,outdoor,play_equipment
-164,0x54906a172801aa35:0x2fdcee6f399e6acb,Lakewood park,exposure,outdoor,outdoor,play_equipment
-165,,Alki PG Whales Tail Play Area,exposure,outdoor,outdoor,play_equipment
-166,0x549041236a2333ab:0x9bae9a5ca3244b75,Lowman Beach Park,exposure,outdoor,outdoor,play_equipment
-167,,Hiawatha PF Play Area,exposure,outdoor,outdoor,play_equipment
-168,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park,exposure,outdoor,outdoor,play_equipment
-169,0x5490408898235199:0x4a880b9081fed04b,Alki Playground,exposure,outdoor,outdoor,play_equipment
-170,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park Play Area,exposure,outdoor,outdoor,play_equipment
-171,,Hiawatha Play Area,exposure,outdoor,outdoor,play_equipment
-172,0x549042299388ed0f:0x8fd669844bc1abf0,South Park Play Area,exposure,outdoor,outdoor,play_equipment
-173,0x54904188105a61e7:0x50093b6bfd6a3aea,Duwamish waterway Park,exposure,outdoor,outdoor,play_equipment
-174,,Riverview park,exposure,outdoor,outdoor,play_equipment
-175,,Riverview,exposure,outdoor,outdoor,play_equipment
-176,,SW PPool,exposure,outdoor,outdoor,play_equipment
-177,,SWPool,exposure,outdoor,outdoor,play_equipment
-178,,High Point,exposure,outdoor,outdoor,play_equipment
-179,0x54904102670290e3:0x7a2505080ba32455,Fairmount,exposure,outdoor,outdoor,play_equipment
-180,0x549041a779bf30b1:0x280c31204761044b,Puget Ridge,exposure,outdoor,outdoor,play_equipment
-181,,SW Pool,exposure,outdoor,outdoor,play_equipment
-182,,Myrtle Reservoir,exposure,outdoor,outdoor,play_equipment
-183,,Highpoint,exposure,outdoor,outdoor,play_equipment
-184,0x549041f7edfa9933:0xf9109ba4f87d9fd2,Van Asselt,exposure,outdoor,outdoor,play_equipment
-185,,Georgetown,exposure,outdoor,outdoor,play_equipment
-186,,Benefit Playground,exposure,outdoor,outdoor,play_equipment
-187,0x54906a85556ff61b:0xb9e5bd4b39c582ad,Beacon Hill,exposure,outdoor,outdoor,play_equipment
-188,0x549041db2deea74f:0x7bce91325703d376,Maple Wood,exposure,outdoor,outdoor,play_equipment
-189,0x5490420d72cee0e5:0x2d72d04048afefc3,Rainier Beach Playfield,exposure,outdoor,outdoor,play_equipment
-190,0x54906a210c77f0f1:0x3c791c08c886fbb8,Seward Park,exposure,outdoor,outdoor,play_equipment
-191,,SPR,exposure,outdoor,outdoor,play_equipment
-192,,Beer Sheva Park,exposure,outdoor,outdoor,play_equipment
-193,,Beer Sheva,exposure,outdoor,outdoor,play_equipment
-194,0x549042865d22daa5:0x4d97089d2e92afcc,Lakeridge,exposure,outdoor,outdoor,play_equipment
-195,0x5490419346d208f1:0xc034f77d7b94cfd6,Oxbow,exposure,outdoor,outdoor,play_equipment
-196,0x54904206939c711b:0x5b97e53c917fc3d1,Othello Playground,exposure,outdoor,outdoor,play_equipment
-197,,Brighton Playground,exposure,outdoor,outdoor,play_equipment
-198,0x549042021507260d:0x26203c7ecacc913a,John C Little,exposure,outdoor,outdoor,play_equipment
-199,0x5490427ac3609d0b:0x45e36b915052125c,Hutchinson,exposure,outdoor,outdoor,play_equipment
-200,0x549041e23494a30d:0x771828519efd72d,Dearborn Playground,exposure,outdoor,outdoor,play_equipment
-201,0x54906a5e2ee919af:0xde28e87032653272,Mt. Baker Playground,exposure,outdoor,outdoor,play_equipment
-202,,Brander Gardens,exposure,outdoor,outdoor,play_equipment
-203,0x54906af2e600d7c5:0xffbbbce2228b39bb,Sam Smith,exposure,outdoor,outdoor,play_equipment
-204,,Coleman,exposure,outdoor,outdoor,play_equipment
-205,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman,exposure,outdoor,outdoor,play_equipment
-206,0x54906adcd16dab1d:0x13d404487be4a424,Garfield,exposure,outdoor,outdoor,play_equipment
-207,0x54906ad8aa712abd:0x6de39146798eb388,Madrona Playground,exposure,outdoor,outdoor,play_equipment
-208,0x54906ac1ea0e943d:0x404f47362c0cc4f6,Pratt Playground,exposure,outdoor,outdoor,play_equipment
-209,,Peppi’s Playground,exposure,outdoor,outdoor,play_equipment
-210,,Children’s International Park,exposure,outdoor,outdoor,play_equipment
-211,0x54906abad2c533a7:0x598f0f6c8013b92c,Occidental Park,exposure,outdoor,outdoor,play_equipment
-212,,Yessler Park,exposure,outdoor,outdoor,play_equipment
-213,,Yessler,exposure,outdoor,outdoor,play_equipment
-214,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo Park,exposure,outdoor,outdoor,play_equipment
-215,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo,exposure,outdoor,outdoor,play_equipment
-216,0x54906ac510cd72f5:0x6d528ca746627374,Firehouse Mini,exposure,outdoor,outdoor,play_equipment
-217,,Judkins Park,exposure,outdoor,outdoor,play_equipment
-218,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware,exposure,outdoor,outdoor,play_equipment
-219,0x54906b2b9d23a27f:0xf0820da4f4c55e5d,Powell Barnett,exposure,outdoor,outdoor,play_equipment
-220,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware Park,exposure,outdoor,outdoor,play_equipment
-221,,Jefferson Playground,exposure,outdoor,outdoor,play_equipment
-222,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman Park,exposure,outdoor,outdoor,play_equipment
-223,0x549014d2c30b409d:0x22fbce23b03f56e0,Washington Park,exposure,outdoor,outdoor,play_equipment
-224,0x549014c2baf38bb5:0xb6e98d65de859b0b,Montlake,exposure,outdoor,outdoor,play_equipment
-225,,Atlantic Street Playground,exposure,outdoor,outdoor,play_equipment
-226,,26th and Lynn,exposure,outdoor,outdoor,play_equipment
-227,,TT Minor,exposure,outdoor,outdoor,play_equipment
-228,0x549014b4309fc525:0x6be2e1185ecbbc8a,Madison Park,exposure,outdoor,outdoor,play_equipment
-229,,Madison Park Annex,exposure,outdoor,outdoor,play_equipment
-230,0x54901527fccc34dd:0x2cbf871ebbadc4b4,Volunteer Park,exposure,outdoor,outdoor,play_equipment
-231,0x54906b2ac49ffe0f:0x4a12d790e9046ab9,Prentis Frazier,exposure,outdoor,outdoor,play_equipment
-232,0x54906ad63b9c93f9:0x29961c2741ca4c3e,Plum Tree,exposure,outdoor,outdoor,play_equipment
-233,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller Playfield,exposure,outdoor,outdoor,play_equipment
-234,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke Park,exposure,outdoor,outdoor,play_equipment
-235,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke,exposure,outdoor,outdoor,play_equipment
-236,0x54906ad66ee56089:0x77df68a577aefee6,Homer Harris,exposure,outdoor,outdoor,play_equipment
-237,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller CC Play Area,exposure,outdoor,outdoor,play_equipment
-238,0x54906acd080dfa7d:0x800e21415769f540,Cal Anderson,exposure,outdoor,outdoor,play_equipment
-239,,Laurelhurst Playground,exposure,outdoor,outdoor,play_equipment
-240,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,exposure,outdoor,outdoor,play_equipment
-241,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,exposure,outdoor,outdoor,play_equipment
-242,,Magnuson Park,exposure,outdoor,outdoor,play_equipment
-243,0x549014607e659b35:0x2be324c1406550f7,University Playground,exposure,outdoor,outdoor,play_equipment
-244,,West lake Park,exposure,outdoor,outdoor,play_equipment
-245,0x54901549b5d4c2ed:0xf599c320667bf1ee,Denny Playground,exposure,outdoor,outdoor,play_equipment
-246,,Froula Playground,exposure,outdoor,outdoor,play_equipment
-247,,Dahl Playground,exposure,outdoor,outdoor,play_equipment
-248,0x549013260766fcab:0xfc87270747a57cb2,Bryant Playground,exposure,outdoor,outdoor,play_equipment
-249,,West Queen Ann Playground,exposure,outdoor,outdoor,play_equipment
-250,0x549013a332bd0e47:0x16ac32c6545effcf,Matthews Beach Playground,exposure,outdoor,outdoor,play_equipment
-251,,Meadowbrook Playground,exposure,outdoor,outdoor,play_equipment
-252,0x54901536d19bb5b5:0x832e6ffb5cfed7de,Cascade Playground,exposure,outdoor,outdoor,play_equipment
-253,0x549014e19d8e27b3:0xd27f6ec94be65856,Rogers Playground,exposure,outdoor,outdoor,play_equipment
-254,0x549014653b57db05:0xc08da5e2f045a221,Cowen Playground,exposure,outdoor,outdoor,play_equipment
-255,,Cowan Playground,exposure,outdoor,outdoor,play_equipment
-256,0x5490147c9f4bdc19:0x63f131e297fc410e,Ravenna Playground,exposure,outdoor,outdoor,play_equipment
-257,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein Playground,exposure,outdoor,outdoor,play_equipment
-258,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein,exposure,outdoor,outdoor,play_equipment
-259,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge Playground,exposure,outdoor,outdoor,play_equipment
-260,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge,exposure,outdoor,outdoor,play_equipment
-261,0x54906acfb4f654bd:0x3a70af98ac95f3ec,Spring Street Mini Playground,exposure,outdoor,outdoor,play_equipment
-262,,Wallingford Playground,exposure,outdoor,outdoor,play_equipment
-263,0x5490145bc4e2a80f:0x625583c3b3c5ca5d,Meridian Playground,exposure,outdoor,outdoor,play_equipment
-264,0x5490146ccee920b7:0x885d9d5d6e1afa92,Green Lake Playground,exposure,outdoor,outdoor,play_equipment
-265,0x54901521f72b4b0f:0xfe32a42d319641e2,Maple Leaf Playground,exposure,outdoor,outdoor,play_equipment
-266,,Liston Springs Playground,exposure,outdoor,outdoor,play_equipment
-267,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres Playground,exposure,outdoor,outdoor,play_equipment
-268,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis Playground,exposure,outdoor,outdoor,play_equipment
-269,0x5490116473b05e7b:0x6fe25b245bb9514a,Virgil Flaim Playground,exposure,outdoor,outdoor,play_equipment
-270,0x54901175c9d497d1:0xc24227cb25aca3aa,Little Brook Playground,exposure,outdoor,outdoor,play_equipment
-271,0x5490117824a99cbf:0x7e613d1c42e0ee14,Cedar Playground,exposure,outdoor,outdoor,play_equipment
-272,0x54901402613183e9:0x9e69353e68ec08ea,Licton Springs Playground,exposure,outdoor,outdoor,play_equipment
-273,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres,exposure,outdoor,outdoor,play_equipment
-274,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis,exposure,outdoor,outdoor,play_equipment
-275,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate Playground,exposure,outdoor,outdoor,play_equipment
-276,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate,exposure,outdoor,outdoor,play_equipment
-277,0x549013e3c79dc2b3:0xa21f58720ce800ef,Victory Heights Playground,exposure,outdoor,outdoor,play_equipment
-278,0x5490115d020c0aeb:0xa52eeb0f75e5f312,Pinehurst Playground,exposure,outdoor,outdoor,play_equipment
-279,0x54901133f9fb9a87:0x61adcc32a2e2f27e,Bitter Lake Playground,exposure,outdoor,outdoor,play_equipment
-280,0x5490112f927722f1:0x71137f6ee0182189,Bitter Lake North,exposure,outdoor,outdoor,play_equipment
-281,,Carkeek Playgound,exposure,outdoor,outdoor,play_equipment
-282,0x549016c1bba40c75:0x9d785f61d7130af9,Carkeek Playground,exposure,outdoor,outdoor,play_equipment
-283,0x5490169b6ab34b35:0xd2fdb9de899d24fe,Crown Hill Playground,exposure,outdoor,outdoor,play_equipment
-284,0x54901682ee4a1f4f:0x2b93c1ebb0e3d935,Baker Park on Crown Hill,exposure,outdoor,outdoor,play_equipment
-285,0x549015d552078fdb:0xa4050c3ad2983d3c,Loyal Heights Playground,exposure,outdoor,outdoor,play_equipment
-286,0x5490141ef8c5aed3:0x5298f9a70dc313b0,Greenwood Playground,exposure,outdoor,outdoor,play_equipment
-287,0x549016a0326345d5:0xbb4248e0df6e0323,Sandel Playground,exposure,outdoor,outdoor,play_equipment
-288,,Soundview Playground,exposure,outdoor,outdoor,play_equipment
-289,0x549015d39c6c032f:0xcfafc6a0b5144bf,Salmon Bay Playground,exposure,outdoor,outdoor,play_equipment
-290,0x549015d9af80ff43:0x5a67001982058a1a,Webster Playground,exposure,outdoor,outdoor,play_equipment
-291,,Ballard Community Center Playground,exposure,outdoor,outdoor,play_equipment
-292,0x549015cddc1914b9:0x2204a2a0d58a37fd,Ballard Corners Playground,exposure,outdoor,outdoor,play_equipment
-293,0x549017f57d40ab63:0xb18b9688d7a9fed1,Golden Gardens Playground,exposure,outdoor,outdoor,play_equipment
-294,0x549015b5e52916ef:0xa8c4e35402266515,Gilman Playground,exposure,outdoor,outdoor,play_equipment
-295,0x549015b20535d103:0xbbbcb60b220f7243,Ross Playground,exposure,outdoor,outdoor,play_equipment
-296,0x54901449b9e9fed5:0xcf79f6e411c0d1df,West Woodland Playground,exposure,outdoor,outdoor,play_equipment
-297,0x54901509a631663b:0xb8fc9b507a5c1f5,David Rodgers Playground,exposure,outdoor,outdoor,play_equipment
-298,,West Queen Anne Playground,exposure,outdoor,outdoor,play_equipment
-299,,Lawton Playground,exposure,outdoor,outdoor,play_equipment
-300,,Bay view Playground,exposure,outdoor,outdoor,play_equipment
-301,0x5490159cdb7f24db:0x989affa42782cb53,Bayview Playground,exposure,outdoor,outdoor,play_equipment
-302,,Magnolia Playground Swings,exposure,outdoor,outdoor,play_equipment
-303,,Magnolia Playground,exposure,outdoor,outdoor,play_equipment
-304,,Ella Bailey Playground,exposure,outdoor,outdoor,play_equipment
-305,,12 th and Howe Playground,exposure,outdoor,outdoor,play_equipment
-306,0x549015746f999d25:0xbb5ae8aace3acbc,Soundview Terrace Playground,exposure,outdoor,outdoor,play_equipment
-307,,Ella Bailey,exposure,outdoor,outdoor,play_equipment
-308,0x5490157338324259:0xbac82aed7cc78d54,Coe Playground,exposure,outdoor,outdoor,play_equipment
-309,,Kinnear Playground Swings,exposure,outdoor,outdoor,play_equipment
-310,,Bay View Kinnear,exposure,outdoor,outdoor,play_equipment
-311,0x549015698959432d:0xffbce75e1154d18c,Bayview Kinnear Playground,exposure,outdoor,outdoor,play_equipment
-312,,Ward Spring Playground,exposure,outdoor,outdoor,play_equipment
-313,0x54906a96fb9a9bb5:0x7961f5440df0a1dc,Jose Rizal,exposure,outdoor,outdoor,play_equipment
-314,,Bay Kracke Playground,exposure,outdoor,outdoor,play_equipment
-315,,Pathways Park,exposure,outdoor,outdoor,play_equipment
+6,0x54906ab22579184b:0x7b64e8eea04a8dc4,Seattle Art Museum,exposure,mixed,indoor,seattleattractions
+7,0x54906aad8804fa43:0x6b99e65de2d47683,Seattle Aquarium,exposure,mixed,indoor,seattleattractions
+8,0x5490154cbd561603:0x99a953b20bf0eb3e,Pacific Science Center,exposure,indoor,indoor,seattleattractions
+9,0x5490153bc0058c35:0x85f9776196864bd7,Museum of History & Industry (MOHAI),exposure,mixed,indoor,seattleattractions
+11,0x54901545d66b3b55:0x7b41db287e00e687,Chihuly Garden and Glass,exposure,outdoor,indoor,seattleattractions
+12,0x5490148b0b6c61a5:0xce1313c2cca564ca,Burke Museum of Natural History and Culture,exposure,indoor,indoor,seattleattractions
+14,,Wonders of the Seattle Center,exposure,indoor,indoor,youth_list
+15,,Waves of Adventure at Alki Beach,exposure,outdoor,indoor,youth_list
+16,,Thrills at iFLY Seattle,exposure,indoor,indoor,youth_list
+17,,Step into the Future at the Museum of Flight,exposure,indoor,indoor,youth_list
+19,,Seattle Asian Art Museum,exposure,indoor,indoor,youth_list
+22,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,exposure,indoor,indoor,youth_list
+26,,Games at the Seattle Pinball Museum,exposure,indoor,indoor,youth_list
+27,,Get Lost at the Olympic Sculpture Park,exposure,outdoor,indoor,youth_list
+28,,Final Thoughts,exposure,outdoor,indoor,youth_list
+30,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,exposure,indoor,indoor,youth_list
+31,,Water at Alki Beach,exposure,outdoor,indoor,youth_list
+32,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,exposure,outdoor,outdoor,youth_list
+34,0x54906abc593b1fe1:0x6b1488158843421b,the Seattle Pinball Museum,exposure,indoor,indoor,youth_list
+37,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,exposure,outdoor,outdoor,youth_list
+42,,Seattle Museums and Landmarks to See,exposure,indoor,indoor,youth_list
+46,,More tween and teen entertainment:,exposure,outdoor,outdoor,youth_list
+51,,Get them moving,exposure,outdoor,indoor,youth_list
+54,,Skate parks,exposure,outdoor,indoor,youth_list
+57,,"The Paramount, Moore and Neptune theaters",exposure,indoor,indoor,youth_list
+58,,Awesome Arcades,exposure,indoor,indoor,youth_list
+59,,Ice Box Arcade,exposure,indoor,indoor,youth_list
+60,,Dorky’s Arcade,exposure,indoor,indoor,youth_list
+61,,Memory Lane Arcade,exposure,indoor,indoor,youth_list
+68,,Step Inside Seattle’s Brand-New Christmas Towne,exposure,indoor,indoor,youth_list
+80,,Hat ‘n’ Boots,exposure,outdoor,indoor,youth_list
+82,,‘Crow With Fries’,exposure,outdoor,indoor,youth_list
+83,,Two-hump camels and the ‘Black Sun’,exposure,mixed,indoor,youth_list
+89,,Step Inside Seattle’s Brand-New Christmas Towne,exposure,indoor,indoor,youth_list
+99,,Fun fact:,exposure,indoor,indoor,youth_list
+100,,Seattle swimming pools,exposure,outdoor,outdoor,summer_pools
+101,,Mounger Pool,exposure,outdoor,outdoor,summer_pools
+102,,Eastside outdoor pools,exposure,outdoor,outdoor,summer_pools
+103,0x549012e67d3dbccb:0xd5887be41230ed0,Peter Kirk Pool,exposure,outdoor,outdoor,summer_pools
+104,0x549067fe998f9aab:0x45b7e8ada0a876c,Henry Moses Aquatic Center,exposure,outdoor,outdoor,summer_pools
+105,,South Sound-area outdoor pools,exposure,outdoor,outdoor,summer_pools
+106,0x549054c1295aff8f:0xd7a16321cfcc7e7,Kandle Pool,exposure,outdoor,outdoor,summer_pools
+107,,Edwards Family Aquatic Center,exposure,outdoor,outdoor,summer_pools
+108,,"Vashon Pool , Vashon Island",exposure,outdoor,outdoor,summer_pools
+109,,"Tenino Quarry Pool , Tenino",exposure,outdoor,indoor,summer_pools
+110,,Water parks around Washington,exposure,outdoor,outdoor,summer_pools
+111,,"Pasco Aquatic Center , Pasco",exposure,outdoor,outdoor,summer_pools
+112,0x549057d453f25869:0x1acef3554b163e2,Wild Waves Theme & Water Park,exposure,outdoor,outdoor,summer_pools
+113,,"Slidewaters , Lake Chelan",exposure,outdoor,outdoor,summer_pools
+114,,"Surf ‘n Slide Waterpark , Moses Lake",exposure,outdoor,outdoor,summer_pools
+115,,"Splash Zone , Ephrata",exposure,outdoor,outdoor,summer_pools
+116,,"Birch Bay Waterslides , Birch Bay",exposure,outdoor,outdoor,summer_pools
+117,,About the Author,exposure,outdoor,outdoor,summer_pools
+118,,Kali Sakai,exposure,outdoor,outdoor,summer_pools
+119,,Best Indoor Swimming Pools for Kids and Families Around Seattle,exposure,outdoor,outdoor,summer_pools
+120,,Bringing Home Baby: The 20 Essentials You Actually Need,exposure,outdoor,outdoor,summer_pools
+121,,Read More,exposure,outdoor,outdoor,summer_pools
+122,,Step Inside Seattle’s Brand-New Christmas Towne,exposure,outdoor,indoor,summer_pools
+123,,Magical Winter Activities for Families in Greater Seattle,exposure,outdoor,outdoor,summer_pools
+124,,The Weekender: Family Fun Ideas for Nov. 27–29,exposure,outdoor,outdoor,summer_pools
+125,,Free Family Activities in December Around Seattle and Beyond,exposure,outdoor,outdoor,summer_pools
+126,,Seattle-Area Family Calendar,exposure,outdoor,outdoor,summer_pools
+127,,Deck the Boughs,exposure,outdoor,outdoor,summer_pools
+128,,Story Time with Seattle Botanic Gardens,exposure,outdoor,outdoor,summer_pools
+129,,Seattle Festival of Trees,exposure,outdoor,outdoor,summer_pools
+130,,Open:,exposure,outdoor,outdoor,summer_pools
+131,,Water temp:,exposure,outdoor,outdoor,summer_pools
+132,,Overview:,exposure,outdoor,outdoor,summer_pools
+133,,Tips:,exposure,outdoor,outdoor,summer_pools
+134,,Reservations:,exposure,outdoor,outdoor,summer_pools
+135,,Reservations,exposure,outdoor,outdoor,summer_pools
+136,,Open,exposure,outdoor,outdoor,summer_pools
+137,,Water temp,exposure,outdoor,outdoor,summer_pools
+138,,Overview,exposure,outdoor,outdoor,summer_pools
+139,,Tips,exposure,outdoor,outdoor,summer_pools
+140,,For tots:,exposure,outdoor,outdoor,summer_pools
+141,,Deals:,exposure,outdoor,outdoor,summer_pools
+142,,Deals,exposure,outdoor,outdoor,summer_pools
+143,0x549040520c07593f:0xbc48eb3698c1b451,Delridge,exposure,outdoor,outdoor,play_equipment
+144,0x549041aa2a382ebd:0xa4989ef2ab1dec1c,Cottage grove,exposure,outdoor,outdoor,play_equipment
+145,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E. C. Hughes,exposure,outdoor,outdoor,play_equipment
+146,,EC Hughes,exposure,outdoor,outdoor,play_equipment
+147,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E.C. Hughes,exposure,outdoor,outdoor,play_equipment
+148,,West crest north,exposure,outdoor,outdoor,play_equipment
+149,,Highland Park,exposure,outdoor,outdoor,play_equipment
+150,,West crest south,exposure,outdoor,outdoor,play_equipment
+151,,Rox Hill,exposure,outdoor,outdoor,play_equipment
+152,0x54904139d8f5169d:0xe7921cfad18b2bfd,Lincoln park,exposure,outdoor,outdoor,play_equipment
+153,,Lincoln Park North,exposure,outdoor,outdoor,play_equipment
+154,,Lincoln Park Beach Swings,exposure,outdoor,outdoor,play_equipment
+155,,Rainier Plainfield,exposure,outdoor,outdoor,play_equipment
+156,,Rainier Play Field,exposure,outdoor,outdoor,play_equipment
+157,,Genesee community center,exposure,outdoor,outdoor,play_equipment
+158,,Gennesee Playfield Playground,exposure,outdoor,outdoor,play_equipment
+159,,Genesee Playfield Playground,exposure,outdoor,outdoor,play_equipment
+160,,Genesee HQ Play Area,exposure,outdoor,outdoor,play_equipment
+161,0x54906a172801aa35:0x2fdcee6f399e6acb,Lakewood park,exposure,outdoor,outdoor,play_equipment
+162,,Alki PG Whales Tail Play Area,exposure,outdoor,outdoor,play_equipment
+163,0x549041236a2333ab:0x9bae9a5ca3244b75,Lowman Beach Park,exposure,outdoor,outdoor,play_equipment
+164,,Hiawatha PF Play Area,exposure,outdoor,outdoor,play_equipment
+165,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park,exposure,outdoor,outdoor,play_equipment
+166,0x5490408898235199:0x4a880b9081fed04b,Alki Playground,exposure,outdoor,outdoor,play_equipment
+167,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park Play Area,exposure,outdoor,outdoor,play_equipment
+168,,Hiawatha Play Area,exposure,outdoor,outdoor,play_equipment
+169,0x549042299388ed0f:0x8fd669844bc1abf0,South Park Play Area,exposure,outdoor,outdoor,play_equipment
+170,0x54904188105a61e7:0x50093b6bfd6a3aea,Duwamish waterway Park,exposure,outdoor,outdoor,play_equipment
+171,,Riverview park,exposure,outdoor,outdoor,play_equipment
+172,,Riverview,exposure,outdoor,outdoor,play_equipment
+173,,SW PPool,exposure,outdoor,outdoor,play_equipment
+174,,SWPool,exposure,outdoor,outdoor,play_equipment
+175,,High Point,exposure,outdoor,outdoor,play_equipment
+176,0x54904102670290e3:0x7a2505080ba32455,Fairmount,exposure,outdoor,outdoor,play_equipment
+177,0x549041a779bf30b1:0x280c31204761044b,Puget Ridge,exposure,outdoor,outdoor,play_equipment
+178,,SW Pool,exposure,outdoor,outdoor,play_equipment
+179,,Myrtle Reservoir,exposure,outdoor,outdoor,play_equipment
+180,,Highpoint,exposure,outdoor,outdoor,play_equipment
+181,0x549041f7edfa9933:0xf9109ba4f87d9fd2,Van Asselt,exposure,outdoor,outdoor,play_equipment
+182,,Georgetown,exposure,outdoor,outdoor,play_equipment
+183,,Benefit Playground,exposure,outdoor,outdoor,play_equipment
+184,0x54906a85556ff61b:0xb9e5bd4b39c582ad,Beacon Hill,exposure,outdoor,outdoor,play_equipment
+185,0x549041db2deea74f:0x7bce91325703d376,Maple Wood,exposure,outdoor,outdoor,play_equipment
+186,0x5490420d72cee0e5:0x2d72d04048afefc3,Rainier Beach Playfield,exposure,outdoor,outdoor,play_equipment
+187,0x54906a210c77f0f1:0x3c791c08c886fbb8,Seward Park,exposure,outdoor,outdoor,play_equipment
+188,,SPR,exposure,outdoor,outdoor,play_equipment
+189,,Beer Sheva Park,exposure,outdoor,outdoor,play_equipment
+190,,Beer Sheva,exposure,outdoor,outdoor,play_equipment
+191,0x549042865d22daa5:0x4d97089d2e92afcc,Lakeridge,exposure,outdoor,outdoor,play_equipment
+192,0x5490419346d208f1:0xc034f77d7b94cfd6,Oxbow,exposure,outdoor,outdoor,play_equipment
+193,0x54904206939c711b:0x5b97e53c917fc3d1,Othello Playground,exposure,outdoor,outdoor,play_equipment
+194,,Brighton Playground,exposure,outdoor,outdoor,play_equipment
+195,0x549042021507260d:0x26203c7ecacc913a,John C Little,exposure,outdoor,outdoor,play_equipment
+196,0x5490427ac3609d0b:0x45e36b915052125c,Hutchinson,exposure,outdoor,outdoor,play_equipment
+197,0x549041e23494a30d:0x771828519efd72d,Dearborn Playground,exposure,outdoor,outdoor,play_equipment
+198,0x54906a5e2ee919af:0xde28e87032653272,Mt. Baker Playground,exposure,outdoor,outdoor,play_equipment
+199,,Brander Gardens,exposure,outdoor,outdoor,play_equipment
+200,0x54906af2e600d7c5:0xffbbbce2228b39bb,Sam Smith,exposure,outdoor,outdoor,play_equipment
+201,,Coleman,exposure,outdoor,outdoor,play_equipment
+202,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman,exposure,outdoor,outdoor,play_equipment
+203,0x54906adcd16dab1d:0x13d404487be4a424,Garfield,exposure,outdoor,outdoor,play_equipment
+204,0x54906ad8aa712abd:0x6de39146798eb388,Madrona Playground,exposure,outdoor,outdoor,play_equipment
+205,0x54906ac1ea0e943d:0x404f47362c0cc4f6,Pratt Playground,exposure,outdoor,outdoor,play_equipment
+206,,Peppi’s Playground,exposure,outdoor,outdoor,play_equipment
+207,,Children’s International Park,exposure,outdoor,outdoor,play_equipment
+208,0x54906abad2c533a7:0x598f0f6c8013b92c,Occidental Park,exposure,outdoor,outdoor,play_equipment
+209,,Yessler Park,exposure,outdoor,outdoor,play_equipment
+210,,Yessler,exposure,outdoor,outdoor,play_equipment
+211,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo Park,exposure,outdoor,outdoor,play_equipment
+212,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo,exposure,outdoor,outdoor,play_equipment
+213,0x54906ac510cd72f5:0x6d528ca746627374,Firehouse Mini,exposure,outdoor,outdoor,play_equipment
+214,,Judkins Park,exposure,outdoor,outdoor,play_equipment
+215,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware,exposure,outdoor,outdoor,play_equipment
+216,0x54906b2b9d23a27f:0xf0820da4f4c55e5d,Powell Barnett,exposure,outdoor,outdoor,play_equipment
+217,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware Park,exposure,outdoor,outdoor,play_equipment
+218,,Jefferson Playground,exposure,outdoor,outdoor,play_equipment
+219,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman Park,exposure,outdoor,outdoor,play_equipment
+220,0x549014d2c30b409d:0x22fbce23b03f56e0,Washington Park,exposure,outdoor,outdoor,play_equipment
+221,0x549014c2baf38bb5:0xb6e98d65de859b0b,Montlake,exposure,outdoor,outdoor,play_equipment
+222,,Atlantic Street Playground,exposure,outdoor,outdoor,play_equipment
+223,,26th and Lynn,exposure,outdoor,outdoor,play_equipment
+224,,TT Minor,exposure,outdoor,outdoor,play_equipment
+225,0x549014b4309fc525:0x6be2e1185ecbbc8a,Madison Park,exposure,outdoor,outdoor,play_equipment
+226,,Madison Park Annex,exposure,outdoor,outdoor,play_equipment
+227,0x54901527fccc34dd:0x2cbf871ebbadc4b4,Volunteer Park,exposure,outdoor,outdoor,play_equipment
+228,0x54906b2ac49ffe0f:0x4a12d790e9046ab9,Prentis Frazier,exposure,outdoor,outdoor,play_equipment
+229,0x54906ad63b9c93f9:0x29961c2741ca4c3e,Plum Tree,exposure,outdoor,outdoor,play_equipment
+230,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller Playfield,exposure,outdoor,outdoor,play_equipment
+231,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke Park,exposure,outdoor,outdoor,play_equipment
+232,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke,exposure,outdoor,outdoor,play_equipment
+233,0x54906ad66ee56089:0x77df68a577aefee6,Homer Harris,exposure,outdoor,outdoor,play_equipment
+234,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller CC Play Area,exposure,outdoor,outdoor,play_equipment
+235,0x54906acd080dfa7d:0x800e21415769f540,Cal Anderson,exposure,outdoor,outdoor,play_equipment
+236,,Laurelhurst Playground,exposure,outdoor,outdoor,play_equipment
+237,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,exposure,outdoor,outdoor,play_equipment
+238,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,exposure,outdoor,outdoor,play_equipment
+239,,Magnuson Park,exposure,outdoor,outdoor,play_equipment
+240,0x549014607e659b35:0x2be324c1406550f7,University Playground,exposure,outdoor,outdoor,play_equipment
+241,,West lake Park,exposure,outdoor,outdoor,play_equipment
+242,0x54901549b5d4c2ed:0xf599c320667bf1ee,Denny Playground,exposure,outdoor,outdoor,play_equipment
+243,,Froula Playground,exposure,outdoor,outdoor,play_equipment
+244,,Dahl Playground,exposure,outdoor,outdoor,play_equipment
+245,0x549013260766fcab:0xfc87270747a57cb2,Bryant Playground,exposure,outdoor,outdoor,play_equipment
+246,,West Queen Ann Playground,exposure,outdoor,outdoor,play_equipment
+247,0x549013a332bd0e47:0x16ac32c6545effcf,Matthews Beach Playground,exposure,outdoor,outdoor,play_equipment
+248,,Meadowbrook Playground,exposure,outdoor,outdoor,play_equipment
+249,0x54901536d19bb5b5:0x832e6ffb5cfed7de,Cascade Playground,exposure,outdoor,outdoor,play_equipment
+250,0x549014e19d8e27b3:0xd27f6ec94be65856,Rogers Playground,exposure,outdoor,outdoor,play_equipment
+251,0x549014653b57db05:0xc08da5e2f045a221,Cowen Playground,exposure,outdoor,outdoor,play_equipment
+252,,Cowan Playground,exposure,outdoor,outdoor,play_equipment
+253,0x5490147c9f4bdc19:0x63f131e297fc410e,Ravenna Playground,exposure,outdoor,outdoor,play_equipment
+254,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein Playground,exposure,outdoor,outdoor,play_equipment
+255,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein,exposure,outdoor,outdoor,play_equipment
+256,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge Playground,exposure,outdoor,outdoor,play_equipment
+257,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge,exposure,outdoor,outdoor,play_equipment
+258,0x54906acfb4f654bd:0x3a70af98ac95f3ec,Spring Street Mini Playground,exposure,outdoor,outdoor,play_equipment
+259,,Wallingford Playground,exposure,outdoor,outdoor,play_equipment
+260,0x5490145bc4e2a80f:0x625583c3b3c5ca5d,Meridian Playground,exposure,outdoor,outdoor,play_equipment
+261,0x5490146ccee920b7:0x885d9d5d6e1afa92,Green Lake Playground,exposure,outdoor,outdoor,play_equipment
+262,0x54901521f72b4b0f:0xfe32a42d319641e2,Maple Leaf Playground,exposure,outdoor,outdoor,play_equipment
+263,,Liston Springs Playground,exposure,outdoor,outdoor,play_equipment
+264,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres Playground,exposure,outdoor,outdoor,play_equipment
+265,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis Playground,exposure,outdoor,outdoor,play_equipment
+266,0x5490116473b05e7b:0x6fe25b245bb9514a,Virgil Flaim Playground,exposure,outdoor,outdoor,play_equipment
+267,0x54901175c9d497d1:0xc24227cb25aca3aa,Little Brook Playground,exposure,outdoor,outdoor,play_equipment
+268,0x5490117824a99cbf:0x7e613d1c42e0ee14,Cedar Playground,exposure,outdoor,outdoor,play_equipment
+269,0x54901402613183e9:0x9e69353e68ec08ea,Licton Springs Playground,exposure,outdoor,outdoor,play_equipment
+270,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres,exposure,outdoor,outdoor,play_equipment
+271,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis,exposure,outdoor,outdoor,play_equipment
+272,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate Playground,exposure,outdoor,outdoor,play_equipment
+273,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate,exposure,outdoor,outdoor,play_equipment
+274,0x549013e3c79dc2b3:0xa21f58720ce800ef,Victory Heights Playground,exposure,outdoor,outdoor,play_equipment
+275,0x5490115d020c0aeb:0xa52eeb0f75e5f312,Pinehurst Playground,exposure,outdoor,outdoor,play_equipment
+276,0x54901133f9fb9a87:0x61adcc32a2e2f27e,Bitter Lake Playground,exposure,outdoor,outdoor,play_equipment
+277,0x5490112f927722f1:0x71137f6ee0182189,Bitter Lake North,exposure,outdoor,outdoor,play_equipment
+278,,Carkeek Playgound,exposure,outdoor,outdoor,play_equipment
+279,0x549016c1bba40c75:0x9d785f61d7130af9,Carkeek Playground,exposure,outdoor,outdoor,play_equipment
+280,0x5490169b6ab34b35:0xd2fdb9de899d24fe,Crown Hill Playground,exposure,outdoor,outdoor,play_equipment
+281,0x54901682ee4a1f4f:0x2b93c1ebb0e3d935,Baker Park on Crown Hill,exposure,outdoor,outdoor,play_equipment
+282,0x549015d552078fdb:0xa4050c3ad2983d3c,Loyal Heights Playground,exposure,outdoor,outdoor,play_equipment
+283,0x5490141ef8c5aed3:0x5298f9a70dc313b0,Greenwood Playground,exposure,outdoor,outdoor,play_equipment
+284,0x549016a0326345d5:0xbb4248e0df6e0323,Sandel Playground,exposure,outdoor,outdoor,play_equipment
+285,,Soundview Playground,exposure,outdoor,outdoor,play_equipment
+286,0x549015d39c6c032f:0xcfafc6a0b5144bf,Salmon Bay Playground,exposure,outdoor,outdoor,play_equipment
+287,0x549015d9af80ff43:0x5a67001982058a1a,Webster Playground,exposure,outdoor,outdoor,play_equipment
+288,,Ballard Community Center Playground,exposure,outdoor,outdoor,play_equipment
+289,0x549015cddc1914b9:0x2204a2a0d58a37fd,Ballard Corners Playground,exposure,outdoor,outdoor,play_equipment
+290,0x549017f57d40ab63:0xb18b9688d7a9fed1,Golden Gardens Playground,exposure,outdoor,outdoor,play_equipment
+291,0x549015b5e52916ef:0xa8c4e35402266515,Gilman Playground,exposure,outdoor,outdoor,play_equipment
+292,0x549015b20535d103:0xbbbcb60b220f7243,Ross Playground,exposure,outdoor,outdoor,play_equipment
+293,0x54901449b9e9fed5:0xcf79f6e411c0d1df,West Woodland Playground,exposure,outdoor,outdoor,play_equipment
+294,0x54901509a631663b:0xb8fc9b507a5c1f5,David Rodgers Playground,exposure,outdoor,outdoor,play_equipment
+295,,West Queen Anne Playground,exposure,outdoor,outdoor,play_equipment
+296,,Lawton Playground,exposure,outdoor,outdoor,play_equipment
+297,,Bay view Playground,exposure,outdoor,outdoor,play_equipment
+298,0x5490159cdb7f24db:0x989affa42782cb53,Bayview Playground,exposure,outdoor,outdoor,play_equipment
+299,,Magnolia Playground Swings,exposure,outdoor,outdoor,play_equipment
+300,,Magnolia Playground,exposure,outdoor,outdoor,play_equipment
+301,,Ella Bailey Playground,exposure,outdoor,outdoor,play_equipment
+302,,12 th and Howe Playground,exposure,outdoor,outdoor,play_equipment
+303,0x549015746f999d25:0xbb5ae8aace3acbc,Soundview Terrace Playground,exposure,outdoor,outdoor,play_equipment
+304,,Ella Bailey,exposure,outdoor,outdoor,play_equipment
+305,0x5490157338324259:0xbac82aed7cc78d54,Coe Playground,exposure,outdoor,outdoor,play_equipment
+306,,Kinnear Playground Swings,exposure,outdoor,outdoor,play_equipment
+307,,Bay View Kinnear,exposure,outdoor,outdoor,play_equipment
+308,0x549015698959432d:0xffbce75e1154d18c,Bayview Kinnear Playground,exposure,outdoor,outdoor,play_equipment
+309,,Ward Spring Playground,exposure,outdoor,outdoor,play_equipment
+310,0x54906a96fb9a9bb5:0x7961f5440df0a1dc,Jose Rizal,exposure,outdoor,outdoor,play_equipment
+311,,Bay Kracke Playground,exposure,outdoor,outdoor,play_equipment
+312,,Pathways Park,exposure,outdoor,outdoor,play_equipment
 0,0x549015d9bbc7c075:0x32b5c3e7fcc2a79a,National Nordic Museum,age_group,mixed_age,youth,seattleattractions
 3,0x5490fc1b165897a1:0x2b97684b0b8d2184,Washington State Fair Events Center,age_group,mixed_age,youth,seattleattractions
-10,0x5490153bc0058c35:0x85f9776196864bd7,Museum of History & Industry (MOHAI),age_group,youth,youth,seattleattractions
-14,,Things to Do in Downtown Seattle,age_group,youth,youth,youth_list
-15,,Wonders of the Seattle Center,age_group,youth,youth,youth_list
-16,,Waves of Adventure at Alki Beach,age_group,youth,youth,youth_list
-17,,Thrills at iFLY Seattle,age_group,youth,youth,youth_list
-18,,Step into the Future at the Museum of Flight,age_group,youth,youth,youth_list
-19,,Experience the Vibrancy of Pike Place Market,age_group,youth,youth,youth_list
-20,,Seattle Asian Art Museum,age_group,youth,youth,youth_list
-21,,Take a Day Tip to the San Juan Islands,age_group,youth,youth,youth_list
-22,,San Juan Islands,age_group,youth,mixed_age,youth_list
-23,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,age_group,youth,youth,youth_list
-24,,n Underground Tour,age_group,youth,youth,youth_list
-25,,Seattle Underground Walking Tour,age_group,youth,youth,youth_list
-26,0x54906aadf98c7f51:0xa5209073def1dac6,Seattle Great Wheel,age_group,youth,youth,youth_list
-27,,Games at the Seattle Pinball Museum,age_group,youth,youth,youth_list
-28,,Get Lost at the Olympic Sculpture Park,age_group,youth,youth,youth_list
-29,,Final Thoughts,age_group,youth,youth,youth_list
-30,,Thrilling Escape Room,age_group,youth,youth,youth_list
-31,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,age_group,youth,youth,youth_list
-32,,Water at Alki Beach,age_group,youth,youth,youth_list
-33,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,age_group,youth,youth,youth_list
-34,0x54906aad8804fa43:0x6b99e65de2d47683,Seattle Aquarium,age_group,youth,youth,youth_list
-35,0x54906abc593b1fe1:0x6b1488158843421b,the Seattle Pinball Museum,age_group,youth,youth,youth_list
-36,0x54906aadf98c7f51:0xa5209073def1dac6,Seattle Great Wheel,age_group,youth,youth,youth_list
-37,0x54906aadefc01a6b:0x42f2999417bb97ab,Wings Over Washington,age_group,youth,youth,youth_list
-38,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,age_group,youth,youth,youth_list
-39,,Fox Hunt City Adventure,age_group,youth,youth,youth_list
-40,,Things to Know Before a Seattle Trip With Kids and Teens,age_group,youth,youth,youth_list
-41,,Where to Stay in Seattle: Inn at the Market,age_group,youth,youth,youth_list
-42,0x54906ab2eaf4a2fd:0xf9bd4dd59b7a6d3,Pike Place Market and the Seattle Waterfront,age_group,youth,youth,youth_list
-43,,Seattle Museums and Landmarks to See,age_group,youth,youth,youth_list
-44,,Where to Eat and Find Great Coffee in Seattle,age_group,youth,youth,youth_list
-45,,"Seattle’s Music, Record Stores and Grunge History",age_group,youth,youth,youth_list
-46,,Independent summertime adventures,age_group,youth,youth,youth_list
-47,,More tween and teen entertainment:,age_group,youth,youth,youth_list
-48,,"Gaming, IRL",age_group,youth,youth,youth_list
-49,0x549015c78c2788ab:0xb3cf7bf198776515,Mox Boarding House,age_group,youth,youth,youth_list
-50,,Zulu’s Board Game Cafe,age_group,youth,youth,youth_list
-51,,Tacoma Games,age_group,youth,youth,youth_list
-52,,Get them moving,age_group,youth,youth,youth_list
-53,,Ice skating or roller skating,age_group,youth,youth,youth_list
-54,,Driving ranges,age_group,youth,youth,youth_list
-55,,Skate parks,age_group,youth,youth,youth_list
-56,,Live events,age_group,youth,youth,youth_list
-57,,The Vera Project,age_group,youth,youth,youth_list
-58,,"The Paramount, Moore and Neptune theaters",age_group,youth,youth,youth_list
-59,,Awesome Arcades,age_group,youth,youth,youth_list
-60,,Ice Box Arcade,age_group,youth,youth,youth_list
-61,,Dorky’s Arcade,age_group,youth,youth,youth_list
-62,,Memory Lane Arcade,age_group,youth,youth,youth_list
-63,,About the Author,age_group,youth,youth,youth_list
-64,,Kari Hanson,age_group,youth,youth,youth_list
-65,,The Invisible Epidemic of Youth Experiencing Homelessness in Puget Sound,age_group,youth,youth,youth_list
-66,,My Kid Did What?! Effective Responses to Tweens’ Mistakes,age_group,youth,youth,youth_list
-67,,Read More,age_group,youth,mixed_age,youth_list
-68,,Stroll Down Candy Cane Lane in Ravenna,age_group,youth,youth,youth_list
-69,,Step Inside Seattle’s Brand-New Christmas Towne,age_group,youth,mixed_age,youth_list
-70,,Magical Winter Activities for Families in Greater Seattle,age_group,youth,mixed_age,youth_list
-71,,The Weekender: Family Fun Ideas for Nov. 27–29,age_group,youth,youth,youth_list
-72,,Seattle-Area Family Calendar,age_group,youth,mixed_age,youth_list
-73,,Deck the Boughs,age_group,youth,youth,youth_list
-74,,Yeti Scavenger Hunt,age_group,youth,youth,youth_list
-75,,Arcade at North Bellevue Community Center,age_group,youth,youth,youth_list
-76,,First up:,age_group,youth,youth,youth_list
-77,,Up next:,age_group,youth,youth,youth_list
-78,,Seattle’s coolest photo ops,age_group,youth,youth,youth_list
-79,,More adventures for Seattle-area families:,age_group,mixed_age,youth,youth_list
-80,0x5490150128a784bd:0x9ddb04f1ce7199df,Fremont Troll,age_group,mixed_age,youth,youth_list
-81,,Hat ‘n’ Boots,age_group,mixed_age,youth,youth_list
-82,0x54906ab259528c69:0x2034aac2267a1e23,The Gum Wall,age_group,mixed_age,youth,youth_list
-83,,‘Crow With Fries’,age_group,mixed_age,youth,youth_list
-84,,Two-hump camels and the ‘Black Sun’,age_group,mixed_age,youth,youth_list
-85,,About the Author,age_group,mixed_age,youth,youth_list
-86,,Nancy Chaney,age_group,mixed_age,youth,youth_list
-87,,Seattle-Area Holiday Activities to Make the Season Sparkle on a Budget,age_group,mixed_age,youth,youth_list
-88,,Awesome Fall Activities Around Seattle That Get the Family Out of the House,age_group,mixed_age,youth,youth_list
-89,,Read More,age_group,mixed_age,youth,youth_list
-90,,Step Inside Seattle’s Brand-New Christmas Towne,age_group,mixed_age,youth,youth_list
-91,,Magical Winter Activities for Families in Greater Seattle,age_group,mixed_age,youth,youth_list
-92,,The Weekender: Family Fun Ideas for Nov. 27–29,age_group,mixed_age,youth,youth_list
-93,,Free Family Activities in December Around Seattle and Beyond,age_group,mixed_age,youth,youth_list
-94,,Seattle-Area Family Calendar,age_group,mixed_age,youth,youth_list
-95,,Deck the Boughs,age_group,mixed_age,youth,youth_list
-96,,Seattle Festival of Trees,age_group,mixed_age,youth,youth_list
-97,,Yeti Scavenger Hunt,age_group,mixed_age,youth,youth_list
-98,,First stop:,age_group,mixed_age,youth,youth_list
-99,,Next stop:,age_group,mixed_age,youth,youth_list
-100,,Fun fact:,age_group,mixed_age,youth,youth_list
-141,,Overview,age_group,youth,youth,summer_pools
-142,,Tips,age_group,youth,youth,summer_pools
-146,0x549040520c07593f:0xbc48eb3698c1b451,Delridge,age_group,mixed_age,mixed_age,play_equipment
-147,0x549041aa2a382ebd:0xa4989ef2ab1dec1c,Cottage grove,age_group,mixed_age,mixed_age,play_equipment
-148,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E. C. Hughes,age_group,mixed_age,children,play_equipment
-149,,EC Hughes,age_group,mixed_age,children,play_equipment
-150,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E.C. Hughes,age_group,children,mixed_age,play_equipment
-151,,West crest north,age_group,mixed_age,children,play_equipment
-152,,Highland Park,age_group,mixed_age,children,play_equipment
-153,,West crest south,age_group,mixed_age,mixed_age,play_equipment
-154,,Rox Hill,age_group,mixed_age,mixed_age,play_equipment
-155,0x54904139d8f5169d:0xe7921cfad18b2bfd,Lincoln park,age_group,mixed_age,children,play_equipment
-156,,Lincoln Park North,age_group,children,mixed_age,play_equipment
-157,,Lincoln Park Beach Swings,age_group,mixed_age,mixed_age,play_equipment
-158,,Rainier Plainfield,age_group,preschoolers,mixed_age,play_equipment
-159,,Rainier Play Field,age_group,mixed_age,preschoolers,play_equipment
-160,,Genesee community center,age_group,mixed_age,mixed_age,play_equipment
-161,,Gennesee Playfield Playground,age_group,children,mixed_age,play_equipment
-162,,Genesee Playfield Playground,age_group,mixed_age,children,play_equipment
-163,,Genesee HQ Play Area,age_group,children,children,play_equipment
-164,0x54906a172801aa35:0x2fdcee6f399e6acb,Lakewood park,age_group,mixed_age,mixed_age,play_equipment
-165,,Alki PG Whales Tail Play Area,age_group,mixed_age,children,play_equipment
-166,0x549041236a2333ab:0x9bae9a5ca3244b75,Lowman Beach Park,age_group,mixed_age,mixed_age,play_equipment
-167,,Hiawatha PF Play Area,age_group,mixed_age,children,play_equipment
-168,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park,age_group,mixed_age,children,play_equipment
-169,0x5490408898235199:0x4a880b9081fed04b,Alki Playground,age_group,mixed_age,mixed_age,play_equipment
-170,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park Play Area,age_group,children,mixed_age,play_equipment
-171,,Hiawatha Play Area,age_group,children,children,play_equipment
-172,0x549042299388ed0f:0x8fd669844bc1abf0,South Park Play Area,age_group,mixed_age,children,play_equipment
-173,0x54904188105a61e7:0x50093b6bfd6a3aea,Duwamish waterway Park,age_group,children,mixed_age,play_equipment
-174,,Riverview park,age_group,children,mixed_age,play_equipment
-175,,Riverview,age_group,mixed_age,children,play_equipment
-176,,SW PPool,age_group,preschoolers,mixed_age,play_equipment
-177,,SWPool,age_group,mixed_age,children,play_equipment
-178,,High Point,age_group,mixed_age,mixed_age,play_equipment
-179,0x54904102670290e3:0x7a2505080ba32455,Fairmount,age_group,mixed_age,mixed_age,play_equipment
-180,0x549041a779bf30b1:0x280c31204761044b,Puget Ridge,age_group,mixed_age,mixed_age,play_equipment
-181,,SW Pool,age_group,mixed_age,preschoolers,play_equipment
-182,,Myrtle Reservoir,age_group,mixed_age,mixed_age,play_equipment
-183,,Highpoint,age_group,children,children,play_equipment
-184,0x549041f7edfa9933:0xf9109ba4f87d9fd2,Van Asselt,age_group,mixed_age,mixed_age,play_equipment
-185,,Georgetown,age_group,mixed_age,mixed_age,play_equipment
-186,,Benefit Playground,age_group,mixed_age,mixed_age,play_equipment
-187,0x54906a85556ff61b:0xb9e5bd4b39c582ad,Beacon Hill,age_group,mixed_age,mixed_age,play_equipment
-188,0x549041db2deea74f:0x7bce91325703d376,Maple Wood,age_group,mixed_age,mixed_age,play_equipment
-189,0x5490420d72cee0e5:0x2d72d04048afefc3,Rainier Beach Playfield,age_group,mixed_age,mixed_age,play_equipment
-190,0x54906a210c77f0f1:0x3c791c08c886fbb8,Seward Park,age_group,mixed_age,mixed_age,play_equipment
-191,,SPR,age_group,mixed_age,children,play_equipment
-192,,Beer Sheva Park,age_group,children,mixed_age,play_equipment
-193,,Beer Sheva,age_group,mixed_age,children,play_equipment
-194,0x549042865d22daa5:0x4d97089d2e92afcc,Lakeridge,age_group,mixed_age,mixed_age,play_equipment
-195,0x5490419346d208f1:0xc034f77d7b94cfd6,Oxbow,age_group,children,mixed_age,play_equipment
-196,0x54904206939c711b:0x5b97e53c917fc3d1,Othello Playground,age_group,mixed_age,mixed_age,play_equipment
-197,,Brighton Playground,age_group,mixed_age,mixed_age,play_equipment
-198,0x549042021507260d:0x26203c7ecacc913a,John C Little,age_group,mixed_age,mixed_age,play_equipment
-199,0x5490427ac3609d0b:0x45e36b915052125c,Hutchinson,age_group,children,mixed_age,play_equipment
-200,0x549041e23494a30d:0x771828519efd72d,Dearborn Playground,age_group,mixed_age,mixed_age,play_equipment
-201,0x54906a5e2ee919af:0xde28e87032653272,Mt. Baker Playground,age_group,mixed_age,mixed_age,play_equipment
-202,,Brander Gardens,age_group,mixed_age,mixed_age,play_equipment
-203,0x54906af2e600d7c5:0xffbbbce2228b39bb,Sam Smith,age_group,mixed_age,mixed_age,play_equipment
-204,,Coleman,age_group,children,children,play_equipment
-205,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman,age_group,mixed_age,mixed_age,play_equipment
-206,0x54906adcd16dab1d:0x13d404487be4a424,Garfield,age_group,mixed_age,mixed_age,play_equipment
-207,0x54906ad8aa712abd:0x6de39146798eb388,Madrona Playground,age_group,mixed_age,mixed_age,play_equipment
-208,0x54906ac1ea0e943d:0x404f47362c0cc4f6,Pratt Playground,age_group,mixed_age,mixed_age,play_equipment
-209,,Peppi’s Playground,age_group,mixed_age,mixed_age,play_equipment
-210,,Children’s International Park,age_group,mixed_age,children,play_equipment
-211,0x54906abad2c533a7:0x598f0f6c8013b92c,Occidental Park,age_group,preschoolers,mixed_age,play_equipment
-212,,Yessler Park,age_group,mixed_age,preschoolers,play_equipment
-213,,Yessler,age_group,preschoolers,mixed_age,play_equipment
-214,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo Park,age_group,preschoolers,mixed_age,play_equipment
-215,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo,age_group,preschoolers,mixed_age,play_equipment
-216,0x54906ac510cd72f5:0x6d528ca746627374,Firehouse Mini,age_group,mixed_age,mixed_age,play_equipment
-217,,Judkins Park,age_group,mixed_age,children,play_equipment
-218,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware,age_group,children,mixed_age,play_equipment
-219,0x54906b2b9d23a27f:0xf0820da4f4c55e5d,Powell Barnett,age_group,mixed_age,mixed_age,play_equipment
-220,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware Park,age_group,mixed_age,children,play_equipment
-221,,Jefferson Playground,age_group,mixed_age,mixed_age,play_equipment
-222,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman Park,age_group,mixed_age,mixed_age,play_equipment
-223,0x549014d2c30b409d:0x22fbce23b03f56e0,Washington Park,age_group,mixed_age,children,play_equipment
-224,0x549014c2baf38bb5:0xb6e98d65de859b0b,Montlake,age_group,mixed_age,mixed_age,play_equipment
-225,,Atlantic Street Playground,age_group,mixed_age,mixed_age,play_equipment
-226,,26th and Lynn,age_group,preschoolers,children,play_equipment
-227,,TT Minor,age_group,mixed_age,children,play_equipment
-228,0x549014b4309fc525:0x6be2e1185ecbbc8a,Madison Park,age_group,mixed_age,mixed_age,play_equipment
-229,,Madison Park Annex,age_group,mixed_age,mixed_age,play_equipment
-230,0x54901527fccc34dd:0x2cbf871ebbadc4b4,Volunteer Park,age_group,mixed_age,mixed_age,play_equipment
-231,0x54906b2ac49ffe0f:0x4a12d790e9046ab9,Prentis Frazier,age_group,mixed_age,mixed_age,play_equipment
-232,0x54906ad63b9c93f9:0x29961c2741ca4c3e,Plum Tree,age_group,children,mixed_age,play_equipment
-233,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller Playfield,age_group,mixed_age,mixed_age,play_equipment
-234,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke Park,age_group,mixed_age,mixed_age,play_equipment
-235,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke,age_group,mixed_age,mixed_age,play_equipment
-236,0x54906ad66ee56089:0x77df68a577aefee6,Homer Harris,age_group,preschoolers,mixed_age,play_equipment
-237,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller CC Play Area,age_group,mixed_age,children,play_equipment
-238,0x54906acd080dfa7d:0x800e21415769f540,Cal Anderson,age_group,mixed_age,mixed_age,play_equipment
-239,,Laurelhurst Playground,age_group,mixed_age,mixed_age,play_equipment
-240,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,age_group,mixed_age,mixed_age,play_equipment
-241,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,age_group,mixed_age,mixed_age,play_equipment
-242,,Magnuson Park,age_group,mixed_age,mixed_age,play_equipment
-243,0x549014607e659b35:0x2be324c1406550f7,University Playground,age_group,mixed_age,mixed_age,play_equipment
-244,,West lake Park,age_group,mixed_age,mixed_age,play_equipment
-245,0x54901549b5d4c2ed:0xf599c320667bf1ee,Denny Playground,age_group,mixed_age,mixed_age,play_equipment
-246,,Froula Playground,age_group,mixed_age,mixed_age,play_equipment
-247,,Dahl Playground,age_group,mixed_age,mixed_age,play_equipment
-248,0x549013260766fcab:0xfc87270747a57cb2,Bryant Playground,age_group,mixed_age,mixed_age,play_equipment
-249,,West Queen Ann Playground,age_group,mixed_age,mixed_age,play_equipment
-250,0x549013a332bd0e47:0x16ac32c6545effcf,Matthews Beach Playground,age_group,mixed_age,mixed_age,play_equipment
-251,,Meadowbrook Playground,age_group,mixed_age,mixed_age,play_equipment
-252,0x54901536d19bb5b5:0x832e6ffb5cfed7de,Cascade Playground,age_group,mixed_age,mixed_age,play_equipment
-253,0x549014e19d8e27b3:0xd27f6ec94be65856,Rogers Playground,age_group,mixed_age,mixed_age,play_equipment
-254,0x549014653b57db05:0xc08da5e2f045a221,Cowen Playground,age_group,mixed_age,mixed_age,play_equipment
-255,,Cowan Playground,age_group,children,mixed_age,play_equipment
-256,0x5490147c9f4bdc19:0x63f131e297fc410e,Ravenna Playground,age_group,mixed_age,mixed_age,play_equipment
-257,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein Playground,age_group,mixed_age,children,play_equipment
-258,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein,age_group,children,mixed_age,play_equipment
-259,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge Playground,age_group,mixed_age,mixed_age,play_equipment
-260,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge,age_group,mixed_age,mixed_age,play_equipment
-261,0x54906acfb4f654bd:0x3a70af98ac95f3ec,Spring Street Mini Playground,age_group,mixed_age,mixed_age,play_equipment
-262,,Wallingford Playground,age_group,mixed_age,mixed_age,play_equipment
-263,0x5490145bc4e2a80f:0x625583c3b3c5ca5d,Meridian Playground,age_group,mixed_age,mixed_age,play_equipment
-264,0x5490146ccee920b7:0x885d9d5d6e1afa92,Green Lake Playground,age_group,mixed_age,mixed_age,play_equipment
-265,0x54901521f72b4b0f:0xfe32a42d319641e2,Maple Leaf Playground,age_group,mixed_age,mixed_age,play_equipment
-266,,Liston Springs Playground,age_group,preschoolers,mixed_age,play_equipment
-267,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres Playground,age_group,mixed_age,preschoolers,play_equipment
-268,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis Playground,age_group,mixed_age,mixed_age,play_equipment
-269,0x5490116473b05e7b:0x6fe25b245bb9514a,Virgil Flaim Playground,age_group,mixed_age,mixed_age,play_equipment
-270,0x54901175c9d497d1:0xc24227cb25aca3aa,Little Brook Playground,age_group,mixed_age,mixed_age,play_equipment
-271,0x5490117824a99cbf:0x7e613d1c42e0ee14,Cedar Playground,age_group,mixed_age,mixed_age,play_equipment
-272,0x54901402613183e9:0x9e69353e68ec08ea,Licton Springs Playground,age_group,mixed_age,preschoolers,play_equipment
-273,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres,age_group,preschoolers,mixed_age,play_equipment
-274,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis,age_group,mixed_age,mixed_age,play_equipment
-275,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate Playground,age_group,mixed_age,mixed_age,play_equipment
-276,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate,age_group,mixed_age,mixed_age,play_equipment
-277,0x549013e3c79dc2b3:0xa21f58720ce800ef,Victory Heights Playground,age_group,mixed_age,mixed_age,play_equipment
-278,0x5490115d020c0aeb:0xa52eeb0f75e5f312,Pinehurst Playground,age_group,mixed_age,mixed_age,play_equipment
-279,0x54901133f9fb9a87:0x61adcc32a2e2f27e,Bitter Lake Playground,age_group,mixed_age,mixed_age,play_equipment
-280,0x5490112f927722f1:0x71137f6ee0182189,Bitter Lake North,age_group,mixed_age,mixed_age,play_equipment
-281,,Carkeek Playgound,age_group,preschoolers,mixed_age,play_equipment
-282,0x549016c1bba40c75:0x9d785f61d7130af9,Carkeek Playground,age_group,mixed_age,mixed_age,play_equipment
-283,0x5490169b6ab34b35:0xd2fdb9de899d24fe,Crown Hill Playground,age_group,mixed_age,mixed_age,play_equipment
-284,0x54901682ee4a1f4f:0x2b93c1ebb0e3d935,Baker Park on Crown Hill,age_group,mixed_age,mixed_age,play_equipment
-285,0x549015d552078fdb:0xa4050c3ad2983d3c,Loyal Heights Playground,age_group,mixed_age,mixed_age,play_equipment
-286,0x5490141ef8c5aed3:0x5298f9a70dc313b0,Greenwood Playground,age_group,mixed_age,mixed_age,play_equipment
-287,0x549016a0326345d5:0xbb4248e0df6e0323,Sandel Playground,age_group,mixed_age,mixed_age,play_equipment
-288,,Soundview Playground,age_group,mixed_age,mixed_age,play_equipment
-289,0x549015d39c6c032f:0xcfafc6a0b5144bf,Salmon Bay Playground,age_group,mixed_age,mixed_age,play_equipment
-290,0x549015d9af80ff43:0x5a67001982058a1a,Webster Playground,age_group,mixed_age,mixed_age,play_equipment
-291,,Ballard Community Center Playground,age_group,mixed_age,mixed_age,play_equipment
-292,0x549015cddc1914b9:0x2204a2a0d58a37fd,Ballard Corners Playground,age_group,mixed_age,mixed_age,play_equipment
-293,0x549017f57d40ab63:0xb18b9688d7a9fed1,Golden Gardens Playground,age_group,mixed_age,mixed_age,play_equipment
-294,0x549015b5e52916ef:0xa8c4e35402266515,Gilman Playground,age_group,mixed_age,mixed_age,play_equipment
-295,0x549015b20535d103:0xbbbcb60b220f7243,Ross Playground,age_group,mixed_age,mixed_age,play_equipment
-296,0x54901449b9e9fed5:0xcf79f6e411c0d1df,West Woodland Playground,age_group,mixed_age,mixed_age,play_equipment
-297,0x54901509a631663b:0xb8fc9b507a5c1f5,David Rodgers Playground,age_group,mixed_age,mixed_age,play_equipment
-298,,West Queen Anne Playground,age_group,mixed_age,mixed_age,play_equipment
-299,,Lawton Playground,age_group,mixed_age,mixed_age,play_equipment
-300,,Bay view Playground,age_group,mixed_age,children,play_equipment
-301,0x5490159cdb7f24db:0x989affa42782cb53,Bayview Playground,age_group,mixed_age,mixed_age,play_equipment
-302,,Magnolia Playground Swings,age_group,children,mixed_age,play_equipment
-303,,Magnolia Playground,age_group,mixed_age,children,play_equipment
-304,,Ella Bailey Playground,age_group,mixed_age,preschoolers,play_equipment
-305,,12 th and Howe Playground,age_group,children,mixed_age,play_equipment
-306,0x549015746f999d25:0xbb5ae8aace3acbc,Soundview Terrace Playground,age_group,children,mixed_age,play_equipment
-307,,Ella Bailey,age_group,preschoolers,mixed_age,play_equipment
-308,0x5490157338324259:0xbac82aed7cc78d54,Coe Playground,age_group,mixed_age,mixed_age,play_equipment
-309,,Kinnear Playground Swings,age_group,mixed_age,children,play_equipment
-310,,Bay View Kinnear,age_group,children,mixed_age,play_equipment
-311,0x549015698959432d:0xffbce75e1154d18c,Bayview Kinnear Playground,age_group,mixed_age,mixed_age,play_equipment
-312,,Ward Spring Playground,age_group,mixed_age,mixed_age,play_equipment
-313,0x54906a96fb9a9bb5:0x7961f5440df0a1dc,Jose Rizal,age_group,preschoolers,mixed_age,play_equipment
-314,,Bay Kracke Playground,age_group,children,mixed_age,play_equipment
-315,,Pathways Park,age_group,children,mixed_age,play_equipment
+9,0x5490153bc0058c35:0x85f9776196864bd7,Museum of History & Industry (MOHAI),age_group,youth,youth,seattleattractions
+13,,Things to Do in Downtown Seattle,age_group,youth,youth,youth_list
+14,,Wonders of the Seattle Center,age_group,youth,youth,youth_list
+15,,Waves of Adventure at Alki Beach,age_group,youth,youth,youth_list
+16,,Thrills at iFLY Seattle,age_group,youth,youth,youth_list
+17,,Step into the Future at the Museum of Flight,age_group,youth,youth,youth_list
+18,,Experience the Vibrancy of Pike Place Market,age_group,youth,youth,youth_list
+19,,Seattle Asian Art Museum,age_group,youth,youth,youth_list
+20,,Take a Day Tip to the San Juan Islands,age_group,youth,youth,youth_list
+21,,San Juan Islands,age_group,youth,mixed_age,youth_list
+22,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,age_group,youth,youth,youth_list
+23,,n Underground Tour,age_group,youth,youth,youth_list
+24,,Seattle Underground Walking Tour,age_group,youth,youth,youth_list
+25,0x54906aadf98c7f51:0xa5209073def1dac6,Seattle Great Wheel,age_group,youth,youth,youth_list
+26,,Games at the Seattle Pinball Museum,age_group,youth,youth,youth_list
+27,,Get Lost at the Olympic Sculpture Park,age_group,youth,youth,youth_list
+28,,Final Thoughts,age_group,youth,youth,youth_list
+29,,Thrilling Escape Room,age_group,youth,youth,youth_list
+30,0x54901546f87aca63:0xd1e929cd1149d812,Museum of Pop Culture,age_group,youth,youth,youth_list
+31,,Water at Alki Beach,age_group,youth,youth,youth_list
+32,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,age_group,youth,youth,youth_list
+33,0x54906aad8804fa43:0x6b99e65de2d47683,Seattle Aquarium,age_group,youth,youth,youth_list
+34,0x54906abc593b1fe1:0x6b1488158843421b,the Seattle Pinball Museum,age_group,youth,youth,youth_list
+35,0x54906aadf98c7f51:0xa5209073def1dac6,Seattle Great Wheel,age_group,youth,youth,youth_list
+36,0x54906aadefc01a6b:0x42f2999417bb97ab,Wings Over Washington,age_group,youth,youth,youth_list
+37,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,age_group,youth,youth,youth_list
+38,,Fox Hunt City Adventure,age_group,youth,youth,youth_list
+39,,Things to Know Before a Seattle Trip With Kids and Teens,age_group,youth,youth,youth_list
+40,,Where to Stay in Seattle: Inn at the Market,age_group,youth,youth,youth_list
+41,0x54906ab2eaf4a2fd:0xf9bd4dd59b7a6d3,Pike Place Market and the Seattle Waterfront,age_group,youth,youth,youth_list
+42,,Seattle Museums and Landmarks to See,age_group,youth,youth,youth_list
+43,,Where to Eat and Find Great Coffee in Seattle,age_group,youth,youth,youth_list
+44,,"Seattle’s Music, Record Stores and Grunge History",age_group,youth,youth,youth_list
+45,,Independent summertime adventures,age_group,youth,youth,youth_list
+46,,More tween and teen entertainment:,age_group,youth,youth,youth_list
+47,,"Gaming, IRL",age_group,youth,youth,youth_list
+48,0x549015c78c2788ab:0xb3cf7bf198776515,Mox Boarding House,age_group,youth,youth,youth_list
+49,,Zulu’s Board Game Cafe,age_group,youth,youth,youth_list
+50,,Tacoma Games,age_group,youth,youth,youth_list
+51,,Get them moving,age_group,youth,youth,youth_list
+52,,Ice skating or roller skating,age_group,youth,youth,youth_list
+53,,Driving ranges,age_group,youth,youth,youth_list
+54,,Skate parks,age_group,youth,youth,youth_list
+55,,Live events,age_group,youth,youth,youth_list
+56,,The Vera Project,age_group,youth,youth,youth_list
+57,,"The Paramount, Moore and Neptune theaters",age_group,youth,youth,youth_list
+58,,Awesome Arcades,age_group,youth,youth,youth_list
+59,,Ice Box Arcade,age_group,youth,youth,youth_list
+60,,Dorky’s Arcade,age_group,youth,youth,youth_list
+61,,Memory Lane Arcade,age_group,youth,youth,youth_list
+62,,About the Author,age_group,youth,youth,youth_list
+63,,Kari Hanson,age_group,youth,youth,youth_list
+64,,The Invisible Epidemic of Youth Experiencing Homelessness in Puget Sound,age_group,youth,youth,youth_list
+65,,My Kid Did What?! Effective Responses to Tweens’ Mistakes,age_group,youth,youth,youth_list
+66,,Read More,age_group,youth,mixed_age,youth_list
+67,,Stroll Down Candy Cane Lane in Ravenna,age_group,youth,youth,youth_list
+68,,Step Inside Seattle’s Brand-New Christmas Towne,age_group,youth,mixed_age,youth_list
+69,,Magical Winter Activities for Families in Greater Seattle,age_group,youth,mixed_age,youth_list
+70,,The Weekender: Family Fun Ideas for Nov. 27–29,age_group,youth,youth,youth_list
+71,,Seattle-Area Family Calendar,age_group,youth,mixed_age,youth_list
+72,,Deck the Boughs,age_group,youth,youth,youth_list
+73,,Yeti Scavenger Hunt,age_group,youth,youth,youth_list
+74,,Arcade at North Bellevue Community Center,age_group,youth,youth,youth_list
+75,,First up:,age_group,youth,youth,youth_list
+76,,Up next:,age_group,youth,youth,youth_list
+77,,Seattle’s coolest photo ops,age_group,youth,youth,youth_list
+78,,More adventures for Seattle-area families:,age_group,mixed_age,youth,youth_list
+79,0x5490150128a784bd:0x9ddb04f1ce7199df,Fremont Troll,age_group,mixed_age,youth,youth_list
+80,,Hat ‘n’ Boots,age_group,mixed_age,youth,youth_list
+81,0x54906ab259528c69:0x2034aac2267a1e23,The Gum Wall,age_group,mixed_age,youth,youth_list
+82,,‘Crow With Fries’,age_group,mixed_age,youth,youth_list
+83,,Two-hump camels and the ‘Black Sun’,age_group,mixed_age,youth,youth_list
+84,,About the Author,age_group,mixed_age,youth,youth_list
+85,,Nancy Chaney,age_group,mixed_age,youth,youth_list
+86,,Seattle-Area Holiday Activities to Make the Season Sparkle on a Budget,age_group,mixed_age,youth,youth_list
+87,,Awesome Fall Activities Around Seattle That Get the Family Out of the House,age_group,mixed_age,youth,youth_list
+88,,Read More,age_group,mixed_age,youth,youth_list
+89,,Step Inside Seattle’s Brand-New Christmas Towne,age_group,mixed_age,youth,youth_list
+90,,Magical Winter Activities for Families in Greater Seattle,age_group,mixed_age,youth,youth_list
+91,,The Weekender: Family Fun Ideas for Nov. 27–29,age_group,mixed_age,youth,youth_list
+92,,Free Family Activities in December Around Seattle and Beyond,age_group,mixed_age,youth,youth_list
+93,,Seattle-Area Family Calendar,age_group,mixed_age,youth,youth_list
+94,,Deck the Boughs,age_group,mixed_age,youth,youth_list
+95,,Seattle Festival of Trees,age_group,mixed_age,youth,youth_list
+96,,Yeti Scavenger Hunt,age_group,mixed_age,youth,youth_list
+97,,First stop:,age_group,mixed_age,youth,youth_list
+98,,Next stop:,age_group,mixed_age,youth,youth_list
+99,,Fun fact:,age_group,mixed_age,youth,youth_list
+138,,Overview,age_group,youth,youth,summer_pools
+139,,Tips,age_group,youth,youth,summer_pools
+143,0x549040520c07593f:0xbc48eb3698c1b451,Delridge,age_group,mixed_age,mixed_age,play_equipment
+144,0x549041aa2a382ebd:0xa4989ef2ab1dec1c,Cottage grove,age_group,mixed_age,mixed_age,play_equipment
+145,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E. C. Hughes,age_group,mixed_age,children,play_equipment
+146,,EC Hughes,age_group,mixed_age,children,play_equipment
+147,0x5490416c71c5b803:0x58e52af1d3e2b8a1,E.C. Hughes,age_group,children,mixed_age,play_equipment
+148,,West crest north,age_group,mixed_age,children,play_equipment
+149,,Highland Park,age_group,mixed_age,children,play_equipment
+150,,West crest south,age_group,mixed_age,mixed_age,play_equipment
+151,,Rox Hill,age_group,mixed_age,mixed_age,play_equipment
+152,0x54904139d8f5169d:0xe7921cfad18b2bfd,Lincoln park,age_group,mixed_age,children,play_equipment
+153,,Lincoln Park North,age_group,children,mixed_age,play_equipment
+154,,Lincoln Park Beach Swings,age_group,mixed_age,mixed_age,play_equipment
+155,,Rainier Plainfield,age_group,preschoolers,mixed_age,play_equipment
+156,,Rainier Play Field,age_group,mixed_age,preschoolers,play_equipment
+157,,Genesee community center,age_group,mixed_age,mixed_age,play_equipment
+158,,Gennesee Playfield Playground,age_group,children,mixed_age,play_equipment
+159,,Genesee Playfield Playground,age_group,mixed_age,children,play_equipment
+160,,Genesee HQ Play Area,age_group,children,children,play_equipment
+161,0x54906a172801aa35:0x2fdcee6f399e6acb,Lakewood park,age_group,mixed_age,mixed_age,play_equipment
+162,,Alki PG Whales Tail Play Area,age_group,mixed_age,children,play_equipment
+163,0x549041236a2333ab:0x9bae9a5ca3244b75,Lowman Beach Park,age_group,mixed_age,mixed_age,play_equipment
+164,,Hiawatha PF Play Area,age_group,mixed_age,children,play_equipment
+165,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park,age_group,mixed_age,children,play_equipment
+166,0x5490408898235199:0x4a880b9081fed04b,Alki Playground,age_group,mixed_age,mixed_age,play_equipment
+167,0x549040fa80d95753:0x5339139a4b4fca4b,Ercolini Park Play Area,age_group,children,mixed_age,play_equipment
+168,,Hiawatha Play Area,age_group,children,children,play_equipment
+169,0x549042299388ed0f:0x8fd669844bc1abf0,South Park Play Area,age_group,mixed_age,children,play_equipment
+170,0x54904188105a61e7:0x50093b6bfd6a3aea,Duwamish waterway Park,age_group,children,mixed_age,play_equipment
+171,,Riverview park,age_group,children,mixed_age,play_equipment
+172,,Riverview,age_group,mixed_age,children,play_equipment
+173,,SW PPool,age_group,preschoolers,mixed_age,play_equipment
+174,,SWPool,age_group,mixed_age,children,play_equipment
+175,,High Point,age_group,mixed_age,mixed_age,play_equipment
+176,0x54904102670290e3:0x7a2505080ba32455,Fairmount,age_group,mixed_age,mixed_age,play_equipment
+177,0x549041a779bf30b1:0x280c31204761044b,Puget Ridge,age_group,mixed_age,mixed_age,play_equipment
+178,,SW Pool,age_group,mixed_age,preschoolers,play_equipment
+179,,Myrtle Reservoir,age_group,mixed_age,mixed_age,play_equipment
+180,,Highpoint,age_group,children,children,play_equipment
+181,0x549041f7edfa9933:0xf9109ba4f87d9fd2,Van Asselt,age_group,mixed_age,mixed_age,play_equipment
+182,,Georgetown,age_group,mixed_age,mixed_age,play_equipment
+183,,Benefit Playground,age_group,mixed_age,mixed_age,play_equipment
+184,0x54906a85556ff61b:0xb9e5bd4b39c582ad,Beacon Hill,age_group,mixed_age,mixed_age,play_equipment
+185,0x549041db2deea74f:0x7bce91325703d376,Maple Wood,age_group,mixed_age,mixed_age,play_equipment
+186,0x5490420d72cee0e5:0x2d72d04048afefc3,Rainier Beach Playfield,age_group,mixed_age,mixed_age,play_equipment
+187,0x54906a210c77f0f1:0x3c791c08c886fbb8,Seward Park,age_group,mixed_age,mixed_age,play_equipment
+188,,SPR,age_group,mixed_age,children,play_equipment
+189,,Beer Sheva Park,age_group,children,mixed_age,play_equipment
+190,,Beer Sheva,age_group,mixed_age,children,play_equipment
+191,0x549042865d22daa5:0x4d97089d2e92afcc,Lakeridge,age_group,mixed_age,mixed_age,play_equipment
+192,0x5490419346d208f1:0xc034f77d7b94cfd6,Oxbow,age_group,children,mixed_age,play_equipment
+193,0x54904206939c711b:0x5b97e53c917fc3d1,Othello Playground,age_group,mixed_age,mixed_age,play_equipment
+194,,Brighton Playground,age_group,mixed_age,mixed_age,play_equipment
+195,0x549042021507260d:0x26203c7ecacc913a,John C Little,age_group,mixed_age,mixed_age,play_equipment
+196,0x5490427ac3609d0b:0x45e36b915052125c,Hutchinson,age_group,children,mixed_age,play_equipment
+197,0x549041e23494a30d:0x771828519efd72d,Dearborn Playground,age_group,mixed_age,mixed_age,play_equipment
+198,0x54906a5e2ee919af:0xde28e87032653272,Mt. Baker Playground,age_group,mixed_age,mixed_age,play_equipment
+199,,Brander Gardens,age_group,mixed_age,mixed_age,play_equipment
+200,0x54906af2e600d7c5:0xffbbbce2228b39bb,Sam Smith,age_group,mixed_age,mixed_age,play_equipment
+201,,Coleman,age_group,children,children,play_equipment
+202,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman,age_group,mixed_age,mixed_age,play_equipment
+203,0x54906adcd16dab1d:0x13d404487be4a424,Garfield,age_group,mixed_age,mixed_age,play_equipment
+204,0x54906ad8aa712abd:0x6de39146798eb388,Madrona Playground,age_group,mixed_age,mixed_age,play_equipment
+205,0x54906ac1ea0e943d:0x404f47362c0cc4f6,Pratt Playground,age_group,mixed_age,mixed_age,play_equipment
+206,,Peppi’s Playground,age_group,mixed_age,mixed_age,play_equipment
+207,,Children’s International Park,age_group,mixed_age,children,play_equipment
+208,0x54906abad2c533a7:0x598f0f6c8013b92c,Occidental Park,age_group,preschoolers,mixed_age,play_equipment
+209,,Yessler Park,age_group,mixed_age,preschoolers,play_equipment
+210,,Yessler,age_group,preschoolers,mixed_age,play_equipment
+211,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo Park,age_group,preschoolers,mixed_age,play_equipment
+212,0x54906ac20849cd81:0xed6ce8c7a29bde0b,Blanche Lavizzo,age_group,preschoolers,mixed_age,play_equipment
+213,0x54906ac510cd72f5:0x6d528ca746627374,Firehouse Mini,age_group,mixed_age,mixed_age,play_equipment
+214,,Judkins Park,age_group,mixed_age,children,play_equipment
+215,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware,age_group,children,mixed_age,play_equipment
+216,0x54906b2b9d23a27f:0xf0820da4f4c55e5d,Powell Barnett,age_group,mixed_age,mixed_age,play_equipment
+217,0x54906ae896804c45:0xcad48ed30e499332,Flo Ware Park,age_group,mixed_age,children,play_equipment
+218,,Jefferson Playground,age_group,mixed_age,mixed_age,play_equipment
+219,0x54906af5a09d0533:0xf74f356f22aae0e1,Colman Park,age_group,mixed_age,mixed_age,play_equipment
+220,0x549014d2c30b409d:0x22fbce23b03f56e0,Washington Park,age_group,mixed_age,children,play_equipment
+221,0x549014c2baf38bb5:0xb6e98d65de859b0b,Montlake,age_group,mixed_age,mixed_age,play_equipment
+222,,Atlantic Street Playground,age_group,mixed_age,mixed_age,play_equipment
+223,,26th and Lynn,age_group,preschoolers,children,play_equipment
+224,,TT Minor,age_group,mixed_age,children,play_equipment
+225,0x549014b4309fc525:0x6be2e1185ecbbc8a,Madison Park,age_group,mixed_age,mixed_age,play_equipment
+226,,Madison Park Annex,age_group,mixed_age,mixed_age,play_equipment
+227,0x54901527fccc34dd:0x2cbf871ebbadc4b4,Volunteer Park,age_group,mixed_age,mixed_age,play_equipment
+228,0x54906b2ac49ffe0f:0x4a12d790e9046ab9,Prentis Frazier,age_group,mixed_age,mixed_age,play_equipment
+229,0x54906ad63b9c93f9:0x29961c2741ca4c3e,Plum Tree,age_group,children,mixed_age,play_equipment
+230,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller Playfield,age_group,mixed_age,mixed_age,play_equipment
+231,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke Park,age_group,mixed_age,mixed_age,play_equipment
+232,0x549014e6b8cae665:0xdf306d4c74cc017e,Roanoke,age_group,mixed_age,mixed_age,play_equipment
+233,0x54906ad66ee56089:0x77df68a577aefee6,Homer Harris,age_group,preschoolers,mixed_age,play_equipment
+234,0x54906ad528cc5adb:0x9cfb27cea8c9a972,Miller CC Play Area,age_group,mixed_age,children,play_equipment
+235,0x54906acd080dfa7d:0x800e21415769f540,Cal Anderson,age_group,mixed_age,mixed_age,play_equipment
+236,,Laurelhurst Playground,age_group,mixed_age,mixed_age,play_equipment
+237,0x549015f0e18e409f:0x519842caa4fa6320,Discovery Park,age_group,mixed_age,mixed_age,play_equipment
+238,0x54901502b25bb07f:0x1e6e55abec496196,Gas Works Park,age_group,mixed_age,mixed_age,play_equipment
+239,,Magnuson Park,age_group,mixed_age,mixed_age,play_equipment
+240,0x549014607e659b35:0x2be324c1406550f7,University Playground,age_group,mixed_age,mixed_age,play_equipment
+241,,West lake Park,age_group,mixed_age,mixed_age,play_equipment
+242,0x54901549b5d4c2ed:0xf599c320667bf1ee,Denny Playground,age_group,mixed_age,mixed_age,play_equipment
+243,,Froula Playground,age_group,mixed_age,mixed_age,play_equipment
+244,,Dahl Playground,age_group,mixed_age,mixed_age,play_equipment
+245,0x549013260766fcab:0xfc87270747a57cb2,Bryant Playground,age_group,mixed_age,mixed_age,play_equipment
+246,,West Queen Ann Playground,age_group,mixed_age,mixed_age,play_equipment
+247,0x549013a332bd0e47:0x16ac32c6545effcf,Matthews Beach Playground,age_group,mixed_age,mixed_age,play_equipment
+248,,Meadowbrook Playground,age_group,mixed_age,mixed_age,play_equipment
+249,0x54901536d19bb5b5:0x832e6ffb5cfed7de,Cascade Playground,age_group,mixed_age,mixed_age,play_equipment
+250,0x549014e19d8e27b3:0xd27f6ec94be65856,Rogers Playground,age_group,mixed_age,mixed_age,play_equipment
+251,0x549014653b57db05:0xc08da5e2f045a221,Cowen Playground,age_group,mixed_age,mixed_age,play_equipment
+252,,Cowan Playground,age_group,children,mixed_age,play_equipment
+253,0x5490147c9f4bdc19:0x63f131e297fc410e,Ravenna Playground,age_group,mixed_age,mixed_age,play_equipment
+254,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein Playground,age_group,mixed_age,children,play_equipment
+255,0x5490155c72eaf95d:0xcdbeffce8c9d179a,Ravenna Eckstein,age_group,children,mixed_age,play_equipment
+256,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge Playground,age_group,mixed_age,mixed_age,play_equipment
+257,0x549013b8c766c033:0x52b857a9c8608a75,View Ridge,age_group,mixed_age,mixed_age,play_equipment
+258,0x54906acfb4f654bd:0x3a70af98ac95f3ec,Spring Street Mini Playground,age_group,mixed_age,mixed_age,play_equipment
+259,,Wallingford Playground,age_group,mixed_age,mixed_age,play_equipment
+260,0x5490145bc4e2a80f:0x625583c3b3c5ca5d,Meridian Playground,age_group,mixed_age,mixed_age,play_equipment
+261,0x5490146ccee920b7:0x885d9d5d6e1afa92,Green Lake Playground,age_group,mixed_age,mixed_age,play_equipment
+262,0x54901521f72b4b0f:0xfe32a42d319641e2,Maple Leaf Playground,age_group,mixed_age,mixed_age,play_equipment
+263,,Liston Springs Playground,age_group,preschoolers,mixed_age,play_equipment
+264,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres Playground,age_group,mixed_age,preschoolers,play_equipment
+265,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis Playground,age_group,mixed_age,mixed_age,play_equipment
+266,0x5490116473b05e7b:0x6fe25b245bb9514a,Virgil Flaim Playground,age_group,mixed_age,mixed_age,play_equipment
+267,0x54901175c9d497d1:0xc24227cb25aca3aa,Little Brook Playground,age_group,mixed_age,mixed_age,play_equipment
+268,0x5490117824a99cbf:0x7e613d1c42e0ee14,Cedar Playground,age_group,mixed_age,mixed_age,play_equipment
+269,0x54901402613183e9:0x9e69353e68ec08ea,Licton Springs Playground,age_group,mixed_age,preschoolers,play_equipment
+270,0x54901146c8cacb75:0x855dcf59e83c6f7a,Northacres,age_group,preschoolers,mixed_age,play_equipment
+271,0x54901164e3452bf9:0x5096820d219adce8,Albert Davis,age_group,mixed_age,mixed_age,play_equipment
+272,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate Playground,age_group,mixed_age,mixed_age,play_equipment
+273,0x5490115616d6469f:0xa1a5e415e2ea33d0,Northgate,age_group,mixed_age,mixed_age,play_equipment
+274,0x549013e3c79dc2b3:0xa21f58720ce800ef,Victory Heights Playground,age_group,mixed_age,mixed_age,play_equipment
+275,0x5490115d020c0aeb:0xa52eeb0f75e5f312,Pinehurst Playground,age_group,mixed_age,mixed_age,play_equipment
+276,0x54901133f9fb9a87:0x61adcc32a2e2f27e,Bitter Lake Playground,age_group,mixed_age,mixed_age,play_equipment
+277,0x5490112f927722f1:0x71137f6ee0182189,Bitter Lake North,age_group,mixed_age,mixed_age,play_equipment
+278,,Carkeek Playgound,age_group,preschoolers,mixed_age,play_equipment
+279,0x549016c1bba40c75:0x9d785f61d7130af9,Carkeek Playground,age_group,mixed_age,mixed_age,play_equipment
+280,0x5490169b6ab34b35:0xd2fdb9de899d24fe,Crown Hill Playground,age_group,mixed_age,mixed_age,play_equipment
+281,0x54901682ee4a1f4f:0x2b93c1ebb0e3d935,Baker Park on Crown Hill,age_group,mixed_age,mixed_age,play_equipment
+282,0x549015d552078fdb:0xa4050c3ad2983d3c,Loyal Heights Playground,age_group,mixed_age,mixed_age,play_equipment
+283,0x5490141ef8c5aed3:0x5298f9a70dc313b0,Greenwood Playground,age_group,mixed_age,mixed_age,play_equipment
+284,0x549016a0326345d5:0xbb4248e0df6e0323,Sandel Playground,age_group,mixed_age,mixed_age,play_equipment
+285,,Soundview Playground,age_group,mixed_age,mixed_age,play_equipment
+286,0x549015d39c6c032f:0xcfafc6a0b5144bf,Salmon Bay Playground,age_group,mixed_age,mixed_age,play_equipment
+287,0x549015d9af80ff43:0x5a67001982058a1a,Webster Playground,age_group,mixed_age,mixed_age,play_equipment
+288,,Ballard Community Center Playground,age_group,mixed_age,mixed_age,play_equipment
+289,0x549015cddc1914b9:0x2204a2a0d58a37fd,Ballard Corners Playground,age_group,mixed_age,mixed_age,play_equipment
+290,0x549017f57d40ab63:0xb18b9688d7a9fed1,Golden Gardens Playground,age_group,mixed_age,mixed_age,play_equipment
+291,0x549015b5e52916ef:0xa8c4e35402266515,Gilman Playground,age_group,mixed_age,mixed_age,play_equipment
+292,0x549015b20535d103:0xbbbcb60b220f7243,Ross Playground,age_group,mixed_age,mixed_age,play_equipment
+293,0x54901449b9e9fed5:0xcf79f6e411c0d1df,West Woodland Playground,age_group,mixed_age,mixed_age,play_equipment
+294,0x54901509a631663b:0xb8fc9b507a5c1f5,David Rodgers Playground,age_group,mixed_age,mixed_age,play_equipment
+295,,West Queen Anne Playground,age_group,mixed_age,mixed_age,play_equipment
+296,,Lawton Playground,age_group,mixed_age,mixed_age,play_equipment
+297,,Bay view Playground,age_group,mixed_age,children,play_equipment
+298,0x5490159cdb7f24db:0x989affa42782cb53,Bayview Playground,age_group,mixed_age,mixed_age,play_equipment
+299,,Magnolia Playground Swings,age_group,children,mixed_age,play_equipment
+300,,Magnolia Playground,age_group,mixed_age,children,play_equipment
+301,,Ella Bailey Playground,age_group,mixed_age,preschoolers,play_equipment
+302,,12 th and Howe Playground,age_group,children,mixed_age,play_equipment
+303,0x549015746f999d25:0xbb5ae8aace3acbc,Soundview Terrace Playground,age_group,children,mixed_age,play_equipment
+304,,Ella Bailey,age_group,preschoolers,mixed_age,play_equipment
+305,0x5490157338324259:0xbac82aed7cc78d54,Coe Playground,age_group,mixed_age,mixed_age,play_equipment
+306,,Kinnear Playground Swings,age_group,mixed_age,children,play_equipment
+307,,Bay View Kinnear,age_group,children,mixed_age,play_equipment
+308,0x549015698959432d:0xffbce75e1154d18c,Bayview Kinnear Playground,age_group,mixed_age,mixed_age,play_equipment
+309,,Ward Spring Playground,age_group,mixed_age,mixed_age,play_equipment
+310,0x54906a96fb9a9bb5:0x7961f5440df0a1dc,Jose Rizal,age_group,preschoolers,mixed_age,play_equipment
+311,,Bay Kracke Playground,age_group,children,mixed_age,play_equipment
+312,,Pathways Park,age_group,children,mixed_age,play_equipment

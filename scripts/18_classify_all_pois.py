@@ -40,6 +40,7 @@ from sklearn.pipeline import Pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from relevant_filter import filter_seed_frame, has_relevant_category  # noqa: E402
 from label_rules import (  # noqa: E402
     age_bands_from_text,
     age_label_from_bands,
@@ -162,7 +163,7 @@ def train_model(texts: list[str], labels: list[str], task: str) -> tuple[Pipelin
     return pipe, meta
 
 
-def ensure_models(retrain: bool) -> dict[str, Pipeline]:
+def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipeline]:
     MODELS.mkdir(parents=True, exist_ok=True)
     paths = {
         "exposure": MODELS / "exposure.joblib",
@@ -177,6 +178,10 @@ def ensure_models(retrain: bool) -> dict[str, Pipeline]:
 
     print("training models from seed labels …")
     seeds = load_seeds_for_training()
+    if category_filter:
+        n_before = len(seeds)
+        seeds = filter_seed_frame(seeds).reset_index(drop=True)
+        print(f"  relevant-category filter: {len(seeds)} / {n_before} seed rows kept")
     # enrich with GL name+category when matched
     gl_index = {}
     for gz in (
@@ -223,7 +228,7 @@ def ensure_models(retrain: bool) -> dict[str, Pipeline]:
     return models
 
 
-def iter_pois(scope: str):
+def iter_pois(scope: str, category_filter: bool = True):
     files = []
     if scope in ("all", "seattle"):
         files.append(("seattle", ROOT / "data" / "processed" / "Seattle_WA.json.gz"))
@@ -233,6 +238,8 @@ def iter_pois(scope: str):
         with gzip.open(path, "rt", encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
+                if category_filter and not has_relevant_category(r.get("category") or []):
+                    continue
                 r["_region"] = region
                 yield r
 
@@ -270,10 +277,14 @@ def main() -> None:
     ap.add_argument("--scope", choices=["all", "seattle", "outside"], default="all")
     ap.add_argument("--retrain", action="store_true")
     ap.add_argument("--batch-size", type=int, default=5000)
+    ap.add_argument("--all-categories", action="store_true",
+                    help="disable the relevant-category filter (default: only POIs with a "
+                         "category in data/processed/explorer/relevant_categories.tsv)")
     a = ap.parse_args()
+    cat_filter = not a.all_categories
 
     t0 = time.time()
-    models = ensure_models(a.retrain)
+    models = ensure_models(a.retrain, cat_filter)
     rules = load_category_rules()
     overrides = load_seed_overrides()
     print(f"seed overrides: {len(overrides)}")
@@ -282,7 +293,7 @@ def main() -> None:
     records = []
     texts = []
     print(f"loading POIs scope={a.scope} …")
-    for r in iter_pois(a.scope):
+    for r in iter_pois(a.scope, cat_filter):
         name = r.get("name") or ""
         cats = r.get("category") or []
         text = poi_text(name, cats)
@@ -416,6 +427,7 @@ def main() -> None:
     summary = {
         "n": len(df),
         "scope": a.scope,
+        "category_filter": "off" if a.all_categories else "relevant_categories",
         "seconds": round(time.time() - t0, 1),
         "label_counts": {
             "exposure": dict(summaries["exposure"]),

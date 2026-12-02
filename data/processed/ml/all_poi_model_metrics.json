@@ -2,14 +2,14 @@
   "exposure": {
     "label_counts": {
       "indoor": 21,
-      "outdoor": 230,
-      "mixed": 6
+      "outdoor": 228,
+      "mixed": 5
     },
-    "n": 257,
+    "n": 254,
     "task": "exposure",
     "cv": "stratified_5",
-    "macro_f1": 0.5609703924603324,
-    "weighted_f1": 0.9271980925318296,
+    "macro_f1": 0.5616124599175447,
+    "weighted_f1": 0.9322322455913807,
     "classification_report": {
       "indoor": {
         "precision": 0.5526315789473685,
@@ -21,26 +21,26 @@
         "precision": 0.0,
         "recall": 0.0,
         "f1-score": 0.0,
-        "support": 6.0
+        "support": 5.0
       },
       "outdoor": {
-        "precision": 0.9954337899543378,
-        "recall": 0.9478260869565217,
-        "f1-score": 0.9710467706013363,
-        "support": 230.0
+        "precision": 1.0,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.972972972972973,
+        "support": 228.0
       },
-      "accuracy": 0.9299610894941635,
+      "accuracy": 0.9330708661417323,
       "macro avg": {
-        "precision": 0.5160217896339021,
-        "recall": 0.6492753623188405,
-        "f1-score": 0.5609703924603324,
-        "support": 257.0
+        "precision": 0.5175438596491229,
+        "recall": 0.6491228070175438,
+        "f1-score": 0.5616124599175447,
+        "support": 254.0
       },
       "weighted avg": {
-        "precision": 0.9360118087447177,
-        "recall": 0.9299610894941635,
-        "f1-score": 0.9271980925318296,
-        "support": 257.0
+        "precision": 0.943327807708247,
+        "recall": 0.9330708661417323,
+        "f1-score": 0.9322322455913807,
+        "support": 254.0
       }
     }
   },
@@ -98,16 +98,16 @@
   },
   "seasonality": {
     "label_counts": {
-      "yearround": 177,
-      "summer": 46,
+      "yearround": 176,
+      "summer": 44,
       "winter": 3,
       "seasonal_other": 3
     },
-    "n": 229,
+    "n": 226,
     "task": "seasonality",
     "cv": "stratified_3",
-    "macro_f1": 0.47047586943086694,
-    "weighted_f1": 0.9386028507072304,
+    "macro_f1": 0.46644187540141296,
+    "weighted_f1": 0.9338130395985018,
     "classification_report": {
       "seasonal_other": {
         "precision": 0.0,
@@ -116,10 +116,10 @@
         "support": 3.0
       },
       "summer": {
-        "precision": 0.8214285714285714,
+        "precision": 0.8,
         "recall": 1.0,
-        "f1-score": 0.9019607843137255,
-        "support": 46.0
+        "f1-score": 0.8888888888888888,
+        "support": 44.0
       },
       "winter": {
         "precision": 0.0,
@@ -128,23 +128,23 @@
         "support": 3.0
       },
       "yearround": {
-        "precision": 0.9941860465116279,
-        "recall": 0.9661016949152542,
-        "f1-score": 0.9799426934097422,
-        "support": 177.0
+        "precision": 0.9941176470588236,
+        "recall": 0.9602272727272727,
+        "f1-score": 0.976878612716763,
+        "support": 176.0
       },
-      "accuracy": 0.9475982532751092,
+      "accuracy": 0.9424778761061947,
       "macro avg": {
-        "precision": 0.4539036544850498,
-        "recall": 0.4915254237288136,
-        "f1-score": 0.47047586943086694,
-        "support": 229.0
+        "precision": 0.4485294117647059,
+        "recall": 0.4900568181818182,
+        "f1-score": 0.46644187540141296,
+        "support": 226.0
       },
       "weighted avg": {
-        "precision": 0.933435128900753,
-        "recall": 0.9475982532751092,
-        "f1-score": 0.9386028507072304,
-        "support": 229.0
+        "precision": 0.9299323269130662,
+        "recall": 0.9424778761061947,
+        "f1-score": 0.9338130395985018,
+        "support": 226.0
       }
     }
   }

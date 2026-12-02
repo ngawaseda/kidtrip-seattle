@@ -1,57 +1,57 @@
 # All-POI label classification
 
-- scope: `all` · n=121,304 · 9.7s
+- scope: `all` · n=34,983 · 5.3s
 
 ## Label counts
 
 ### exposure
 
-- `outdoor`: 93,145
-- `indoor`: 25,865
-- `mixed`: 2,294
+- `indoor`: 21,643
+- `outdoor`: 12,170
+- `mixed`: 1,170
 
 Origins:
-- `model`: 88,730
-- `category_default`: 32,402
-- `seed`: 110
-- `keyword_rule`: 62
+- `category_default`: 27,226
+- `model`: 7,643
+- `seed`: 107
+- `keyword_rule`: 7
 
 ### age_group
 
-- `mixed_age`: 103,482
-- `youth`: 15,720
-- `children`: 1,405
-- `preschoolers`: 697
+- `mixed_age`: 33,403
+- `youth`: 1,024
+- `children`: 406
+- `preschoolers`: 150
 
 Origins:
-- `model`: 87,890
-- `category_default`: 32,478
-- `keyword_rule`: 834
+- `category_default`: 27,205
+- `model`: 7,591
 - `seed`: 102
+- `keyword_rule`: 85
 
 ### seasonality
 
-- `yearround`: 104,630
-- `seasonal_other`: 14,844
-- `summer`: 1,376
-- `winter`: 454
+- `yearround`: 32,933
+- `seasonal_other`: 1,846
+- `summer`: 152
+- `winter`: 52
 
 Origins:
-- `model`: 74,752
-- `category_default`: 32,653
-- `keyword_rule`: 13,790
-- `seed`: 109
+- `category_default`: 27,375
+- `model`: 6,839
+- `keyword_rule`: 663
+- `seed`: 106
 
 ## By region
 
-### seattle (n=15,168)
+### seattle (n=5,375)
 
-- exposure: outdoor=10209, indoor=4541, mixed=418
-- age_group: mixed_age=12691, youth=2241, children=133, preschoolers=103
-- seasonality: yearround=12844, seasonal_other=2152, summer=116, winter=56
+- exposure: indoor=4077, outdoor=1183, mixed=115
+- age_group: mixed_age=5152, youth=166, children=44, preschoolers=13
+- seasonality: yearround=5125, seasonal_other=225, summer=23, winter=2
 
-### outside (n=106,136)
+### outside (n=29,608)
 
-- exposure: outdoor=82936, indoor=21324, mixed=1876
-- age_group: mixed_age=90791, youth=13479, children=1272, preschoolers=594
-- seasonality: yearround=91786, seasonal_other=12692, summer=1260, winter=398
+- exposure: indoor=17566, outdoor=10987, mixed=1055
+- age_group: mixed_age=28251, youth=858, children=362, preschoolers=137
+- seasonality: yearround=27808, seasonal_other=1621, summer=129, winter=50

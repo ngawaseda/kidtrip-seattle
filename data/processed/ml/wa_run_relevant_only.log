@@ -1,0 +1,134 @@
+businesses loaded: 120,642 (scope=wa)
+category filter: kept 34,882 / 120,642 businesses with a relevant category
+negative mode=both; 21plus hard gmap_ids available=228; applied=64
+aggregating reviews …
+  reviews scanned 2,000,000; businesses with text 8,980 (5s)
+  reviews scanned 4,000,000; businesses with text 16,962 (10s)
+  reviews scanned 6,000,000; businesses with text 21,751 (14s)
+  reviews scanned 8,000,000; businesses with text 25,390 (19s)
+  reviews scanned 10,000,000; businesses with text 28,208 (23s)
+  reviews scanned 12,000,000; businesses with text 30,734 (27s)
+  reviews scanned 14,000,000; businesses with text 32,787 (32s)
+  reviews scanned 16,000,000; businesses with text 34,323 (36s)
+  finished 16,541,734 review lines → 34,580 businesses with text (37s)
+businesses with enough text: 34,266 / 34,882
+seed labels: pos=5,077 neg=3,901 unlabeled=25,288
+fitting KMeans k=2 …
+fitting GMM k=2 …
+fitting NMF (8 topics) …
+fitting KMeans k=8 …
+fitting supervised benchmarks (5-fold CV on seeds) …
+{
+  "scope": "wa",
+  "negatives": "both",
+  "category_filter": "relevant_categories",
+  "n_businesses_total": 34882,
+  "n_businesses_modeled": 34266,
+  "n_seed_pos": 5077,
+  "n_seed_neg": 3901,
+  "n_21plus_hard_available": 228,
+  "n_21plus_hard_in_modeled": 64,
+  "visit_seattle_venues": 43,
+  "seed_source_counts": {
+    "category_kid": 5003,
+    "category_adult": 3699,
+    "conflict_adult": 138,
+    "visit_seattle": 74,
+    "21plus_hard": 64
+  },
+  "unsupervised": {
+    "lexicon_gt0": {
+      "n": 8978,
+      "accuracy": 0.97293383827133,
+      "precision": 0.9630268199233717,
+      "recall": 0.9901516643687217,
+      "f1": 0.9764008934641157,
+      "roc_auc": 0.9891964439757951
+    },
+    "lexicon_seedthr": {
+      "n": 8978,
+      "accuracy": 0.9707061706393406,
+      "precision": 0.9794820717131474,
+      "recall": 0.9684853259799094,
+      "f1": 0.9739526592057046,
+      "roc_auc": 0.9891964439757951,
+      "threshold": 0.36063648674165755
+    },
+    "kmeans_k2": {
+      "n": 8978,
+      "accuracy": 0.9576743149922031,
+      "precision": 0.9475890985324947,
+      "recall": 0.9793184951743156,
+      "f1": 0.9631925610228593
+    },
+    "gmm_k2": {
+      "n": 8978,
+      "accuracy": 0.7992871463577634,
+      "precision": 0.7411279634810779,
+      "recall": 0.9913334646444751,
+      "f1": 0.8481631277384564,
+      "roc_auc": 0.889117485620193
+    },
+    "nmf_topics": {
+      "n": 8978,
+      "accuracy": 0.9414123412786812,
+      "precision": 0.9109626151345493,
+      "recall": 0.9935000984833563,
+      "f1": 0.9504428113811947,
+      "roc_auc": 0.9852665768493071
+    },
+    "kmeans_k8_mapped": {
+      "n": 8978,
+      "accuracy": 0.9191356649587882,
+      "precision": 0.8767099567099567,
+      "recall": 0.9972424660232421,
+      "f1": 0.9330998894213048
+    }
+  },
+  "supervised": {
+    "logistic_regression_cv": {
+      "n": 8978,
+      "accuracy": 0.9780574738249054,
+      "precision": 0.9748929544569872,
+      "recall": 0.9866062635414615,
+      "f1": 0.980714635340186,
+      "roc_auc": 0.9954009459148392
+    },
+    "linear_svc_cv": {
+      "n": 8978,
+      "accuracy": 0.9797282245488973,
+      "precision": 0.9747817652764307,
+      "recall": 0.9897577309434705,
+      "f1": 0.9822126661454261,
+      "roc_auc": 0.997097202441539
+    }
+  },
+  "comparison": {
+    "lexicon_gt0": {
+      "agree_with_logit": 0.6994396778147435,
+      "agree_with_svc": 0.6918227981089127,
+      "f1_vs_seed": 0.9764008934641157
+    },
+    "kmeans_k2": {
+      "agree_with_logit": 0.9701745170139496,
+      "agree_with_svc": 0.9532773011148077,
+      "f1_vs_seed": 0.9631925610228593
+    },
+    "gmm_k2": {
+      "agree_with_logit": 0.7990719663806689,
+      "agree_with_svc": 0.795657503064262,
+      "f1_vs_seed": 0.8481631277384564
+    },
+    "nmf_topics": {
+      "agree_with_logit": 0.8949104068172532,
+      "agree_with_svc": 0.8872351602171249,
+      "f1_vs_seed": 0.9504428113811947
+    },
+    "kmeans_k8_mapped": {
+      "agree_with_logit": 0.8890153504932002,
+      "agree_with_svc": 0.8929551158582851,
+      "f1_vs_seed": 0.9330998894213048
+    }
+  }
+}
+wrote outputs under /Users/nganguyen/Projects/kidtrip-seattle/data/processed/ml (73s)
