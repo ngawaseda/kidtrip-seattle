@@ -1,0 +1,17 @@
+{
+  "n": 15168,
+  "by_label": {
+    "seasonal_other": 9757,
+    "yearround": 5245,
+    "winter": 78,
+    "summer": 88
+  },
+  "by_origin": {
+    "keyword_rule": 9718,
+    "category_default": 5272,
+    "list:play_equipment": 90,
+    "keyword_summer": 77,
+    "list:seattleattractions": 10,
+    "list:summer_pools": 1
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "exposure": {
+    "label_counts": {
+      "indoor": 21,
+      "outdoor": 228,
+      "mixed": 5
+    },
+    "n": 254,
+    "task": "exposure",
+    "cv": "stratified_5",
+    "macro_f1": 0.5616124599175447,
+    "weighted_f1": 0.9322322455913807,
+    "classification_report": {
+      "indoor": {
+        "precision": 0.5526315789473685,
+        "recall": 1.0,
+        "f1-score": 0.711864406779661,
+        "support": 21.0
+      },
+      "mixed": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      },
+      "outdoor": {
+        "precision": 1.0,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.972972972972973,
+        "support": 228.0
+      },
+      "accuracy": 0.9330708661417323,
+      "macro avg": {
+        "precision": 0.5175438596491229,
+        "recall": 0.6491228070175438,
+        "f1-score": 0.5616124599175447,
+        "support": 254.0
+      },
+      "weighted avg": {
+        "precision": 0.943327807708247,
+        "recall": 0.9330708661417323,
+        "f1-score": 0.9322322455913807,
+        "support": 254.0
+      }
+    }
+  },
+  "age_group": {
+    "label_counts": {
+      "mixed_age": 158,
+      "youth": 68,
+      "children": 23,
+      "preschoolers": 13
+    },
+    "n": 262,
+    "task": "age_group",
+    "cv": "stratified_5",
+    "macro_f1": 0.407258064516129,
+    "weighted_f1": 0.6560576212755479,
+    "classification_report": {
+      "children": {
+        "precision": 0.11764705882352941,
+        "recall": 0.08695652173913043,
+        "f1-score": 0.1,
+        "support": 23.0
+      },
+      "mixed_age": {
+        "precision": 0.743421052631579,
+        "recall": 0.7151898734177216,
+        "f1-score": 0.7290322580645161,
+        "support": 158.0
+      },
+      "preschoolers": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 13.0
+      },
+      "youth": {
+        "precision": 0.7126436781609196,
+        "recall": 0.9117647058823529,
+        "f1-score": 0.8,
+        "support": 68.0
+      },
+      "accuracy": 0.6755725190839694,
+      "macro avg": {
+        "precision": 0.393427947404007,
+        "recall": 0.42847777525980124,
+        "f1-score": 0.407258064516129,
+        "support": 262.0
+      },
+      "weighted avg": {
+        "precision": 0.6436113694033329,
+        "recall": 0.6755725190839694,
+        "f1-score": 0.6560576212755479,
+        "support": 262.0
+      }
+    }
+  },
+  "seasonality": {
+    "label_counts": {
+      "yearround": 176,
+      "summer": 44,
+      "winter": 3,
+      "seasonal_other": 3
+    },
+    "n": 226,
+    "task": "seasonality",
+    "cv": "stratified_3",
+    "macro_f1": 0.46644187540141296,
+    "weighted_f1": 0.9338130395985018,
+    "classification_report": {
+      "seasonal_other": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "summer": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 44.0
+      },
+      "winter": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "yearround": {
+        "precision": 0.9941176470588236,
+        "recall": 0.9602272727272727,
+        "f1-score": 0.976878612716763,
+        "support": 176.0
+      },
+      "accuracy": 0.9424778761061947,
+      "macro avg": {
+        "precision": 0.4485294117647059,
+        "recall": 0.4900568181818182,
+        "f1-score": 0.46644187540141296,
+        "support": 226.0
+      },
+      "weighted avg": {
+        "precision": 0.9299323269130662,
+        "recall": 0.9424778761061947,
+        "f1-score": 0.9338130395985018,
+        "support": 226.0
+      }
+    }
+  }
+}

@@ -1,0 +1,514 @@
+tier	category	n_wa	n_seattle
+core	Park	3235	447
+core	Tourist attraction	3161	371
+core	Campground	719	2
+core	Hiking area	704	17
+core	Lake	632	2
+core	River	602	0
+core	Farm	524	4
+core	Community center	331	65
+core	Mountain peak	326	2
+core	Historical landmark	317	40
+core	Museum	305	33
+core	Recreation center	242	36
+core	Playground	232	89
+core	State park	202	1
+core	Marina	193	39
+core	Performing arts theater	191	50
+core	Camp	165	4
+core	Farmers' market	160	19
+core	Sports complex	158	6
+core	Movie theater	156	20
+core	Golf course	141	5
+core	Garden	127	34
+core	Nature preserve	116	3
+core	Dog park	115	19
+core	City park	114	9
+core	Scenic spot	108	25
+core	Skateboard park	104	14
+core	Swimming pool	103	7
+core	Tennis court	97	42
+core	Bay	96	5
+core	Baseball field	91	18
+core	Peninsula	91	3
+core	Waterfall	91	0
+core	Soccer field	85	25
+core	Orchard	84	1
+core	Island	81	2
+core	Christmas tree farm	78	4
+core	Video arcade	77	4
+core	Boat rental service	76	20
+core	Bicycle rental service	73	13
+core	Stadium	72	11
+core	Amusement center	69	12
+core	Art center	65	15
+core	Bowling alley	65	1
+core	Tour operator	63	18
+core	Ravine	60	0
+core	Summer camp	58	7
+core	Wildlife refuge	57	0
+core	Gymnastics center	56	5
+core	Visitor center	56	5
+core	Beach	55	9
+core	Canoe & kayak rental service	54	6
+core	Festival	54	6
+core	Disc golf course	53	2
+core	Historical place	53	2
+core	Community garden	51	24
+core	Picnic ground	51	10
+core	Trail head	51	0
+core	Athletic field	49	8
+core	Basketball court	48	17
+core	History museum	48	3
+core	Concert hall	46	8
+core	Fishing charter	45	4
+core	Escape room center	44	15
+core	Fairground	44	1
+core	Memorial park	44	1
+core	Sightseeing tour agency	43	15
+core	Pumpkin patch	41	0
+core	Ferry service	40	5
+core	Botanical garden	39	10
+core	Golf driving range	37	1
+core	Boat tour agency	33	7
+core	Children's amusement center	32	2
+core	Library	32	12
+core	Outdoor activity organiser	32	5
+core	Vista point	32	4
+core	Fishing pier	31	4
+core	Horseback riding service	31	0
+core	Ski resort	31	0
+core	Canoe & kayak tour agency	29	5
+core	Recreation	29	0
+core	Rock climbing	29	3
+core	Cliff	28	1
+core	Indoor playground	28	2
+core	Miniature golf course	28	1
+core	Whale watching tour agency	28	3
+core	Ferry terminal	27	7
+core	Arena	26	2
+core	Cultural center	26	7
+core	National forest	25	0
+core	Raft trip outfitter	25	1
+core	Rock climbing gym	24	7
+core	Art museum	22	8
+core	Natural feature	22	0
+core	Paintball center	22	1
+core	Exhibit	21	8
+core	Indoor swimming pool	21	2
+core	Rodeo	21	0
+core	Sports activity location	21	3
+core	Swimming lake	20	3
+core	Amphitheater	19	3
+core	Entertainment and recreation	19	0
+core	Plaza	19	3
+core	Water park	19	2
+core	Adventure sports	18	2
+core	Batting cage center	18	0
+core	Football Field	18	3
+core	Harbor	18	1
+core	National park	18	0
+core	Roller skating rink	18	1
+core	Softball field	18	1
+core	Aquarium	17	1
+core	Historical place museum	17	1
+core	Laser tag center	17	0
+core	Bird watching area	16	2
+core	Pond	16	3
+core	Youth center	16	1
+core	Amusement park	15	0
+core	Go-kart track	15	0
+core	Haunted house	15	1
+core	Ice skating rink	15	0
+core	Pier	15	4
+core	Wetland	15	1
+core	Fishing area	14	0
+core	Monument	14	3
+core	Country park	13	0
+core	Ecological park	13	1
+core	Landmark	13	3
+core	Pick your own farm produce	13	0
+core	Wildlife park	13	0
+core	Zoo	13	4
+core	Lighthouse	12	1
+core	Outdoor swimming pool	12	2
+core	Fishing pond	11	0
+core	Local history museum	11	0
+core	Rafting	11	0
+core	Archery range	10	0
+core	Farmstay	10	0
+core	Observatory	10	2
+core	Beach pavillion	9	0
+core	Children's museum	9	1
+core	Heritage museum	9	0
+core	Horse riding	9	0
+core	Arboretum	8	0
+core	Athletic park	8	1
+core	BBQ area	8	1
+core	Beach volleyball court	8	1
+core	Bus tour agency	8	6
+core	Rail museum	8	0
+core	Spring	8	0
+core	Volleyball court	8	3
+core	Athletic track	7	1
+core	Cider mill	7	0
+core	Fountain	7	2
+core	Little league field	7	0
+core	Observation deck	7	3
+core	Pony ride service	7	0
+core	Reef	7	0
+core	Science museum	7	1
+core	Woods	7	0
+core	Aquatic centre	6	2
+core	BMX track	6	0
+core	Balloon ride tour agency	6	0
+core	Camping cabin	6	0
+core	Drama theater	6	2
+core	Drive-in movie theater	6	0
+core	Fair	6	0
+core	Fishing lake	6	0
+core	Glacier	6	0
+core	High ropes course	6	0
+core	Hockey rink	6	0
+core	IMAX theater	6	2
+core	Inlet	6	0
+core	Reservoir	6	1
+core	Amusement park ride	5	2
+core	Camping farm	5	0
+core	Circus	5	3
+core	Horse riding field	5	0
+core	Ocean	5	0
+core	Strait	5	0
+core	Technology museum	5	2
+core	Badminton court	4	0
+core	Hang gliding center	4	0
+core	Maritime museum	4	1
+core	Mountain range	4	0
+core	Parasailing ride service	4	2
+core	Rapids	4	0
+core	Swimming facility	4	0
+core	Adventure sports center	3	1
+core	Baby swimming school	3	0
+core	Childrens theater	3	2
+core	Christmas market	3	1
+core	Cricket ground	3	0
+core	Ferris wheel	3	2
+core	Fortress	3	0
+core	Hot spring	3	0
+core	Marine protected area	3	0
+core	National reserve	3	0
+core	Natural history museum	3	1
+core	Planetarium	3	1
+core	Rugby field	3	1
+core	Swimming basin	3	0
+core	Volcano	3	0
+core	Aerial sports center	2	0
+core	Animal park	2	0
+core	Archaeological museum	2	0
+core	BMX park	2	0
+core	Ballet theater	2	0
+core	Cave	2	0
+core	Fishing	2	0
+core	Ghost town	2	0
+core	Heritage building	2	0
+core	Lagoon	2	0
+core	Leisure centre	2	0
+core	Museum of space history	2	1
+core	Parkour spot	2	0
+core	Sculpture museum	2	1
+core	Sea	2	1
+core	Statue	2	0
+core	Theme park	2	0
+core	Toy museum	2	0
+core	War memorial	2	0
+core	Amateur theater	1	0
+core	Archipelago	1	0
+core	Army museum	1	0
+core	Biking trail	1	0
+core	Bocce ball court	1	1
+core	Bungee jumping center	1	0
+core	Canoeing area	1	0
+core	Castle	1	0
+core	Childrens farm	1	0
+core	Childrens library	1	0
+core	Cultural landmark	1	1
+core	Cycling park	1	0
+core	Desert	1	0
+core	Estuary	1	0
+core	Farm household tour	1	0
+core	Festival hall	1	0
+core	Gondola lift station	1	0
+core	Grassland	1	0
+core	Handball court	1	1
+core	Handicraft museum	1	1
+core	Model car play area	1	0
+core	Natural beauty spot	1	0
+core	Night market	1	0
+core	Open air museum	1	0
+core	Plateau	1	0
+core	Promenade	1	0
+core	Reenactment site	1	0
+core	Table tennis facility	1	0
+core	Toy library	1	0
+core	Vista	1	0
+core	Wildlife and safari park	1	0
+core	Windmill	1	0
+food	Restaurant	5719	1078
+food	Fast food restaurant	2665	235
+food	Coffee shop	2217	377
+food	Takeout Restaurant	1655	182
+food	Mexican restaurant	1614	193
+food	Sandwich shop	1548	238
+food	Cafe	1530	402
+food	Pizza restaurant	1391	180
+food	American restaurant	1177	143
+food	Breakfast restaurant	1148	141
+food	Hamburger restaurant	1092	127
+food	Bakery	907	193
+food	Asian restaurant	818	157
+food	Japanese restaurant	712	139
+food	Chinese restaurant	681	118
+food	Italian restaurant	601	128
+food	Ice cream shop	587	84
+food	Deli	530	91
+food	Thai restaurant	508	126
+food	Family restaurant	486	35
+food	Pizza delivery	474	69
+food	Delivery Restaurant	463	66
+food	Vegetarian restaurant	419	63
+food	Pizza Takeout	412	54
+food	Vietnamese restaurant	410	119
+food	Dessert shop	363	67
+food	Seafood restaurant	356	92
+food	Chicken restaurant	352	33
+food	Sushi restaurant	344	82
+food	Lunch restaurant	327	50
+food	Taco restaurant	294	24
+food	Juice shop	244	39
+food	Chicken wings restaurant	241	14
+food	Tex-Mex restaurant	206	11
+food	Diner	202	21
+food	Burrito restaurant	200	13
+food	Mediterranean restaurant	200	66
+food	Bubble tea store	199	50
+food	Indian restaurant	198	42
+food	Tea house	198	36
+food	Latin American restaurant	197	23
+food	Coffee stand	190	4
+food	Salad shop	173	47
+food	Frozen yogurt shop	172	16
+food	Southeast Asian restaurant	171	47
+food	Brunch restaurant	166	58
+food	Korean restaurant	160	44
+food	Donut shop	142	34
+food	Dessert restaurant	125	31
+food	Vegan restaurant	125	46
+food	Candy store	120	14
+food	Asian fusion restaurant	109	26
+food	Steak house	109	18
+food	Chocolate shop	101	26
+food	Greek restaurant	101	29
+food	Health food restaurant	98	28
+food	Gluten-free restaurant	96	28
+food	Bistro	88	7
+food	Pastry shop	80	26
+food	Hawaiian restaurant	79	24
+food	Buffet restaurant	78	7
+food	Fine dining restaurant	78	20
+food	Soup restaurant	71	12
+food	Food court	67	15
+food	New American restaurant	67	34
+food	Noodle shop	65	22
+food	Fish & chips restaurant	60	15
+food	Hot dog restaurant	59	11
+food	Bagel shop	57	27
+food	Ramen restaurant	57	17
+food	Pho restaurant	55	16
+food	Halal restaurant	54	15
+food	Cookie shop	53	15
+food	Organic restaurant	50	25
+food	Pie shop	49	2
+food	Middle Eastern restaurant	48	24
+food	Hot dog stand	47	8
+food	European restaurant	45	19
+food	Pacific Northwest restaurant (US)	43	12
+food	Spanish restaurant	36	4
+food	Taiwanese restaurant	36	11
+food	Cafeteria	35	3
+food	Cupcake shop	35	10
+food	Cajun restaurant	34	4
+food	Dim sum restaurant	33	12
+food	Filipino restaurant	33	7
+food	Chinese noodle restaurant	32	12
+food	French restaurant	32	12
+food	Ethiopian restaurant	29	25
+food	Salvadoran restaurant	29	3
+food	Cheesesteak restaurant	27	3
+food	Takeout restaurant	27	4
+food	Kosher restaurant	26	4
+food	Cantonese restaurant	25	16
+food	Grill	24	5
+food	Gyro restaurant	24	5
+food	Pretzel store	23	4
+food	Crêperie	22	7
+food	Dumpling restaurant	22	12
+food	East African restaurant	22	15
+food	Fried chicken takeaway	22	5
+food	Southern restaurant (US)	22	5
+food	Traditional American restaurant	22	6
+food	Delivery Chinese restaurant	20	6
+food	Hot pot restaurant	20	9
+food	Lebanese restaurant	20	8
+food	Pan-Asian restaurant	20	4
+food	Sichuan restaurant	20	10
+food	Chinese takeaway	19	9
+food	Sushi takeaway	19	3
+food	German restaurant	18	3
+food	Soul food restaurant	18	4
+food	South Asian restaurant	18	6
+food	Turkish restaurant	18	10
+food	Chocolate artisan	17	4
+food	Pakistani restaurant	17	2
+food	Authentic Japanese restaurant	16	5
+food	African restaurant	15	11
+food	Conveyor belt sushi restaurant	15	4
+food	Indian takeaway	15	6
+food	Japanese steakhouse	15	1
+food	Vegetarian cafe and deli	15	6
+food	Southwestern restaurant (US)	14	4
+food	Pancake restaurant	13	1
+food	Teppanyaki restaurant	13	2
+food	Traditional restaurant	13	2
+food	Brazilian restaurant	12	6
+food	Izakaya restaurant	12	5
+food	Popcorn store	12	2
+food	Small plates restaurant	12	5
+food	Caribbean restaurant	10	6
+food	Down home cooking restaurant	10	1
+food	Eclectic restaurant	10	6
+food	Russian restaurant	10	7
+food	Chocolate factory	9	2
+food	Falafel restaurant	9	4
+food	Laotian restaurant	9	4
+food	Patisserie	9	5
+food	Persian restaurant	9	3
+food	Nepalese restaurant	8	3
+food	Afghani restaurant	7	1
+food	Chicken shop	7	3
+food	Fusion restaurant	7	2
+food	Peruvian restaurant	7	1
+food	Soup kitchen	7	1
+food	Soup shop	7	0
+food	Tapas restaurant	7	4
+food	Wok restaurant	7	1
+food	Chocolate cafe	6	2
+food	Eastern European restaurant	6	3
+food	Hoagie restaurant	6	2
+food	Hunan restaurant	6	1
+food	Modern Indian restaurant	6	5
+food	Argentinian restaurant	5	2
+food	Creole restaurant	5	3
+food	Cuban restaurant	5	4
+food	Japanese curry restaurant	5	1
+food	Mandarin restaurant	5	1
+food	Mexican torta restaurant	5	0
+food	Modern European restaurant	5	2
+food	Northern Italian restaurant	5	1
+food	Pizza	5	2
+food	Pizza takeaway	5	0
+food	South American restaurant	5	2
+food	Cold noodle restaurant	4	3
+food	Indonesian restaurant	4	2
+food	Neapolitan restaurant	4	1
+food	Puerto Rican restaurant	4	2
+food	Restaurant or cafe	4	0
+food	Rice restaurant	4	1
+food	Art cafe	3	0
+food	Biryani restaurant	3	1
+food	Cambodian restaurant	3	2
+food	Canadian restaurant	3	1
+food	Central American restaurant	3	0
+food	Ethnic restaurant	3	1
+food	Honduran restaurant	3	1
+food	Korean beef restaurant	3	1
+food	Kyoto style Japanese restaurant	3	1
+food	Malaysian restaurant	3	1
+food	Modern izakaya restaurants	3	2
+food	Moroccan restaurant	3	0
+food	Nuevo Latino restaurant	3	0
+food	Polish restaurant	3	1
+food	Punjabi restaurant	3	0
+food	Raw food restaurant	3	2
+food	Southern Italian restaurant	3	2
+food	Udon noodle restaurant	3	2
+food	Venezuelan restaurant	3	2
+food	Brasserie	2	0
+food	British restaurant	2	0
+food	Childrens cafe	2	0
+food	Chinese food	2	1
+food	Dan Dan noodle restaurant	2	1
+food	Doner kebab restaurant	2	0
+food	Dutch restaurant	2	0
+food	Egyptian restaurant	2	1
+food	Eritrean restaurant	2	2
+food	Fish and chips takeaway	2	1
+food	Fondue restaurant	2	0
+food	Georgian restaurant	2	1
+food	Guatemalan restaurant	2	0
+food	Japanese regional restaurant	2	1
+food	Jewish restaurant	2	2
+food	Kebab shop	2	2
+food	Korean rib restaurant	2	1
+food	Meat dish restaurant	2	0
+food	Modern French restaurant	2	0
+food	Pan-Latin restaurant	2	0
+food	Portuguese restaurant	2	0
+food	Scandinavian restaurant	2	2
+food	Seafood donburi restaurant	2	1
+food	Shabu-shabu restaurant	2	0
+food	Shanghainese restaurant	2	0
+food	Shawarma restaurant	2	0
+food	Sicilian restaurant	2	0
+food	Sri Lankan restaurant	2	1
+food	Sukiyaki and Shabu Shabu restaurant	2	0
+food	Sweets and dessert buffet	2	0
+food	Tempura restaurant	2	2
+food	Tofu restaurant	2	0
+food	West African restaurant	2	1
+food	Australian restaurant	1	0
+food	Belgian restaurant	1	1
+food	Chinese tea house	1	1
+food	Churreria	1	0
+food	Coffee	1	0
+food	Continental restaurant	1	0
+food	Country food restaurant	1	0
+food	Croatian restaurant	1	0
+food	English restaurant	1	0
+food	Fugu restaurant	1	1
+food	Guizhou restaurant	1	1
+food	Haitian restaurant	1	0
+food	Hong Kong style fast food restaurant	1	1
+food	Hungarian restaurant	1	0
+food	Ice cream and drink shop	1	0
+food	Israeli restaurant	1	0
+food	Jamaican restaurant	1	0
+food	Japanese delicatessen	1	1
+food	Japanese food	1	1
+food	Japanese sweets restaurant	1	1
+food	Momo restaurant	1	0
+food	North Eastern Indian restaurant	1	1
+food	Pacific Northwest restaurant (Canada)	1	1
+food	Pacific Rim restaurant	1	0
+food	Po’ boys restaurant	1	1
+food	Provence restaurant	1	1
+food	Romanian restaurant	1	0
+food	Self service restaurant	1	0
+food	Soba noodle shop	1	0
+food	Syokudo and Teishoku restaurant	1	0
+food	Takoyaki restaurant	1	1
+food	Tempura donburi restaurant	1	0
+food	Tonkatsu restaurant	1	0
+food	Turkmen restaurant	1	1
+food	Western restaurant	1	0
+food	Yakisoba Restaurant	1	0
+food	Yakitori restaurant	1	1

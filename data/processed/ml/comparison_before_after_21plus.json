@@ -1,0 +1,102 @@
+{
+  "cleaning": {
+    "raw_city": 5937,
+    "raw_state_only": 796,
+    "cleaned_city_hard": 709,
+    "cleaned_city_serves_alcohol": 322,
+    "cleaned_state_only_hard": 165,
+    "matched_hard_negatives": 228,
+    "matched_serves_alcohol": 163,
+    "matched_hard_in_seattle": 228,
+    "by_source_hard": {
+      "21plus_city_matched": 192,
+      "21plus_state_only": 36
+    },
+    "by_state_categories_hard": {
+      "Tobacco/vapor": 85,
+      "NA": 62,
+      "Alcohol (on-premise)": 49,
+      "Alcohol (on-premise); Tobacco/vapor": 16,
+      "Cannabis (applicant)": 10,
+      "Alcohol (on-premise); Cannabis (applicant); Tobacco/vapor": 6
+    },
+    "outputs": {
+      "hard_negatives": "data/processed/ml/seed_negatives_21plus.csv",
+      "serves_alcohol": "data/processed/ml/seed_serves_alcohol_21plus.csv"
+    }
+  },
+  "seed_counts": {
+    "before_category": {
+      "pos": 6834,
+      "neg": 9687
+    },
+    "after_both": {
+      "pos": 6834,
+      "neg": 9751,
+      "sources": {
+        "category_adult": 9112,
+        "category_kid": 6737,
+        "conflict_adult": 411,
+        "21plus_hard": 228,
+        "visit_seattle": 97
+      }
+    },
+    "after_21plus_only": {
+      "pos": 7245,
+      "neg": 228,
+      "sources": {
+        "category_kid": 7148,
+        "21plus_hard": 228,
+        "visit_seattle": 97
+      }
+    }
+  },
+  "f1": {
+    "unsupervised": {
+      "lexicon_gt0": {
+        "before": 0.9507597073719752,
+        "after_both": 0.9498910675381264,
+        "delta_both": -0.0008686398338488832,
+        "after_21plus_only": 0.9860296172115116
+      },
+      "kmeans_k2": {
+        "before": 0.7380486744893524,
+        "after_both": 0.7361690598753725,
+        "delta_both": -0.0018796146139798964,
+        "after_21plus_only": 0.9873695771554091
+      },
+      "gmm_k2": {
+        "before": 0.6161909573124527,
+        "after_both": 0.6152585119798235,
+        "delta_both": -0.0009324453326291504,
+        "after_21plus_only": 0.8135977337110482
+      },
+      "nmf_topics": {
+        "before": 0.8032837863051184,
+        "after_both": 0.8018873781585646,
+        "delta_both": -0.0013964081465538403,
+        "after_21plus_only": 0.9651146434097623
+      },
+      "kmeans_k8_mapped": {
+        "before": 0.7957343506155714,
+        "after_both": 0.7957343506155714,
+        "delta_both": 0.0,
+        "after_21plus_only": 0.9869809510757845
+      }
+    },
+    "supervised": {
+      "logistic_regression_cv": {
+        "before": 0.9719517511989536,
+        "after_both": 0.9713912285797269,
+        "delta_both": -0.0005605226192266777,
+        "after_21plus_only": 0.9956374212312167
+      },
+      "linear_svc_cv": {
+        "before": 0.9754110286628838,
+        "after_both": 0.9741949552954859,
+        "delta_both": -0.0012160733673978186,
+        "after_21plus_only": 0.9975843743529574
+      }
+    }
+  }
+}

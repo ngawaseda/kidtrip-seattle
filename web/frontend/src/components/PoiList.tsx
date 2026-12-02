@@ -1,0 +1,68 @@
+import type { Poi, WeatherPayload } from "../types";
+import { outdoorDimmed } from "../lib/recommend";
+
+interface Props {
+  pois: Poi[];
+  totalFiltered: number;
+  selected: Set<string>;
+  weather: WeatherPayload | null;
+  onToggle: (id: string) => void;
+  onSelectVisible: () => void;
+  onClear: () => void;
+}
+
+export function PoiList({
+  pois,
+  totalFiltered,
+  selected,
+  weather,
+  onToggle,
+  onSelectVisible,
+  onClear,
+}: Props) {
+  return (
+    <section className="panel list">
+      <div className="list-head">
+        <h2>
+          Places{" "}
+          <span className="muted">
+            ({pois.length}
+            {totalFiltered > pois.length ? ` of ${totalFiltered}` : ""})
+          </span>
+        </h2>
+        <div className="list-actions">
+          <button type="button" onClick={onSelectVisible}>
+            Select visible
+          </button>
+          <button type="button" className="ghost" onClick={onClear}>
+            Clear ({selected.size})
+          </button>
+        </div>
+      </div>
+      <ul className="poi-ul">
+        {pois.map((p) => {
+          const dim = outdoorDimmed(p, weather);
+          return (
+            <li key={p.gmap_id} className={dim ? "dim" : undefined} title={dim ? weather?.reasons?.join("; ") : undefined}>
+              <label className="poi-row">
+                <input
+                  type="checkbox"
+                  checked={selected.has(p.gmap_id)}
+                  onChange={() => onToggle(p.gmap_id)}
+                />
+                <span className="poi-main">
+                  <strong>{p.name}</strong>
+                  <span className="meta">
+                    {p.exposure} · {p.age_group} · {p.seasonality}
+                    {p.theme ? ` · ${p.theme}` : ""}
+                    {p.avg_rating != null ? ` · ★ ${p.avg_rating.toFixed(1)}` : ""}
+                  </span>
+                </span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

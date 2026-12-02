@@ -1,0 +1,140 @@
+/Users/nganguyen/Projects/kidtrip-seattle/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:134: UserWarning: Could not find the number of physical cores for the following reason:
+invalid literal for int() with base 10: ''
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/Users/nganguyen/Projects/kidtrip-seattle/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 264, in _count_physical_cores
+    cpu_count_physical = _count_physical_cores_darwin()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nganguyen/Projects/kidtrip-seattle/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 420, in _count_physical_cores_darwin
+    return int(cpu_info)
+           ^^^^^^^^^^^^^
+businesses loaded: 120,642 (scope=wa)
+negative mode=21plus; 21plus hard gmap_ids available=228; applied=228
+aggregating reviews …
+  reviews scanned 2,000,000; businesses with text 49,961 (5s)
+  reviews scanned 4,000,000; businesses with text 80,531 (10s)
+  reviews scanned 6,000,000; businesses with text 93,304 (15s)
+  reviews scanned 8,000,000; businesses with text 101,409 (19s)
+  reviews scanned 10,000,000; businesses with text 107,054 (25s)
+  reviews scanned 12,000,000; businesses with text 111,708 (30s)
+  reviews scanned 14,000,000; businesses with text 115,435 (35s)
+  reviews scanned 16,000,000; businesses with text 118,098 (40s)
+  finished 16,541,734 review lines → 118,596 businesses with text (41s)
+businesses with enough text: 117,411 / 120,642
+seed labels: pos=7,245 neg=228 unlabeled=109,938
+fitting KMeans k=2 …
+fitting GMM k=2 …
+fitting NMF (8 topics) …
+fitting KMeans k=8 …
+fitting supervised benchmarks (5-fold CV on seeds) …
+{
+  "scope": "wa",
+  "negatives": "21plus",
+  "n_businesses_total": 120642,
+  "n_businesses_modeled": 117411,
+  "n_seed_pos": 7245,
+  "n_seed_neg": 228,
+  "n_21plus_hard_available": 228,
+  "n_21plus_hard_in_modeled": 228,
+  "visit_seattle_venues": 43,
+  "seed_source_counts": {
+    "category_kid": 7148,
+    "21plus_hard": 228,
+    "visit_seattle": 97
+  },
+  "unsupervised": {
+    "lexicon_gt0": {
+      "n": 7473,
+      "accuracy": 0.9732369864846782,
+      "precision": 0.9981615047376609,
+      "recall": 0.9741890959282263,
+      "f1": 0.9860296172115116,
+      "roc_auc": 0.9916288305304324
+    },
+    "lexicon_seedthr": {
+      "n": 7473,
+      "accuracy": 0.9686872741870735,
+      "precision": 0.9981526218559045,
+      "recall": 0.969496204278813,
+      "f1": 0.983615740092424,
+      "roc_auc": 0.9916288305304324,
+      "threshold": 0.1994834129051235
+    },
+    "kmeans_k2": {
+      "n": 7473,
+      "accuracy": 0.975378027565904,
+      "precision": 0.9821111566297965,
+      "recall": 0.9926846100759145,
+      "f1": 0.9873695771554091
+    },
+    "gmm_k2": {
+      "n": 7473,
+      "accuracy": 0.6918238993710691,
+      "precision": 0.9835616438356164,
+      "recall": 0.693719806763285,
+      "f1": 0.8135977337110482,
+      "roc_auc": 0.7218308452290146
+    },
+    "nmf_topics": {
+      "n": 7473,
+      "accuracy": 0.9336277264820019,
+      "precision": 0.9839380467517568,
+      "recall": 0.9469979296066252,
+      "f1": 0.9651146434097623,
+      "roc_auc": 0.9500190694126622
+    },
+    "kmeans_k8_mapped": {
+      "n": 7473,
+      "accuracy": 0.9745751371604443,
+      "precision": 0.9799972785412981,
+      "recall": 0.9940648723257419,
+      "f1": 0.9869809510757845
+    }
+  },
+  "supervised": {
+    "logistic_regression_cv": {
+      "n": 7473,
+      "accuracy": 0.9915696507426737,
+      "precision": 0.9990272373540856,
+      "recall": 0.9922705314009662,
+      "f1": 0.9956374212312167,
+      "roc_auc": 0.9986948046444614
+    },
+    "linear_svc_cv": {
+      "n": 7473,
+      "accuracy": 0.9953164726348187,
+      "precision": 0.9976532302595251,
+      "recall": 0.9975155279503105,
+      "f1": 0.9975843743529574,
+      "roc_auc": 0.9988049834731757
+    }
+  },
+  "comparison": {
+    "lexicon_gt0": {
+      "agree_with_logit": 0.4872456584136069,
+      "agree_with_svc": 0.45175494629975044,
+      "f1_vs_seed": 0.9860296172115116
+    },
+    "kmeans_k2": {
+      "agree_with_logit": 0.8833499416579367,
+      "agree_with_svc": 0.8906150190356952,
+      "f1_vs_seed": 0.9873695771554091
+    },
+    "gmm_k2": {
+      "agree_with_logit": 0.5414398991576599,
+      "agree_with_svc": 0.510020355844001,
+      "f1_vs_seed": 0.8135977337110482
+    },
+    "nmf_topics": {
+      "agree_with_logit": 0.6346764783538169,
+      "agree_with_svc": 0.5847918849170861,
+      "f1_vs_seed": 0.9651146434097623
+    },
+    "kmeans_k8_mapped": {
+      "agree_with_logit": 0.8766640263689092,
+      "agree_with_svc": 0.8881195118004276,
+      "f1_vs_seed": 0.9869809510757845
+    }
+  }
+}
+wrote outputs under /Users/nganguyen/Projects/kidtrip-seattle/data/processed/ml (140s)

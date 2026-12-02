@@ -1,0 +1,110 @@
+{
+  "scope": "wa",
+  "negatives": "21plus",
+  "n_businesses_total": 120642,
+  "n_businesses_modeled": 117411,
+  "n_seed_pos": 7245,
+  "n_seed_neg": 228,
+  "n_21plus_hard_available": 228,
+  "n_21plus_hard_in_modeled": 228,
+  "visit_seattle_venues": 43,
+  "seed_source_counts": {
+    "category_kid": 7148,
+    "21plus_hard": 228,
+    "visit_seattle": 97
+  },
+  "unsupervised": {
+    "lexicon_gt0": {
+      "n": 7473,
+      "accuracy": 0.9732369864846782,
+      "precision": 0.9981615047376609,
+      "recall": 0.9741890959282263,
+      "f1": 0.9860296172115116,
+      "roc_auc": 0.9916288305304324
+    },
+    "lexicon_seedthr": {
+      "n": 7473,
+      "accuracy": 0.9686872741870735,
+      "precision": 0.9981526218559045,
+      "recall": 0.969496204278813,
+      "f1": 0.983615740092424,
+      "roc_auc": 0.9916288305304324,
+      "threshold": 0.1994834129051235
+    },
+    "kmeans_k2": {
+      "n": 7473,
+      "accuracy": 0.975378027565904,
+      "precision": 0.9821111566297965,
+      "recall": 0.9926846100759145,
+      "f1": 0.9873695771554091
+    },
+    "gmm_k2": {
+      "n": 7473,
+      "accuracy": 0.6918238993710691,
+      "precision": 0.9835616438356164,
+      "recall": 0.693719806763285,
+      "f1": 0.8135977337110482,
+      "roc_auc": 0.7218308452290146
+    },
+    "nmf_topics": {
+      "n": 7473,
+      "accuracy": 0.9336277264820019,
+      "precision": 0.9839380467517568,
+      "recall": 0.9469979296066252,
+      "f1": 0.9651146434097623,
+      "roc_auc": 0.9500190694126622
+    },
+    "kmeans_k8_mapped": {
+      "n": 7473,
+      "accuracy": 0.9745751371604443,
+      "precision": 0.9799972785412981,
+      "recall": 0.9940648723257419,
+      "f1": 0.9869809510757845
+    }
+  },
+  "supervised": {
+    "logistic_regression_cv": {
+      "n": 7473,
+      "accuracy": 0.9915696507426737,
+      "precision": 0.9990272373540856,
+      "recall": 0.9922705314009662,
+      "f1": 0.9956374212312167,
+      "roc_auc": 0.9986948046444614
+    },
+    "linear_svc_cv": {
+      "n": 7473,
+      "accuracy": 0.9953164726348187,
+      "precision": 0.9976532302595251,
+      "recall": 0.9975155279503105,
+      "f1": 0.9975843743529574,
+      "roc_auc": 0.9988049834731757
+    }
+  },
+  "comparison": {
+    "lexicon_gt0": {
+      "agree_with_logit": 0.4872456584136069,
+      "agree_with_svc": 0.45175494629975044,
+      "f1_vs_seed": 0.9860296172115116
+    },
+    "kmeans_k2": {
+      "agree_with_logit": 0.8833499416579367,
+      "agree_with_svc": 0.8906150190356952,
+      "f1_vs_seed": 0.9873695771554091
+    },
+    "gmm_k2": {
+      "agree_with_logit": 0.5414398991576599,
+      "agree_with_svc": 0.510020355844001,
+      "f1_vs_seed": 0.8135977337110482
+    },
+    "nmf_topics": {
+      "agree_with_logit": 0.6346764783538169,
+      "agree_with_svc": 0.5847918849170861,
+      "f1_vs_seed": 0.9651146434097623
+    },
+    "kmeans_k8_mapped": {
+      "agree_with_logit": 0.8766640263689092,
+      "agree_with_svc": 0.8881195118004276,
+      "f1_vs_seed": 0.9869809510757845
+    }
+  }
+}
