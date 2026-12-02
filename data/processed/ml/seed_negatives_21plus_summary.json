@@ -1,0 +1,26 @@
+{
+  "raw_city": 5937,
+  "raw_state_only": 796,
+  "cleaned_city_hard": 709,
+  "cleaned_city_serves_alcohol": 322,
+  "cleaned_state_only_hard": 165,
+  "matched_hard_negatives": 228,
+  "matched_serves_alcohol": 163,
+  "matched_hard_in_seattle": 228,
+  "by_source_hard": {
+    "21plus_city_matched": 192,
+    "21plus_state_only": 36
+  },
+  "by_state_categories_hard": {
+    "Tobacco/vapor": 85,
+    "NA": 62,
+    "Alcohol (on-premise)": 49,
+    "Alcohol (on-premise); Tobacco/vapor": 16,
+    "Cannabis (applicant)": 10,
+    "Alcohol (on-premise); Cannabis (applicant); Tobacco/vapor": 6
+  },
+  "outputs": {
+    "hard_negatives": "data/processed/ml/seed_negatives_21plus.csv",
+    "serves_alcohol": "data/processed/ml/seed_serves_alcohol_21plus.csv"
+  }
+}

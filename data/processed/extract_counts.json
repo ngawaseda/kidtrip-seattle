@@ -1,0 +1,10 @@
+{
+  "meta_lines": 121304,
+  "meta_bad_lines": 0,
+  "seattle_businesses": 14756,
+  "review_lines": 16541734,
+  "review_bad_lines": 0,
+  "seattle_reviews": 2592914,
+  "seattle_business.parquet_mb": 3.2,
+  "seattle_review.parquet_mb": 221.8
+}

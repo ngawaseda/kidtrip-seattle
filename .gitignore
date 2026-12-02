@@ -1,19 +1,23 @@
-# Data files are large and must not go into Git (download them with the scripts)
-data/raw/**
-!data/raw/**/
-!data/raw/**/.gitkeep
-data/processed/**
-!data/processed/**/
-!data/processed/**/.gitkeep
-*.parquet
-*.json.gz
+# ---- Data -------------------------------------------------------------
+# Derived data, seeds, scraped pages and models ARE committed (repo is private).
+# Only things that exceed GitHub's 100 MB/file limit or are multi-GB raw dumps
+# are ignored; regenerate them with the scripts (see README).
+data/raw/google_local/*
+!data/raw/google_local/.gitkeep
+# Seattle review text corpus (~210 MB; rebuilt by scripts/02_extract_seattle.py)
+data/processed/seattle_review.parquet
+# Scraper HTTP caches (page.html copies are kept)
+**/.cache/
 *.duckdb
-# Secrets
+# ---- Secrets ----------------------------------------------------------
 .env
-# Python
+# ---- Python -----------------------------------------------------------
 __pycache__/
 .venv/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
 agent-tools/
+# ---- Web frontend -----------------------------------------------------
+web/frontend/node_modules/
+web/frontend/dist/

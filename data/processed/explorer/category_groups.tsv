@@ -1,0 +1,514 @@
+group	category	tier	n_wa	n_seattle
+Restaurant	Restaurant	food	5719	1078
+Restaurant	Fast food restaurant	food	2665	235
+Restaurant	Takeout Restaurant	food	1655	182
+Restaurant	Mexican restaurant	food	1614	193
+Restaurant	Sandwich shop	food	1548	238
+Restaurant	Pizza restaurant	food	1391	180
+Restaurant	American restaurant	food	1177	143
+Restaurant	Breakfast restaurant	food	1148	141
+Restaurant	Hamburger restaurant	food	1092	127
+Restaurant	Asian restaurant	food	818	157
+Restaurant	Japanese restaurant	food	712	139
+Restaurant	Chinese restaurant	food	681	118
+Restaurant	Italian restaurant	food	601	128
+Restaurant	Deli	food	530	91
+Restaurant	Thai restaurant	food	508	126
+Restaurant	Family restaurant	food	486	35
+Restaurant	Pizza delivery	food	474	69
+Restaurant	Delivery Restaurant	food	463	66
+Restaurant	Vegetarian restaurant	food	419	63
+Restaurant	Pizza Takeout	food	412	54
+Restaurant	Vietnamese restaurant	food	410	119
+Restaurant	Seafood restaurant	food	356	92
+Restaurant	Chicken restaurant	food	352	33
+Restaurant	Sushi restaurant	food	344	82
+Restaurant	Lunch restaurant	food	327	50
+Restaurant	Taco restaurant	food	294	24
+Restaurant	Chicken wings restaurant	food	241	14
+Restaurant	Tex-Mex restaurant	food	206	11
+Restaurant	Diner	food	202	21
+Restaurant	Burrito restaurant	food	200	13
+Restaurant	Mediterranean restaurant	food	200	66
+Restaurant	Indian restaurant	food	198	42
+Restaurant	Latin American restaurant	food	197	23
+Restaurant	Salad shop	food	173	47
+Restaurant	Southeast Asian restaurant	food	171	47
+Restaurant	Brunch restaurant	food	166	58
+Restaurant	Korean restaurant	food	160	44
+Restaurant	Vegan restaurant	food	125	46
+Restaurant	Asian fusion restaurant	food	109	26
+Restaurant	Steak house	food	109	18
+Restaurant	Greek restaurant	food	101	29
+Restaurant	Health food restaurant	food	98	28
+Restaurant	Gluten-free restaurant	food	96	28
+Restaurant	Bistro	food	88	7
+Restaurant	Hawaiian restaurant	food	79	24
+Restaurant	Buffet restaurant	food	78	7
+Restaurant	Fine dining restaurant	food	78	20
+Restaurant	Soup restaurant	food	71	12
+Restaurant	Food court	food	67	15
+Restaurant	New American restaurant	food	67	34
+Restaurant	Noodle shop	food	65	22
+Restaurant	Fish & chips restaurant	food	60	15
+Restaurant	Hot dog restaurant	food	59	11
+Restaurant	Ramen restaurant	food	57	17
+Restaurant	Pho restaurant	food	55	16
+Restaurant	Halal restaurant	food	54	15
+Restaurant	Organic restaurant	food	50	25
+Restaurant	Middle Eastern restaurant	food	48	24
+Restaurant	Hot dog stand	food	47	8
+Restaurant	European restaurant	food	45	19
+Restaurant	Pacific Northwest restaurant (US)	food	43	12
+Restaurant	Spanish restaurant	food	36	4
+Restaurant	Taiwanese restaurant	food	36	11
+Restaurant	Cafeteria	food	35	3
+Restaurant	Cajun restaurant	food	34	4
+Restaurant	Dim sum restaurant	food	33	12
+Restaurant	Filipino restaurant	food	33	7
+Restaurant	Chinese noodle restaurant	food	32	12
+Restaurant	French restaurant	food	32	12
+Restaurant	Ethiopian restaurant	food	29	25
+Restaurant	Salvadoran restaurant	food	29	3
+Restaurant	Cheesesteak restaurant	food	27	3
+Restaurant	Takeout restaurant	food	27	4
+Restaurant	Kosher restaurant	food	26	4
+Restaurant	Cantonese restaurant	food	25	16
+Restaurant	Grill	food	24	5
+Restaurant	Gyro restaurant	food	24	5
+Restaurant	Dumpling restaurant	food	22	12
+Restaurant	East African restaurant	food	22	15
+Restaurant	Fried chicken takeaway	food	22	5
+Restaurant	Southern restaurant (US)	food	22	5
+Restaurant	Traditional American restaurant	food	22	6
+Restaurant	Delivery Chinese restaurant	food	20	6
+Restaurant	Hot pot restaurant	food	20	9
+Restaurant	Lebanese restaurant	food	20	8
+Restaurant	Pan-Asian restaurant	food	20	4
+Restaurant	Sichuan restaurant	food	20	10
+Restaurant	Chinese takeaway	food	19	9
+Restaurant	Sushi takeaway	food	19	3
+Restaurant	German restaurant	food	18	3
+Restaurant	Soul food restaurant	food	18	4
+Restaurant	South Asian restaurant	food	18	6
+Restaurant	Turkish restaurant	food	18	10
+Restaurant	Pakistani restaurant	food	17	2
+Restaurant	Authentic Japanese restaurant	food	16	5
+Restaurant	African restaurant	food	15	11
+Restaurant	Conveyor belt sushi restaurant	food	15	4
+Restaurant	Indian takeaway	food	15	6
+Restaurant	Japanese steakhouse	food	15	1
+Restaurant	Southwestern restaurant (US)	food	14	4
+Restaurant	Pancake restaurant	food	13	1
+Restaurant	Teppanyaki restaurant	food	13	2
+Restaurant	Traditional restaurant	food	13	2
+Restaurant	Brazilian restaurant	food	12	6
+Restaurant	Izakaya restaurant	food	12	5
+Restaurant	Small plates restaurant	food	12	5
+Restaurant	Caribbean restaurant	food	10	6
+Restaurant	Down home cooking restaurant	food	10	1
+Restaurant	Eclectic restaurant	food	10	6
+Restaurant	Russian restaurant	food	10	7
+Restaurant	Falafel restaurant	food	9	4
+Restaurant	Laotian restaurant	food	9	4
+Restaurant	Persian restaurant	food	9	3
+Restaurant	Nepalese restaurant	food	8	3
+Restaurant	Afghani restaurant	food	7	1
+Restaurant	Chicken shop	food	7	3
+Restaurant	Fusion restaurant	food	7	2
+Restaurant	Peruvian restaurant	food	7	1
+Restaurant	Soup shop	food	7	0
+Restaurant	Tapas restaurant	food	7	4
+Restaurant	Wok restaurant	food	7	1
+Restaurant	Eastern European restaurant	food	6	3
+Restaurant	Hoagie restaurant	food	6	2
+Restaurant	Hunan restaurant	food	6	1
+Restaurant	Modern Indian restaurant	food	6	5
+Restaurant	Argentinian restaurant	food	5	2
+Restaurant	Creole restaurant	food	5	3
+Restaurant	Cuban restaurant	food	5	4
+Restaurant	Japanese curry restaurant	food	5	1
+Restaurant	Mandarin restaurant	food	5	1
+Restaurant	Mexican torta restaurant	food	5	0
+Restaurant	Modern European restaurant	food	5	2
+Restaurant	Northern Italian restaurant	food	5	1
+Restaurant	Pizza	food	5	2
+Restaurant	Pizza takeaway	food	5	0
+Restaurant	South American restaurant	food	5	2
+Restaurant	Cold noodle restaurant	food	4	3
+Restaurant	Indonesian restaurant	food	4	2
+Restaurant	Neapolitan restaurant	food	4	1
+Restaurant	Puerto Rican restaurant	food	4	2
+Restaurant	Restaurant or cafe	food	4	0
+Restaurant	Rice restaurant	food	4	1
+Restaurant	Biryani restaurant	food	3	1
+Restaurant	Cambodian restaurant	food	3	2
+Restaurant	Canadian restaurant	food	3	1
+Restaurant	Central American restaurant	food	3	0
+Restaurant	Ethnic restaurant	food	3	1
+Restaurant	Honduran restaurant	food	3	1
+Restaurant	Korean beef restaurant	food	3	1
+Restaurant	Kyoto style Japanese restaurant	food	3	1
+Restaurant	Malaysian restaurant	food	3	1
+Restaurant	Modern izakaya restaurants	food	3	2
+Restaurant	Moroccan restaurant	food	3	0
+Restaurant	Nuevo Latino restaurant	food	3	0
+Restaurant	Polish restaurant	food	3	1
+Restaurant	Punjabi restaurant	food	3	0
+Restaurant	Raw food restaurant	food	3	2
+Restaurant	Southern Italian restaurant	food	3	2
+Restaurant	Udon noodle restaurant	food	3	2
+Restaurant	Venezuelan restaurant	food	3	2
+Restaurant	Brasserie	food	2	0
+Restaurant	British restaurant	food	2	0
+Restaurant	Chinese food	food	2	1
+Restaurant	Dan Dan noodle restaurant	food	2	1
+Restaurant	Doner kebab restaurant	food	2	0
+Restaurant	Dutch restaurant	food	2	0
+Restaurant	Egyptian restaurant	food	2	1
+Restaurant	Eritrean restaurant	food	2	2
+Restaurant	Fish and chips takeaway	food	2	1
+Restaurant	Fondue restaurant	food	2	0
+Restaurant	Georgian restaurant	food	2	1
+Restaurant	Guatemalan restaurant	food	2	0
+Restaurant	Japanese regional restaurant	food	2	1
+Restaurant	Jewish restaurant	food	2	2
+Restaurant	Kebab shop	food	2	2
+Restaurant	Korean rib restaurant	food	2	1
+Restaurant	Meat dish restaurant	food	2	0
+Restaurant	Modern French restaurant	food	2	0
+Restaurant	Pan-Latin restaurant	food	2	0
+Restaurant	Portuguese restaurant	food	2	0
+Restaurant	Scandinavian restaurant	food	2	2
+Restaurant	Seafood donburi restaurant	food	2	1
+Restaurant	Shabu-shabu restaurant	food	2	0
+Restaurant	Shanghainese restaurant	food	2	0
+Restaurant	Shawarma restaurant	food	2	0
+Restaurant	Sicilian restaurant	food	2	0
+Restaurant	Sri Lankan restaurant	food	2	1
+Restaurant	Sukiyaki and Shabu Shabu restaurant	food	2	0
+Restaurant	Tempura restaurant	food	2	2
+Restaurant	Tofu restaurant	food	2	0
+Restaurant	West African restaurant	food	2	1
+Restaurant	Australian restaurant	food	1	0
+Restaurant	Belgian restaurant	food	1	1
+Restaurant	Continental restaurant	food	1	0
+Restaurant	Country food restaurant	food	1	0
+Restaurant	Croatian restaurant	food	1	0
+Restaurant	English restaurant	food	1	0
+Restaurant	Fugu restaurant	food	1	1
+Restaurant	Guizhou restaurant	food	1	1
+Restaurant	Haitian restaurant	food	1	0
+Restaurant	Hong Kong style fast food restaurant	food	1	1
+Restaurant	Hungarian restaurant	food	1	0
+Restaurant	Israeli restaurant	food	1	0
+Restaurant	Jamaican restaurant	food	1	0
+Restaurant	Japanese delicatessen	food	1	1
+Restaurant	Japanese food	food	1	1
+Restaurant	Momo restaurant	food	1	0
+Restaurant	North Eastern Indian restaurant	food	1	1
+Restaurant	Pacific Northwest restaurant (Canada)	food	1	1
+Restaurant	Pacific Rim restaurant	food	1	0
+Restaurant	Po’ boys restaurant	food	1	1
+Restaurant	Provence restaurant	food	1	1
+Restaurant	Romanian restaurant	food	1	0
+Restaurant	Self service restaurant	food	1	0
+Restaurant	Soba noodle shop	food	1	0
+Restaurant	Syokudo and Teishoku restaurant	food	1	0
+Restaurant	Takoyaki restaurant	food	1	1
+Restaurant	Tempura donburi restaurant	food	1	0
+Restaurant	Tonkatsu restaurant	food	1	0
+Restaurant	Turkmen restaurant	food	1	1
+Restaurant	Western restaurant	food	1	0
+Restaurant	Yakisoba Restaurant	food	1	0
+Restaurant	Yakitori restaurant	food	1	1
+Cafe & sweets	Coffee shop	food	2217	377
+Cafe & sweets	Cafe	food	1530	402
+Cafe & sweets	Bakery	food	907	193
+Cafe & sweets	Ice cream shop	food	587	84
+Cafe & sweets	Dessert shop	food	363	67
+Cafe & sweets	Juice shop	food	244	39
+Cafe & sweets	Bubble tea store	food	199	50
+Cafe & sweets	Tea house	food	198	36
+Cafe & sweets	Coffee stand	food	190	4
+Cafe & sweets	Frozen yogurt shop	food	172	16
+Cafe & sweets	Donut shop	food	142	34
+Cafe & sweets	Dessert restaurant	food	125	31
+Cafe & sweets	Candy store	food	120	14
+Cafe & sweets	Chocolate shop	food	101	26
+Cafe & sweets	Pastry shop	food	80	26
+Cafe & sweets	Bagel shop	food	57	27
+Cafe & sweets	Cookie shop	food	53	15
+Cafe & sweets	Pie shop	food	49	2
+Cafe & sweets	Cupcake shop	food	35	10
+Cafe & sweets	Pretzel store	food	23	4
+Cafe & sweets	Crêperie	food	22	7
+Cafe & sweets	Chocolate artisan	food	17	4
+Cafe & sweets	Vegetarian cafe and deli	food	15	6
+Cafe & sweets	Popcorn store	food	12	2
+Cafe & sweets	Chocolate factory	food	9	2
+Cafe & sweets	Patisserie	food	9	5
+Cafe & sweets	Chocolate cafe	food	6	2
+Cafe & sweets	Art cafe	food	3	0
+Cafe & sweets	Childrens cafe	food	2	0
+Cafe & sweets	Sweets and dessert buffet	food	2	0
+Cafe & sweets	Chinese tea house	food	1	1
+Cafe & sweets	Churreria	food	1	0
+Cafe & sweets	Coffee	food	1	0
+Cafe & sweets	Ice cream and drink shop	food	1	0
+Cafe & sweets	Japanese sweets restaurant	food	1	1
+Nature	Campground	core	719	2
+Nature	Hiking area	core	704	17
+Nature	Lake	core	632	2
+Nature	River	core	602	0
+Nature	Farm	core	524	4
+Nature	Mountain peak	core	326	2
+Nature	State park	core	202	1
+Nature	Marina	core	193	39
+Nature	Garden	core	127	34
+Nature	Nature preserve	core	116	3
+Nature	Bay	core	96	5
+Nature	Peninsula	core	91	3
+Nature	Waterfall	core	91	0
+Nature	Orchard	core	84	1
+Nature	Island	core	81	2
+Nature	Christmas tree farm	core	78	4
+Nature	Ravine	core	60	0
+Nature	Wildlife refuge	core	57	0
+Nature	Beach	core	55	9
+Nature	Community garden	core	51	24
+Nature	Picnic ground	core	51	10
+Nature	Trail head	core	51	0
+Nature	Pumpkin patch	core	41	0
+Nature	Botanical garden	core	39	10
+Nature	Fishing pier	core	31	4
+Nature	Cliff	core	28	1
+Nature	National forest	core	25	0
+Nature	Natural feature	core	22	0
+Nature	Swimming lake	core	20	3
+Nature	Harbor	core	18	1
+Nature	National park	core	18	0
+Nature	Bird watching area	core	16	2
+Nature	Pond	core	16	3
+Nature	Pier	core	15	4
+Nature	Wetland	core	15	1
+Nature	Fishing area	core	14	0
+Nature	Country park	core	13	0
+Nature	Ecological park	core	13	1
+Nature	Pick your own farm produce	core	13	0
+Nature	Fishing pond	core	11	0
+Nature	Farmstay	core	10	0
+Nature	Beach pavillion	core	9	0
+Nature	Arboretum	core	8	0
+Nature	BBQ area	core	8	1
+Nature	Spring	core	8	0
+Nature	Fountain	core	7	2
+Nature	Reef	core	7	0
+Nature	Woods	core	7	0
+Nature	Camping cabin	core	6	0
+Nature	Fishing lake	core	6	0
+Nature	Glacier	core	6	0
+Nature	Inlet	core	6	0
+Nature	Reservoir	core	6	1
+Nature	Camping farm	core	5	0
+Nature	Ocean	core	5	0
+Nature	Strait	core	5	0
+Nature	Mountain range	core	4	0
+Nature	Rapids	core	4	0
+Nature	Hot spring	core	3	0
+Nature	Marine protected area	core	3	0
+Nature	National reserve	core	3	0
+Nature	Volcano	core	3	0
+Nature	Cave	core	2	0
+Nature	Fishing	core	2	0
+Nature	Lagoon	core	2	0
+Nature	Sea	core	2	1
+Nature	Archipelago	core	1	0
+Nature	Biking trail	core	1	0
+Nature	Canoeing area	core	1	0
+Nature	Childrens farm	core	1	0
+Nature	Desert	core	1	0
+Nature	Estuary	core	1	0
+Nature	Grassland	core	1	0
+Nature	Plateau	core	1	0
+Physical activity	Park	core	3235	447
+Physical activity	Recreation center	core	242	36
+Physical activity	Playground	core	232	89
+Physical activity	Sports complex	core	158	6
+Physical activity	Golf course	core	141	5
+Physical activity	Dog park	core	115	19
+Physical activity	City park	core	114	9
+Physical activity	Skateboard park	core	104	14
+Physical activity	Swimming pool	core	103	7
+Physical activity	Tennis court	core	97	42
+Physical activity	Baseball field	core	91	18
+Physical activity	Soccer field	core	85	25
+Physical activity	Gymnastics center	core	56	5
+Physical activity	Disc golf course	core	53	2
+Physical activity	Athletic field	core	49	8
+Physical activity	Basketball court	core	48	17
+Physical activity	Memorial park	core	44	1
+Physical activity	Golf driving range	core	37	1
+Physical activity	Horseback riding service	core	31	0
+Physical activity	Ski resort	core	31	0
+Physical activity	Rock climbing	core	29	3
+Physical activity	Indoor playground	core	28	2
+Physical activity	Miniature golf course	core	28	1
+Physical activity	Rock climbing gym	core	24	7
+Physical activity	Indoor swimming pool	core	21	2
+Physical activity	Sports activity location	core	21	3
+Physical activity	Adventure sports	core	18	2
+Physical activity	Batting cage center	core	18	0
+Physical activity	Football Field	core	18	3
+Physical activity	Roller skating rink	core	18	1
+Physical activity	Softball field	core	18	1
+Physical activity	Ice skating rink	core	15	0
+Physical activity	Outdoor swimming pool	core	12	2
+Physical activity	Rafting	core	11	0
+Physical activity	Archery range	core	10	0
+Physical activity	Horse riding	core	9	0
+Physical activity	Athletic park	core	8	1
+Physical activity	Beach volleyball court	core	8	1
+Physical activity	Volleyball court	core	8	3
+Physical activity	Athletic track	core	7	1
+Physical activity	Little league field	core	7	0
+Physical activity	Pony ride service	core	7	0
+Physical activity	Aquatic centre	core	6	2
+Physical activity	BMX track	core	6	0
+Physical activity	High ropes course	core	6	0
+Physical activity	Hockey rink	core	6	0
+Physical activity	Horse riding field	core	5	0
+Physical activity	Badminton court	core	4	0
+Physical activity	Hang gliding center	core	4	0
+Physical activity	Parasailing ride service	core	4	2
+Physical activity	Swimming facility	core	4	0
+Physical activity	Adventure sports center	core	3	1
+Physical activity	Baby swimming school	core	3	0
+Physical activity	Cricket ground	core	3	0
+Physical activity	Rugby field	core	3	1
+Physical activity	Swimming basin	core	3	0
+Physical activity	Aerial sports center	core	2	0
+Physical activity	BMX park	core	2	0
+Physical activity	Leisure centre	core	2	0
+Physical activity	Parkour spot	core	2	0
+Physical activity	Bocce ball court	core	1	1
+Physical activity	Bungee jumping center	core	1	0
+Physical activity	Cycling park	core	1	0
+Physical activity	Handball court	core	1	1
+Physical activity	Table tennis facility	core	1	0
+Recreation	Museum	core	305	33
+Recreation	Performing arts theater	core	191	50
+Recreation	Movie theater	core	156	20
+Recreation	Video arcade	core	77	4
+Recreation	Stadium	core	72	11
+Recreation	Amusement center	core	69	12
+Recreation	Art center	core	65	15
+Recreation	Bowling alley	core	65	1
+Recreation	Festival	core	54	6
+Recreation	History museum	core	48	3
+Recreation	Concert hall	core	46	8
+Recreation	Escape room center	core	44	15
+Recreation	Fairground	core	44	1
+Recreation	Children's amusement center	core	32	2
+Recreation	Recreation	core	29	0
+Recreation	Arena	core	26	2
+Recreation	Cultural center	core	26	7
+Recreation	Art museum	core	22	8
+Recreation	Paintball center	core	22	1
+Recreation	Exhibit	core	21	8
+Recreation	Rodeo	core	21	0
+Recreation	Amphitheater	core	19	3
+Recreation	Entertainment and recreation	core	19	0
+Recreation	Water park	core	19	2
+Recreation	Aquarium	core	17	1
+Recreation	Historical place museum	core	17	1
+Recreation	Laser tag center	core	17	0
+Recreation	Amusement park	core	15	0
+Recreation	Go-kart track	core	15	0
+Recreation	Haunted house	core	15	1
+Recreation	Wildlife park	core	13	0
+Recreation	Zoo	core	13	4
+Recreation	Local history museum	core	11	0
+Recreation	Observatory	core	10	2
+Recreation	Children's museum	core	9	1
+Recreation	Heritage museum	core	9	0
+Recreation	Rail museum	core	8	0
+Recreation	Science museum	core	7	1
+Recreation	Drama theater	core	6	2
+Recreation	Drive-in movie theater	core	6	0
+Recreation	Fair	core	6	0
+Recreation	IMAX theater	core	6	2
+Recreation	Amusement park ride	core	5	2
+Recreation	Circus	core	5	3
+Recreation	Technology museum	core	5	2
+Recreation	Maritime museum	core	4	1
+Recreation	Childrens theater	core	3	2
+Recreation	Ferris wheel	core	3	2
+Recreation	Natural history museum	core	3	1
+Recreation	Planetarium	core	3	1
+Recreation	Animal park	core	2	0
+Recreation	Archaeological museum	core	2	0
+Recreation	Ballet theater	core	2	0
+Recreation	Museum of space history	core	2	1
+Recreation	Sculpture museum	core	2	1
+Recreation	Theme park	core	2	0
+Recreation	Toy museum	core	2	0
+Recreation	Amateur theater	core	1	0
+Recreation	Army museum	core	1	0
+Recreation	Festival hall	core	1	0
+Recreation	Handicraft museum	core	1	1
+Recreation	Model car play area	core	1	0
+Recreation	Open air museum	core	1	0
+Recreation	Wildlife and safari park	core	1	0
+Sightseeing	Tourist attraction	core	3161	371
+Sightseeing	Historical landmark	core	317	40
+Sightseeing	Scenic spot	core	108	25
+Sightseeing	Historical place	core	53	2
+Sightseeing	Vista point	core	32	4
+Sightseeing	Monument	core	14	3
+Sightseeing	Landmark	core	13	3
+Sightseeing	Lighthouse	core	12	1
+Sightseeing	Observation deck	core	7	3
+Sightseeing	Fortress	core	3	0
+Sightseeing	Ghost town	core	2	0
+Sightseeing	Heritage building	core	2	0
+Sightseeing	Statue	core	2	0
+Sightseeing	War memorial	core	2	0
+Sightseeing	Castle	core	1	0
+Sightseeing	Cultural landmark	core	1	1
+Sightseeing	Natural beauty spot	core	1	0
+Sightseeing	Promenade	core	1	0
+Sightseeing	Reenactment site	core	1	0
+Sightseeing	Vista	core	1	0
+Sightseeing	Windmill	core	1	0
+Shopping	Farmers' market	core	160	19
+Shopping	Plaza	core	19	3
+Shopping	Cider mill	core	7	0
+Shopping	Christmas market	core	3	1
+Shopping	Night market	core	1	0
+Tours & rentals	Boat rental service	core	76	20
+Tours & rentals	Bicycle rental service	core	73	13
+Tours & rentals	Tour operator	core	63	18
+Tours & rentals	Canoe & kayak rental service	core	54	6
+Tours & rentals	Fishing charter	core	45	4
+Tours & rentals	Sightseeing tour agency	core	43	15
+Tours & rentals	Ferry service	core	40	5
+Tours & rentals	Boat tour agency	core	33	7
+Tours & rentals	Outdoor activity organiser	core	32	5
+Tours & rentals	Canoe & kayak tour agency	core	29	5
+Tours & rentals	Whale watching tour agency	core	28	3
+Tours & rentals	Ferry terminal	core	27	7
+Tours & rentals	Raft trip outfitter	core	25	1
+Tours & rentals	Bus tour agency	core	8	6
+Tours & rentals	Balloon ride tour agency	core	6	0
+Tours & rentals	Farm household tour	core	1	0
+Tours & rentals	Gondola lift station	core	1	0
+Services	Community center	core	331	65
+Services	Camp	core	165	4
+Services	Summer camp	core	58	7
+Services	Visitor center	core	56	5
+Services	Library	core	32	12
+Services	Youth center	core	16	1
+Services	Soup kitchen	food	7	1
+Services	Childrens library	core	1	0
+Services	Toy library	core	1	0

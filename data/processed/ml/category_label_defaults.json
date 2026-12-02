@@ -1,0 +1,124 @@
+{
+  "rules": [
+    {
+      "category_pattern": "library",
+      "exposure": "indoor",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "educational"
+    },
+    {
+      "category_pattern": "museum|planetarium|science center",
+      "exposure": "indoor",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "educational;cultural"
+    },
+    {
+      "category_pattern": "art museum|history museum|theater|theatre|performing arts",
+      "exposure": "indoor",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "cultural"
+    },
+    {
+      "category_pattern": "zoo",
+      "exposure": "mixed",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "animals;nature"
+    },
+    {
+      "category_pattern": "aquarium",
+      "exposure": "mixed",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "animals;educational"
+    },
+    {
+      "category_pattern": "indoor playground|play cafe|children's amusement",
+      "exposure": "indoor",
+      "age_group": "preschoolers",
+      "seasonality": "yearround",
+      "themes": "outdoor play"
+    },
+    {
+      "category_pattern": "playground",
+      "exposure": "outdoor",
+      "age_group": "",
+      "seasonality": "yearround",
+      "themes": "outdoor play"
+    },
+    {
+      "category_pattern": "park|botanical garden|garden|nature preserve|trail",
+      "exposure": "outdoor",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "nature"
+    },
+    {
+      "category_pattern": "beach",
+      "exposure": "outdoor",
+      "age_group": "mixed_age",
+      "seasonality": "summer",
+      "themes": "nature;sports"
+    },
+    {
+      "category_pattern": "swimming pool",
+      "exposure": "",
+      "age_group": "mixed_age",
+      "seasonality": "seasonal_other",
+      "themes": "sports"
+    },
+    {
+      "category_pattern": "bowling|arcade|movie theater|cinema|climbing gym|climbing",
+      "exposure": "indoor",
+      "age_group": "youth",
+      "seasonality": "yearround",
+      "themes": "sports"
+    },
+    {
+      "category_pattern": "ice skating|ice rink",
+      "exposure": "indoor",
+      "age_group": "youth",
+      "seasonality": "yearround",
+      "themes": "sports"
+    },
+    {
+      "category_pattern": "ski|snow park|sno-park",
+      "exposure": "outdoor",
+      "age_group": "youth",
+      "seasonality": "winter",
+      "themes": "sports"
+    },
+    {
+      "category_pattern": "community center|ymca|recreation center",
+      "exposure": "indoor",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "sports"
+    },
+    {
+      "category_pattern": "tourist attraction|amusement park",
+      "exposure": "mixed",
+      "age_group": "mixed_age",
+      "seasonality": "seasonal_other",
+      "themes": ""
+    },
+    {
+      "category_pattern": "ferry|train|monorail|airport",
+      "exposure": "mixed",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "transportation"
+    },
+    {
+      "category_pattern": "restaurant|cafe|coffee|bakery|pizza|market",
+      "exposure": "indoor",
+      "age_group": "mixed_age",
+      "seasonality": "yearround",
+      "themes": "food"
+    }
+  ],
+  "priority": "first_match"
+}

@@ -1,0 +1,797 @@
+addr_key,state_name,state_categories,state_sources,state_name_key
+1 INDEPENDENCE PT,MV SEATTLE/BAINBRIDGE ISLAND FERRY ROUTE,Alcohol (on-premise),liquor_on_premise,MV SEATTLE BAINBRIDGE ISLAND FERRY ROUTE
+1 POST OFFICE SQ,HILTON GARDEN INN - SEATTLE DOWNTOWN,Alcohol (on-premise),liquor_on_premise,HILTON GARDEN INN SEATTLE DOWNTOWN
+10 LAKESIDE AVE S,BAR CANTINETTA,Alcohol (on-premise),liquor_on_premise,BAR CANTINETTA
+1000 DARDEN CENTER DR,THE CAPITAL GRILLE #8030,Alcohol (on-premise),liquor_on_premise,CAPITAL GRILLE 8030
+1000 S 112TH ST,GLEN ACRES GOLF & COUNTRY CLUB,Alcohol (on-premise),liquor_on_premise,GLEN ACRES GOLF COUNTRY CLUB
+1007 156TH AVE NE,TSUI SUSHI BAR,Alcohol (on-premise),liquor_on_premise,TSUI SUSHI BAR
+1007 20TH AVE S,CHANDELIER LOUNGE,Alcohol (on-premise),liquor_on_premise,CHANDELIER LOUNGE
+1009 NE 153RD CT,FRED COFFEE,Alcohol (on-premise),liquor_on_premise,FRED COFFEE
+101 E BLOUNT AVE,MERIDIAN 16,Alcohol (on-premise),liquor_on_premise,MERIDIAN 16
+101 WINSLOW WAY E,RAMIE,Alcohol (on-premise),liquor_on_premise,RAMIE
+1011 PIKE ST FRNT C,ROMIOS PIZZA & PASTA,Alcohol (on-premise),liquor_on_premise,ROMIOS PIZZA PASTA
+1012 65TH ST NE,TEDDY'S OFF ROOSEVELT,Alcohol (on-premise),liquor_on_premise,TEDDY S OFF ROOSEVELT
+1016 122ND AVE SE,GALBI BURGER BROADWAY,Alcohol (on-premise),liquor_on_premise,GALBI BURGER BROADWAY
+102 N NACHES AVE,SINGLE HILL COMMONS,Alcohol (on-premise),liquor_on_premise,SINGLE HILL COMMONS
+1029 SUMMIT AVE E,L'OURSIN,Alcohol (on-premise),liquor_on_premise,L OURSIN
+102ND PL SE,KHANNA FUSION SUSHI LLC,Alcohol (on-premise),liquor_on_premise,KHANNA FUSION SUSHI
+103 118TH AVE SE,JIMMY'S ON BROADWAY RESTAURANT,Alcohol (on-premise),liquor_on_premise,JIMMY S ON BROADWAY RESTAURANT
+104TH AVE NE,SAFFRON GRILL,Alcohol (on-premise),liquor_on_premise,SAFFRON GRILL
+1058 N 39TH ST,POT SHOP,Cannabis (applicant),cannabis_applicants,POT SHOP
+107 15TH AVE E,AVIV HUMMUS BAR,Alcohol (on-premise),liquor_on_premise,AVIV HUMMUS BAR
+11 MERCER ST,HUMMINGBIRD SUSHI,Alcohol (on-premise),liquor_on_premise,HUMMINGBIRD SUSHI
+110 BOREN AVE S,JUCIVANA,Alcohol (on-premise),liquor_on_premise,JUCIVANA
+1101 4TH AVE ATTN CONTROLLER,VINTAGE PARK HOTEL,Alcohol (on-premise),liquor_on_premise,VINTAGE PARK HOTEL
+1101 VALLEY ST,TAPSTER SOUTH LAKE UNION,Alcohol (on-premise),liquor_on_premise,TAPSTER SOUTH LAKE UNION
+1102 N 34TH ST,THE DOCK,Alcohol (on-premise),liquor_on_premise,DOCK
+1105 SIXTH AVE,WOMENS UNIVERSITY CLUB OF SEATTLE,Alcohol (on-premise),liquor_on_premise,WOMENS UNIVERSITY CLUB OF SEATTLE
+1106 108TH AVE NE,I LOVE SUSHI ON LAKE UNION,Alcohol (on-premise),liquor_on_premise,I LOVE SUSHI ON LAKE UNION
+1108 NW MARKET ST,MARKET OFF MARKET,Alcohol (on-premise),liquor_on_premise,MARKET OFF MARKET
+1108 S BALDWIN,HAIDILAO HOT POT SEATTLE,Alcohol (on-premise),liquor_on_premise,HAIDILAO HOT POT SEATTLE
+1114 34TH AVE,BISTRO TURKUAZ,Alcohol (on-premise),liquor_on_premise,BISTRO TURKUAZ
+1118 141 PL NE,MONSOON,Alcohol (on-premise),liquor_on_premise,MONSOON
+1118 E PIKE,UNICORN,Alcohol (on-premise),liquor_on_premise,UNICORN
+1121 DEXTER AVE N,PONY,Alcohol (on-premise),liquor_on_premise,PONY
+1122 E PIKE ST PMB 813,NEUMO'S CRYSTAL BALL READING ROOM,Alcohol (on-premise),liquor_on_premise,NEUMO S CRYSTAL BALL READING ROOM
+1126 120TH ST SE,AA SUSHI,Alcohol (on-premise),liquor_on_premise,AA SUSHI
+114 30TH AVE,PINOYSHKI,Alcohol (on-premise),liquor_on_premise,PINOYSHKI
+114TH PL SE,CHUTNEYS BISTRO,Alcohol (on-premise),liquor_on_premise,CHUTNEYS BISTRO
+116 A ST SE,GOSANKO CHOCOLATE & CAFE,Alcohol (on-premise),liquor_on_premise,GOSANKO CHOCOLATE CAFE
+117TH AVE CT E,QUINN'S TAP,Alcohol (on-premise),liquor_on_premise,QUINN S TAP
+118TH PL NE,NOLA,Alcohol (on-premise),liquor_on_premise,NOLA
+11TH PL W,AROY MAK THAI FOOD,Alcohol (on-premise),liquor_on_premise,AROY MAK THAI FOOD
+120TH AVE NE,LADY YUM,Alcohol (on-premise),liquor_on_premise,LADY YUM
+1215 S MAIN,BILLIARD HOANG,Alcohol (on-premise),liquor_on_premise,BILLIARD HOANG
+1216 139TH SW,CENTRAL BAR AND RESTAURANT,Alcohol (on-premise),liquor_on_premise,CENTRAL BAR AND RESTAURANT
+1219 E JEFFERSON ST,ZOBEL RESTAURANT,Alcohol (on-premise),liquor_on_premise,ZOBEL RESTAURANT
+121ST PL SE,PAPAREPAS,Alcohol (on-premise),liquor_on_premise,PAPAREPAS
+1225 CENTER DR,SUPER DELI MART,Alcohol (on-premise),liquor_on_premise,SUPER DELI MART
+122O E JEFFERSON ST,PELOTON CAFE,Alcohol (on-premise),liquor_on_premise,PELOTON CAFE
+123 105TH AVE SE,DOUGH ZONE DUMPLING HOUSE,Alcohol (on-premise),liquor_on_premise,DOUGH ZONE DUMPLING HOUSE
+1231 NE 104TH ST,MUSASHI,Alcohol (on-premise),liquor_on_premise,MUSASHI
+124TH PL SE,SENG TONG THAI,Alcohol (on-premise),liquor_on_premise,SENG TONG THAI
+125 SW 148TH ST,B&Z FAMILY MEXICAN RESTAURANT,Alcohol (on-premise),liquor_on_premise,B Z FAMILY MEXICAN RESTAURANT
+1259 SW ORCHARD ST,ADMIRAL PUB,Alcohol (on-premise),liquor_on_premise,ADMIRAL PUB
+1290 S AVIGNON DR,EMERALD CITY COMEDY CLUB,Alcohol (on-premise),liquor_on_premise,EMERALD CITY COMEDY CLUB
+130 SE LYNCH RD,TAYLOR SHELLFISH OYSTER BAR,Alcohol (on-premise),liquor_on_premise,TAYLOR SHELLFISH OYSTER BAR
+1312 MINOR AVE,THE 3RD LITTLE PIG - CAPITOL HILL,Tobacco/vapor,vapor_tobacco,3RD LITTLE PIG CAPITOL HILL
+1315 31ST AVE S,NUE,Alcohol (on-premise),liquor_on_premise,NUE
+1315 N 122ND ST,WATARU,Alcohol (on-premise),liquor_on_premise,WATARU
+1325 NE 65TH ST,SANTO COFFEE CO,Alcohol (on-premise),liquor_on_premise,SANTO COFFEE
+1330 N FOREST ST,ASLAN BREWING SEWARD PARK,Alcohol (on-premise),liquor_on_premise,ASLAN BREWING SEWARD PARK
+1330 S SHELTON ST,GEORGETOWN PIZZA & ARCADE,Alcohol (on-premise),liquor_on_premise,GEORGETOWN PIZZA ARCADE
+135 S BRANDON ST,CORNUTO,Alcohol (on-premise),liquor_on_premise,CORNUTO
+137TH PL NE,ISARN THAI SOUL KITCHEN,Alcohol (on-premise),liquor_on_premise,ISARN THAI SOUL KITCHEN
+13TH AVE W,BAIFERN THAI EATERY & BAR,Alcohol (on-premise),liquor_on_premise,BAIFERN THAI EATERY BAR
+13TH PL S,THE CHAPEL LOUNGE,Alcohol (on-premise),liquor_on_premise,CHAPEL LOUNGE
+140 LAKESIDE AVE A,BLUWATER LESCHI,Alcohol (on-premise),liquor_on_premise,BLUWATER LESCHI
+1400 6TH AVE ATTN ACCT PAYABLE,SEATTLE SHERATON,Alcohol (on-premise),liquor_on_premise,SEATTLE SHERATON
+1401 17TH ST,PARLOUR - PIONEER SQUARE,Alcohol (on-premise),liquor_on_premise,PARLOUR PIONEER SQUARE
+1412 12TH AVE,LA CHA-BLISS WINES,Alcohol (on-premise),liquor_on_premise,LA CHA BLISS WINES
+1413 14TH AVE,DIESEL,Alcohol (on-premise),liquor_on_premise,DIESEL
+1414 M ST SE,NHICH RESTAURANT & KARAOKE,Alcohol (on-premise),liquor_on_premise,NHICH RESTAURANT KARAOKE
+1416 1ST AVE,BLARNEY STONE PUB,Tobacco/vapor,vapor_tobacco,BLARNEY STONE PUB
+1418 BARNSTEAD WAY,COGNITION ESCAPES,Alcohol (on-premise),liquor_on_premise,COGNITION ESCAPES
+142 NW 180TH ST,FIGUREHEAD STONE WAY,Alcohol (on-premise),liquor_on_premise,FIGUREHEAD STONE WAY
+1420 NW GILMAN BLVD,STONE WAY CAFE,Alcohol (on-premise),liquor_on_premise,STONE WAY CAFE
+1426 SW 321ST ST,ZOCO CAFE AND  WINE,Alcohol (on-premise),liquor_on_premise,ZOCO CAFE AND WINE
+1432 NW 62ND ST,WAYSTONE WARGAMING SPEAKEASY,Alcohol (on-premise),liquor_on_premise,WAYSTONE WARGAMING SPEAKEASY
+1434 NW 17TH AVE,PLAYDATE SEA,Alcohol (on-premise),liquor_on_premise,PLAYDATE SEA
+1440 32ND PL NE,ONMI,Alcohol (on-premise),liquor_on_premise,ONMI
+144TH AVE NE,MICHAEL FLORENTINO CELLARS,Alcohol (on-premise),liquor_on_premise,MICHAEL FLORENTINO CELLARS
+1452 1/2 NW 70TH ST,TARASCO MEXICAN RESTAURANT,Alcohol (on-premise),liquor_on_premise,TARASCO MEXICAN RESTAURANT
+1455 S PUGET DR,LAS ADELITAS RESTAURANT BAR & GRILL,Alcohol (on-premise),liquor_on_premise,LAS ADELITAS RESTAURANT BAR GRILL
+1467 E REPUBLICAN,EL FAROL MEXICAN RESTAURANT,Alcohol (on-premise),liquor_on_premise,EL FAROL MEXICAN RESTAURANT
+14TH PL S,FOUR DIAMONDS,Alcohol (on-premise),liquor_on_premise,FOUR DIAMONDS
+15 LAKE BELLEVUE DR,EFESTE,Alcohol (on-premise),liquor_on_premise,EFESTE
+15 LAKE ST,FLATSTICK PUB,Alcohol (on-premise),liquor_on_premise,FLATSTICK PUB
+150 N RIVERSIDE PLAZA,GRAND HYATT SEATTLE,Alcohol (on-premise),liquor_on_premise,GRAND HYATT SEATTLE
+1501 PIKE PL MARKET,"A-AALL SHOP, INC.",Tobacco/vapor,vapor_tobacco,A AALL SHOP
+1503B PIKE PL,ROTARY GROCERY,Tobacco/vapor,vapor_tobacco,ROTARY GROCERY
+1505 SW ROXBURY ST,WHITE CENTER,Tobacco/vapor,vapor_tobacco,WHITE CENTER
+1509 1ST AVE,FALAFEL KING,Alcohol (on-premise),liquor_on_premise,FALAFEL KING
+1509 NW 100TH ST,THE PINE TAVERN,Alcohol (on-premise),liquor_on_premise,PINE TAVERN
+151 12TH AVE,CAPITAL INTERNATIONAL DELI,Tobacco/vapor,vapor_tobacco,CAPITAL INTERNATIONAL DELI
+1510 W LOOP S,CUTTERS CRABHOUSE,Alcohol (on-premise),liquor_on_premise,CUTTERS CRABHOUSE
+1517 16TH AVE E,LA DIVE,Alcohol (on-premise),liquor_on_premise,LA DIVE
+1522 E MERCER,ZEEKS PIZZA,Alcohol (on-premise),liquor_on_premise,ZEEKS PIZZA
+1530 POST ALLEY,"SISTERS EUROPEAN CAFE, INC.                  ",Alcohol (on-premise),liquor_on_premise,SISTERS EUROPEAN CAFE
+1531 NE 145TH ST,QUALITY FOOD CENTER #858,Tobacco/vapor,vapor_tobacco,QUALITY FOOD CENTER 858
+1533 13TH AVE,THE CUFF COMPLEX,Tobacco/vapor,vapor_tobacco,CUFF COMPLEX
+1536 184TH AVE NE,HURRY CURRY OF TOKYO PNW,Alcohol (on-premise),liquor_on_premise,HURRY CURRY OF TOKYO PNW
+1543 NW 59TH ST,BALLARD JAM HOUSE,Alcohol (on-premise),liquor_on_premise,BALLARD JAM HOUSE
+1545 18TH AVE S,THE VELVET ELK,Alcohol (on-premise),liquor_on_premise,VELVET ELK
+1546 15TH AVE,BAR COTTO,Alcohol (on-premise),liquor_on_premise,BAR COTTO
+155 108TH AVE NE,PINEAPPLE BAR,Alcohol (on-premise),liquor_on_premise,PINEAPPLE BAR
+1550 LARIMER ST,BHI HOSPITALITY,Alcohol (on-premise),liquor_on_premise,BHI HOSPITALITY
+1550 NW MARKET ST,7-ELEVEN 2307-25525D,Tobacco/vapor,vapor_tobacco,7 ELEVEN 2307 25525D
+1551 NW 53RD ST,BALLARD STOP,Alcohol (on-premise),liquor_on_premise,BALLARD STOP
+1574 W 6TH AVE,THOMAS STREET WAREHOUSE,Alcohol (on-premise),liquor_on_premise,THOMAS STREET WAREHOUSE
+15TH AVE S,YOUNGS RESTAURANT,Alcohol (on-premise),liquor_on_premise,YOUNGS RESTAURANT
+1605 5TH ST SW,CAMP WEST,Alcohol (on-premise),liquor_on_premise,CAMP WEST
+1606 N 53RD ST,U WINE BAR,Alcohol (on-premise),liquor_on_premise,U WINE BAR
+1608 S 129TH ST,BARBERLY,Alcohol (on-premise),liquor_on_premise,BARBERLY
+1614 4TH AVE N,HILLTOP ALE HOUSE,Alcohol (on-premise),liquor_on_premise,HILLTOP ALE HOUSE
+1616 S 257TH ST,BEACH COMBER,Alcohol (on-premise),liquor_on_premise,BEACH COMBER
+1617 SUMMIT AVE,THE TILTED TABLE,Alcohol (on-premise),liquor_on_premise,TILTED TABLE
+1618 1/2 N 45TH ST,ISSIAN,Alcohol (on-premise),liquor_on_premise,ISSIAN
+1626 182ND PL SW,MINT & MARTINI,Alcohol (on-premise),liquor_on_premise,MINT MARTINI
+165 NW 60TH ST,MAWLS LLC,Tobacco/vapor,vapor_tobacco,MAWLS
+166K S KING ST,SUPERKIM CRAB HOUSE,Alcohol (on-premise),liquor_on_premise,SUPERKIM CRAB HOUSE
+1670 S ROBERTO MAESTAS FESTIVA,COMMUNION,Alcohol (on-premise),liquor_on_premise,COMMUNION
+1700 20TH AVE,EL GALLITO,Alcohol (on-premise),liquor_on_premise,EL GALLITO
+1700 7TH AVE NUM 116-158,KEYS ON MAIN,Alcohol (on-premise),liquor_on_premise,KEYS ON MAIN
+1701 16TH AVE S,SAM'S SUSHI BAR & GRILL,Alcohol (on-premise),liquor_on_premise,SAM S SUSHI BAR GRILL
+1701 E MADISON ST,SHELL MADISON EXPRESS LANE,Tobacco/vapor,vapor_tobacco,SHELL MADISON EXPRESS LANE
+1701 S 244TH ST,FUEL SPORTS GRILL,Alcohol (on-premise),liquor_on_premise,FUEL SPORTS GRILL
+171 QUINCY AVE NE,O MAKI,Alcohol (on-premise),liquor_on_premise,O MAKI
+171 S JACKSON,ZEITGEIST KUNST AND KAFFE,Alcohol (on-premise),liquor_on_premise,ZEITGEIST KUNST AND KAFFE
+1710 NE 146TH ST,KOZUE,Alcohol (on-premise),liquor_on_premise,KOZUE
+1711 N 45TH ST,HARVEST BEAT,Alcohol (on-premise),liquor_on_premise,HARVEST BEAT
+1713 NW MARKET ST,SEATTLE CANNABIS CO.,Cannabis (applicant),cannabis_applicants,SEATTLE CANNABIS
+1719 SW ROXBURY ST,SALVADOREAN BAKERY & RESTAURANT,Alcohol (on-premise),liquor_on_premise,SALVADOREAN BAKERY RESTAURANT
+1722 NE 145TH ST,HIMALAYAN BAMBINO'S,Alcohol (on-premise),liquor_on_premise,HIMALAYAN BAMBINO S
+1723 180TH PL SW,ZAPVERR THAI RESTAURANT & LOUNGE,Alcohol (on-premise),liquor_on_premise,ZAPVERR THAI RESTAURANT LOUNGE
+1727 16TH AVE,LE CAVISTE,Alcohol (on-premise),liquor_on_premise,LE CAVISTE
+1727 26TH AVE E,LASSI & SPICE CAFE,Alcohol (on-premise),liquor_on_premise,LASSI SPICE CAFE
+1738 NW 58TH ST,FLINTCREEK CATTLE CO,Alcohol (on-premise),liquor_on_premise,FLINTCREEK CATTLE
+1744 NW MARKET ST FRNT,COOKIES COUNTRY CHICKEN,Alcohol (on-premise),liquor_on_premise,COOKIES COUNTRY CHICKEN
+1750 NW 58TH ST,HUMAN PEOPLE BEER CAFE,Alcohol (on-premise),liquor_on_premise,HUMAN PEOPLE BEER CAFE
+1752 MARKET ST,SEATTLE BISCUIT COMPANY,Alcohol (on-premise),liquor_on_premise,SEATTLE BISCUIT COMPANY
+1752 NW MARKET ST BOX 723,THAIKU,Alcohol (on-premise),liquor_on_premise,THAIKU
+1752 NW NARKET ST,MABEL,Alcohol (on-premise),liquor_on_premise,MABEL
+1758 NW 59TH ST,BACKYARD BAGEL,Alcohol (on-premise),liquor_on_premise,BACKYARD BAGEL
+1760 PEACHTREE ST NW,BUCA DI BEPPO,Alcohol (on-premise),liquor_on_premise,BUCA DI BEPPO
+176TH AVE SE,SEATTLE PIZZA AND BAR,Alcohol (on-premise),liquor_on_premise,SEATTLE PIZZA AND BAR
+1780 HUGHES LANDING BLVD,HOTEL MAX,Alcohol (on-premise),liquor_on_premise,HOTEL MAX
+1780 INTERNATIONAL BLVD SEA U,HUDSON,Tobacco/vapor,vapor_tobacco,HUDSON
+1800 NE 40TH ST,THE BOTANICALE,Alcohol (on-premise),liquor_on_premise,BOTANICALE
+1803B 42ND AVE E,PARLOUR WINES,Alcohol (on-premise),liquor_on_premise,PARLOUR WINES
+1804 172ND AVE NE,84 YESLER,Alcohol (on-premise),liquor_on_premise,84 YESLER
+1808 27TH AVE,NEIGHBOR LADY PUBLIC HOUSE,Alcohol (on-premise),liquor_on_premise,NEIGHBOR LADY PUBLIC HOUSE
+1809 73RD ST SE,IRASHAI SUSHI,Alcohol (on-premise),liquor_on_premise,IRASHAI SUSHI
+1810 BREMERTON AVE NE,NIRMAL'S,Alcohol (on-premise),liquor_on_premise,NIRMAL S
+1817 202ND PL SW,THE PUB AT PIPERS CREEK,Alcohol (on-premise),liquor_on_premise,PUB AT PIPERS CREEK
+1819 41ST AVE E,SHULTZY'S SAUSAGE,Alcohol (on-premise),liquor_on_premise,SHULTZY S SAUSAGE
+1821 13TH AVE,MIRABELLE BY ORPHEE,Alcohol (on-premise),liquor_on_premise,MIRABELLE BY ORPHEE
+1823 EASTLAKE AVE,MORI SUSHI,Alcohol (on-premise),liquor_on_premise,MORI SUSHI
+1826 247TH PL NE,TASVEER,Alcohol (on-premise),liquor_on_premise,TASVEER
+1827 S 250TH PL,FEED CO BURGERS,Alcohol (on-premise),liquor_on_premise,FEED BURGERS
+1847 S 120TH ST,BOULEVARD LIQUOR,Tobacco/vapor,vapor_tobacco,BOULEVARD LIQUOR
+18TH AVE CT E,INTERNATIONAL LOBSTER ROLLS,Alcohol (on-premise),liquor_on_premise,INTERNATIONAL LOBSTER ROLLS
+1900 W NICKERSON,FISHERMEN'S GREEN MARKET & DELI,Tobacco/vapor,vapor_tobacco,FISHERMEN S GREEN MARKET DELI
+1901 RAINIER AVE S,DM CONVENIENCE STORE & SMOKE SHOP,Tobacco/vapor,vapor_tobacco,DM CONVENIENCE STORE SMOKE SHOP
+1904 3RD AVE BOX J6,CANNONBALL ARTS,Alcohol (on-premise),liquor_on_premise,CANNONBALL ARTS
+1906 CALIFORNIA AVE SW,AILERON,Alcohol (on-premise),liquor_on_premise,AILERON
+1908 POST ALLEY,WHITE HORSE TRADING,Alcohol (on-premise),liquor_on_premise,WHITE HORSE TRADING
+1911 1ST AVE,EXPERIENCE CRAFT BEER & TOBACCO,Tobacco/vapor,vapor_tobacco,EXPERIENCE CRAFT BEER TOBACCO
+1912 NW 77TH ST,PASTA CASALINGA,Alcohol (on-premise),liquor_on_premise,PASTA CASALINGA
+1914 18TH AVE S,SHIKU SUSHI,Alcohol (on-premise),liquor_on_premise,SHIKU SUSHI
+1919 POST ALLEY,PINK DOOR,Alcohol (on-premise),liquor_on_premise,PINK DOOR
+1926 HUMBOLDT ST,FRELARD TAMALES & EL SUENITO BREWING COMPANY,Alcohol (on-premise),liquor_on_premise,FRELARD TAMALES EL SUENITO BREWING COMPANY
+1935 NORTHGATE WAY N,NORTHGATE SHELL FOOD MART,Tobacco/vapor,vapor_tobacco,NORTHGATE SHELL FOOD MART
+1939 WALNUT AVE SW,BLARNEY STONE PUB,Alcohol (on-premise),liquor_on_premise,BLARNEY STONE PUB
+1954 S MASSACHUSETTS STREE,ERITREAN ASSOCIATION IN GREATER SEATTLE,Alcohol (on-premise),liquor_on_premise,ERITREAN ASSOCIATION IN GREATER SEATTLE
+1962 24TH AVE NE,AOKI SUSHI & GRILL,Alcohol (on-premise),liquor_on_premise,AOKI SUSHI GRILL
+1980 112TH AVE NE,PARKSHORE,Alcohol (on-premise),liquor_on_premise,PARKSHORE
+2 W BOSTON ST,GRAPPA,Alcohol (on-premise),liquor_on_premise,GRAPPA
+200 BAY ST,KIMPTON HOTEL MONACO SEATTLE,Alcohol (on-premise),liquor_on_premise,KIMPTON HOTEL MONACO SEATTLE
+2001 K ST,NEIGHBOURS,Alcohol (on-premise),liquor_on_premise,NEIGHBOURS
+2003 1ST AVE,MARKET GROCERY & DELI,Tobacco/vapor,vapor_tobacco,MARKET GROCERY DELI
+2004 PARK PL,MENDOCINO FARMS,Alcohol (on-premise),liquor_on_premise,MENDOCINO FARMS
+2005 EVERGREEN POINT RD,METROPOLITAN CAFE,Alcohol (on-premise),liquor_on_premise,METROPOLITAN CAFE
+201 5TH AVE S,HYATT HOUSE SEATTLE/DOWNTOWN,Alcohol (on-premise),liquor_on_premise,HYATT HOUSE SEATTLE DOWNTOWN
+2012 FRANKLIN AVE E,ZYLBERSCHTEIN'S DELICATESSEN AND BAKERY,Alcohol (on-premise),liquor_on_premise,ZYLBERSCHTEIN S DELICATESSEN AND BAKERY
+2012 S 333RD ST,BIRRIERIA LA SABROSA SEATTLE,Alcohol (on-premise),liquor_on_premise,BIRRIERIA LA SABROSA SEATTLE
+2020 MALTBY RD,PADDY COYNE'S IRISH PUB,Alcohol (on-premise),liquor_on_premise,PADDY COYNE S IRISH PUB
+203 6TH AVE N,SPACE NEEDLE,Alcohol (on-premise),liquor_on_premise,SPACE NEEDLE
+2033 SIXTH AVE,JAZZ ALLEY,Alcohol (on-premise),liquor_on_premise,JAZZ ALLEY
+2049 NW TALUS DR,THAI LUCINE,Alcohol (on-premise),liquor_on_premise,THAI LUCINE
+205TH AVE CT E,MANZOKU IZAKAYA,Alcohol (on-premise),liquor_on_premise,MANZOKU IZAKAYA
+20TH PL W,SANTORINI PIZZA & PASTA,Alcohol (on-premise),liquor_on_premise,SANTORINI PIZZA PASTA
+210 NE 45TH ST,WALLINGFORD SHELL,Tobacco/vapor,vapor_tobacco,WALLINGFORD SHELL
+2100 LAKE,COLIBRI'S MEXICAN KITCHEN,Alcohol (on-premise),liquor_on_premise,COLIBRI S MEXICAN KITCHEN
+2100 N 189TH ST,SPOONFULL THAI KITCHEN & BAR,Alcohol (on-premise),liquor_on_premise,SPOONFULL THAI KITCHEN BAR
+2101 NE 17TH CT,SEATTLE FISH GUYS,Alcohol (on-premise),liquor_on_premise,SEATTLE FISH GUYS
+2105 1ST AVE W,BADBAR,Alcohol (on-premise),liquor_on_premise,BADBAR
+2106 N 55TH ST,TANGLETOWN PUBLIC HOUSE,Alcohol (on-premise),liquor_on_premise,TANGLETOWN PUBLIC HOUSE
+2110 29TH AVE W,THE DILLER ROOM,Alcohol (on-premise),liquor_on_premise,DILLER ROOM
+2111 29TH AVE S,THAT'S AMORE ITALIAN CAFE,Alcohol (on-premise),liquor_on_premise,THAT S AMORE ITALIAN CAFE
+2117 4TH AVE N,DUMPLING TZAR,Alcohol (on-premise),liquor_on_premise,DUMPLING TZAR
+2120 BROADWAY,EL PARCHE COLOMBIANO RESTAURANT,Alcohol (on-premise),liquor_on_premise,EL PARCHE COLOMBIANO RESTAURANT
+2122 SW 326TH ST,SMITH,Alcohol (on-premise),liquor_on_premise,SMITH
+2128 34TH AVE W,MESSINA,Alcohol (on-premise),liquor_on_premise,MESSINA
+2128 N 135TH ST,SARAJEVO,Alcohol (on-premise),liquor_on_premise,SARAJEVO
+2137 2ND AVE,BELLTOWN PROVISIONS,Alcohol (on-premise),liquor_on_premise,BELLTOWN PROVISIONS
+214 SUMMIT AVE E,THE DOCTOR'S OFFICE,Alcohol (on-premise),liquor_on_premise,DOCTOR S OFFICE
+2143 NORTHGATE WAY,NORTHGATE 76,Tobacco/vapor,vapor_tobacco,NORTHGATE 76
+215 BROADWAY E,TABACCO LEAF CORPORATION,Tobacco/vapor,vapor_tobacco,TABACCO LEAF CORPORATION
+2151 N 128TH ST,THE DRAY,Alcohol (on-premise),liquor_on_premise,DRAY
+2156 N 183RD PL,AXE KICKERS,Alcohol (on-premise),liquor_on_premise,AXE KICKERS
+2178 NW PACIFIC YEW PL,SUSHI SUZUKI,Alcohol (on-premise),liquor_on_premise,SUSHI SUZUKI
+218 20TH AVE S,QUEERBAR,Alcohol (on-premise),liquor_on_premise,QUEERBAR
+220 23RD AVE,STANDARD BREWING,Alcohol (on-premise),liquor_on_premise,STANDARD BREWING
+2200 FRANKLIN AVE E,ORIZUME LLC,Alcohol (on-premise),liquor_on_premise,ORIZUME
+2204 E ALDER ST,THE COUPE AND FLUTE,Alcohol (on-premise),liquor_on_premise,COUPE AND FLUTE
+2215 W RAYE ST,MAJNOON,Alcohol (on-premise),liquor_on_premise,MAJNOON
+2218 46TH AVE SW,THE BOX,Alcohol (on-premise),liquor_on_premise,BOX
+221ST LN NE,BIRYANI & CURRY KING,Alcohol (on-premise),liquor_on_premise,BIRYANI CURRY KING
+2221 NW MARKET ST,THE BALLARD CUT,Alcohol (on-premise),liquor_on_premise,BALLARD CUT
+2222 32ND AVE W,BARTELL DRUGS #06938,Tobacco/vapor,vapor_tobacco,BARTELL DRUGS 06938
+2228 190TH ST SW,BARREL & BACON,Alcohol (on-premise),liquor_on_premise,BARREL BACON
+225 ROY ST OFC,MAMMOTH,Alcohol (on-premise),liquor_on_premise,MAMMOTH
+225 VARICK ST,SHAKE SHACK,Alcohol (on-premise),liquor_on_premise,SHAKE SHACK
+2253 GILMAN DR W,CAFE LOLO,Alcohol (on-premise),liquor_on_premise,CAFE LOLO
+2255 79TH AVE NE,OPEN FORM,Alcohol (on-premise),liquor_on_premise,OPEN FORM
+226 AURORA AVE N,"OLYMPIC HOSPITALITY, LLC                     ",Alcohol (on-premise),liquor_on_premise,OLYMPIC HOSPITALITY
+2274 LOTUS AVE SW,THE LITTLE DONKEY,Alcohol (on-premise),liquor_on_premise,LITTLE DONKEY
+229 ANDOVER PARK E,SINNERS PIZZA,Alcohol (on-premise),liquor_on_premise,SINNERS PIZZA
+22ND PL NE,THIRSTY FISH,Alcohol (on-premise),liquor_on_premise,THIRSTY FISH
+2301 NQ MARKET ST,INDIA BISTRO,Alcohol (on-premise),liquor_on_premise,INDIA BISTRO
+2301 W LYNN ST,LADY JAYE,Alcohol (on-premise),liquor_on_premise,LADY JAYE
+2304 2ND AVE,HATCH CANTINA,Alcohol (on-premise),liquor_on_premise,HATCH CANTINA
+231 NW 52ND ST,OTTER BAR AND BURGER,Alcohol (on-premise),liquor_on_premise,OTTER BAR AND BURGER
+2311 29TH AVE S,HEYDAY,Alcohol (on-premise),liquor_on_premise,HEYDAY
+2311 NW MARKET,HAZLEWOOD,Alcohol (on-premise),liquor_on_premise,HAZLEWOOD
+2317 CAMAS AVE NE OFC,RICCIO'S SAUSAGE COMPANY,Alcohol (on-premise),liquor_on_premise,RICCIO S SAUSAGE COMPANY
+2318 2ND AVE,BAR COTTO BELLTOWN,Alcohol (on-premise),liquor_on_premise,BAR COTTO BELLTOWN
+2320 42ND SW,METROPOLITAN MARKET,Tobacco/vapor,vapor_tobacco,METROPOLITAN MARKET
+2323 N 45TH,45TH POKE BAR,Alcohol (on-premise),liquor_on_premise,45TH POKE BAR
+2334 2ND ANE,MARRAKESH MOROCCAN RESTAURANT OF SEATTLE,Alcohol (on-premise),liquor_on_premise,MARRAKESH MOROCCAN RESTAURANT OF SEATTLE
+2340 130TH AVE NE,CAFE ON THE AVE,Alcohol (on-premise),liquor_on_premise,CAFE ON AVE
+2344 N 137TH ST,GORDITO'S HEALTHY MEXICAN FOOD,Alcohol (on-premise),liquor_on_premise,GORDITO S HEALTHY MEXICAN FOOD
+2345 42ND AVD SW,BARTELL DRUGS #06956,Tobacco/vapor,vapor_tobacco,BARTELL DRUGS 06956
+2359 10TH AVE E,LA SANTA COCINA N' GRILL,Alcohol (on-premise),liquor_on_premise,LA SANTA COCINA N GRILL
+23RD LN NE,KOROCHKA,Alcohol (on-premise),liquor_on_premise,KOROCHKA
+2400 S JACKSON ST,WALGREENS #03632,Tobacco/vapor,vapor_tobacco,WALGREENS 03632
+2400 YORKMONT RD,CORNER 8,Alcohol (on-premise),liquor_on_premise,CORNER 8
+2401 80TH ST NW,SALEH'S,Alcohol (on-premise); Tobacco/vapor,liquor_on_premise; vapor_tobacco,SALEH S
+2402 E SPRUCE ST,ERITREAN COMMUNITY IN SEATTLE AND VICINITY,Alcohol (on-premise),liquor_on_premise,ERITREAN COMMUNITY IN SEATTLE AND VICINITY
+2407 NE 145TH ST,LA COPA,Alcohol (on-premise),liquor_on_premise,LA COPA
+2414 2ND AVE,DAVIBE HOOKAH LOUNGE,Tobacco/vapor,vapor_tobacco,DAVIBE HOOKAH LOUNGE
+2419 W HALLADAY ST,NIKOS GYROS,Alcohol (on-premise),liquor_on_premise,NIKOS GYROS
+2444 NW 28TH AVE,GREAT NOTION,Alcohol (on-premise),liquor_on_premise,GREAT NOTION
+2448 DELMAR DR E,BATHTUB GIN & COMPANY,Alcohol (on-premise),liquor_on_premise,BATHTUB GIN COMPANY
+2460 WESTERN AVE,BANG BANG CAFE,Alcohol (on-premise),liquor_on_premise,BANG BANG CAFE
+2470 S SPENCER ST,PURPLE DOT CAFE,Alcohol (on-premise),liquor_on_premise,PURPLE DOT CAFE
+2474 WESTMONT WAY W,PINK SALT RESTAURANT,Alcohol (on-premise),liquor_on_premise,PINK SALT RESTAURANT
+2480 DEXTER AVE N,BABA YAGA,Alcohol (on-premise),liquor_on_premise,BABA YAGA
+24TH AVE SW,LA RUSTICA,Alcohol (on-premise),liquor_on_premise,LA RUSTICA
+25 W 29TH ST,CITIZENM SEATTLE PIONEER SQUARE HOTEL,Alcohol (on-premise),liquor_on_premise,CITIZENM SEATTLE PIONEER SQUARE HOTEL
+250 DELAWARE AVE,CLIMATE PLEDGE ARENA,Alcohol (on-premise),liquor_on_premise,CLIMATE PLEDGE ARENA
+2507 12TH AVE W,THE SITTING ROOM,Alcohol (on-premise),liquor_on_premise,SITTING ROOM
+2532 S EDDY ST,FORTUNE GARDEN RESTAURANT,Alcohol (on-premise),liquor_on_premise,FORTUNE GARDEN RESTAURANT
+2536 ALKI AVE SW (EAST),AMPERSAND CAFE,Alcohol (on-premise),liquor_on_premise,AMPERSAND CAFE
+2608 S BRANDON ST,JULES MAES SALOON,Alcohol (on-premise),liquor_on_premise,JULES MAES SALOON
+2616 S JACKSON ST,QUICK-PACK FOOD MART,Tobacco/vapor,vapor_tobacco,QUICK PACK FOOD MART
+2622 NW MARKET,TAVOLATA,Alcohol (on-premise),liquor_on_premise,TAVOLATA
+2630 NE UNIVERSITY VILLAGE,GRACE KITCHEN,Alcohol (on-premise),liquor_on_premise,GRACE KITCHEN
+2685 NE 46TH ST,BA BAR UNIVERSITY VILLAGE,Alcohol (on-premise),liquor_on_premise,BA BAR UNIVERSITY VILLAGE
+2700 4TH AVE S C1,HERBAN LEGENDS,Cannabis (applicant),cannabis_applicants,HERBAN LEGENDS
+2700 NE UNIVERSITY VILLAGE PL,BARTELL DRUGS #06931,Tobacco/vapor,vapor_tobacco,BARTELL DRUGS 06931
+2716 SW 107TH PL,GREEN TREE,Alcohol (on-premise),liquor_on_premise,GREEN TREE
+2726 E CHERRY ST,FATS CHICKEN AND WAFFLES,Alcohol (on-premise),liquor_on_premise,FATS CHICKEN AND WAFFLES
+2728 S 371ST ST,ARIGATO,Alcohol (on-premise),liquor_on_premise,ARIGATO
+2729 EASTLAKE AVE E,HAMLIN MARKET,Tobacco/vapor,vapor_tobacco,HAMLIN MARKET
+2733 4TH AVE S 1ST,CANNABIS CITY,Cannabis (applicant),cannabis_applicants,CANNABIS CITY
+2746 58TH AVE SW,SANDMAN'S COURTS,Alcohol (on-premise),liquor_on_premise,SANDMAN S COURTS
+2801 E CHERRY ST,RAS DASHEN ETHIOPIAN RESTAURANT,Alcohol (on-premise),liquor_on_premise,RAS DASHEN ETHIOPIAN RESTAURANT
+2805 SW ROXBURY ST,ROXBURY SHELL FOOD MART,Tobacco/vapor,vapor_tobacco,ROXBURY SHELL FOOD MART
+2806 144TH PL SW,HANOK RESTAURANT,Alcohol (on-premise),liquor_on_premise,HANOK RESTAURANT
+2812 NW 74TH ST,MAINSTAY PROVISIONS,Alcohol (on-premise),liquor_on_premise,MAINSTAY PROVISIONS
+2815 ALASKAN WAY PIER 70,AQUA BY EL GAUCHO,Tobacco/vapor,vapor_tobacco,AQUA BY EL GAUCHO
+2822 SW ADAMS ST,OTTER ON THE ROCKS,Alcohol (on-premise),liquor_on_premise,OTTER ON ROCKS
+2823 SW ROXBURY ST,ROXBURY LANES AND CASINO,Tobacco/vapor,vapor_tobacco,ROXBURY LANES AND CASINO
+2824 29TH AVE W,BLUE WATER TACO GRILL,Alcohol (on-premise),liquor_on_premise,BLUE WATER TACO GRILL
+2827 NE 55TH,DUCHESS,Alcohol (on-premise),liquor_on_premise,DUCHESS
+2836 BOYER AVE E,SALMON BAY CAFE,Alcohol (on-premise),liquor_on_premise,SALMON BAY CAFE
+2901 1ST AVE S,CLUB SUR,Alcohol (on-premise),liquor_on_premise,CLUB SUR
+2928 FUHRMAN AVE E,FRAM,Alcohol (on-premise),liquor_on_premise,FRAM
+2933 40TH AVE NE,AMERICANA,Alcohol (on-premise),liquor_on_premise,AMERICANA
+3 RAVINIA DR,IHG MANAGEMENT (MARYLAND),Alcohol (on-premise),liquor_on_premise,IHG MANAGEMENT MARYLAND
+300 NW 85TH ST,HAVE A HEART CC,Cannabis (applicant),cannabis_applicants,HAVE A HEART CC
+3003 S JUDKINS ST,TASTE OF THE CARIBBEAN,Alcohol (on-premise),liquor_on_premise,TASTE OF CARIBBEAN
+3005 NW 54TH ST,LOCKSPOT CAFE,Alcohol (on-premise); Tobacco/vapor,liquor_on_premise; vapor_tobacco,LOCKSPOT CAFE
+301 NW 85TH AVE,TAQUERIA TEQUILA,Alcohol (on-premise),liquor_on_premise,TAQUERIA TEQUILA
+3012 S OTHELLO ST,BROADWAY WOK,Alcohol (on-premise),liquor_on_premise,BROADWAY WOK
+3019 MARTIN LUTHER KING JR WAY,THE ORIGINAL PHILLY'S,Alcohol (on-premise),liquor_on_premise,ORIGINAL PHILLY S
+3021 63RD AVE SW,URARA,Alcohol (on-premise),liquor_on_premise,URARA
+3023 SW CAMBRIDGE ST,LAREDOS,Alcohol (on-premise),liquor_on_premise,LAREDOS
+3030 LBJ FWY,THE COLLECTIVE,Alcohol (on-premise),liquor_on_premise,COLLECTIVE
+3035 1ST AVE,SHAWN KEMP'S CANNABIS,Cannabis (applicant),cannabis_applicants,SHAWN KEMP S CANNABIS
+3056 15TH AVE W,INDIA BISTRO,Alcohol (on-premise),liquor_on_premise,INDIA BISTRO
+307 50TH ST SE,SNO THAI CAFE MADISON,Alcohol (on-premise),liquor_on_premise,SNO THAI CAFE MADISON
+309 172ND PL SE,JUST BURGERS,Alcohol (on-premise),liquor_on_premise,JUST BURGERS
+31 S 337TH LN,SUSHI YOIN,Alcohol (on-premise),liquor_on_premise,SUSHI YOIN
+3104 E HOWELL ST,ARCHIPELAGO,Alcohol (on-premise),liquor_on_premise,ARCHIPELAGO
+3113 16TH AVE S,MILK DRUNK,Alcohol (on-premise),liquor_on_premise,MILK DRUNK
+312 W REPUBLICAN ST,GREEN ANNE,Cannabis (applicant),cannabis_applicants,GREEN ANNE
+3134 ELLIOT AVE,BIG MARIOS,Alcohol (on-premise),liquor_on_premise,BIG MARIOS
+313A 1ST AVE S,PIONEER SMOKE SHOP,Tobacco/vapor,vapor_tobacco,PIONEER SMOKE SHOP
+316 NICKERSON ST,PROST! WEST SEATTLE,Alcohol (on-premise),liquor_on_premise,PROST WEST SEATTLE
+316 S 103RD ST,TAMARIND TREE RESTAURANT,Alcohol (on-premise),liquor_on_premise,TAMARIND TREE RESTAURANT
+316NICKERSON ST,DIE BIERSTUBE,Alcohol (on-premise),liquor_on_premise,DIE BIERSTUBE
+317 E CARSON ST,COURTYARD BY MARRIOTT,Alcohol (on-premise),liquor_on_premise,COURTYARD BY MARRIOTT
+318 NICKERSON ST,RIDGE PIZZA,Alcohol (on-premise),liquor_on_premise,RIDGE PIZZA
+3200 146TH PL SW,ITALIO PIZZA,Alcohol (on-premise),liquor_on_premise,ITALIO PIZZA
+3207 1ST AVE S,GANJA GODDESS,Cannabis (applicant),cannabis_applicants,GANJA GODDESS
+3210 102ND AVE NE,ROCK BOX,Alcohol (on-premise),liquor_on_premise,ROCK BOX
+3213 W WHEELER ST BOX,THE ANGRY BEAVER,Alcohol (on-premise),liquor_on_premise,ANGRY BEAVER
+3222 A W MCGRAW ST,SERENDIPITY CAFE,Alcohol (on-premise),liquor_on_premise,SERENDIPITY CAFE
+323 BELMONT AVE E,SANKAKU ONIGIRI CAFE & BAR,Alcohol (on-premise),liquor_on_premise,SANKAKU ONIGIRI CAFE BAR
+323 NE THORTON PL,THAI FUSION BISTRO,Alcohol (on-premise),liquor_on_premise,THAI FUSION BISTRO
+3230 103RD PL NE,XTADIUM,Alcohol (on-premise),liquor_on_premise,XTADIUM
+3240 SE 12TH ST,LITTLE DUCK KITCHEN,Alcohol (on-premise),liquor_on_premise,LITTLE DUCK KITCHEN
+3243 CONKLING PL W,WET CLAY CAFE,Alcohol (on-premise),liquor_on_premise,WET CLAY CAFE
+325 118TH AVE SE,DANIEL'S BROILER,Alcohol (on-premise),liquor_on_premise,DANIEL S BROILER
+325 HARVARD AVE E,GEARHOUSE,Alcohol (on-premise),liquor_on_premise,GEARHOUSE
+32ND CT SW,SEATTLE PINBALL MUSEUM,Alcohol (on-premise),liquor_on_premise,SEATTLE PINBALL MUSEUM
+331 16TH AVE E,ALUEL CELLARS,Alcohol (on-premise),liquor_on_premise,ALUEL CELLARS
+3311 156TH ST SW,FAT SHACK,Alcohol (on-premise),liquor_on_premise,FAT SHACK
+3323 CHEASTY BLVD S,CARDOON,Alcohol (on-premise),liquor_on_premise,CARDOON
+33RD PL S,MIERO COFFEE BAR,Alcohol (on-premise),liquor_on_premise,MIERO COFFEE BAR
+33RD PL W,206 BURGER COMPANY,Alcohol (on-premise),liquor_on_premise,206 BURGER COMPANY
+3405 4TH AVE S,DISTRICT 420,Cannabis (applicant),cannabis_applicants,DISTRICT 420
+3407 GILMAN AVE W,BOX CAR ALE HOUSE,Alcohol (on-premise),liquor_on_premise,BOX CAR ALE HOUSE
+3410 NE 55TH ST,LA VILLA MEXICAN FOOD,Alcohol (on-premise),liquor_on_premise,LA VILLA MEXICAN FOOD
+3416 W MCGRAW ST,EL RANCHON MEXICAN RESTAURANT,Alcohol (on-premise),liquor_on_premise,EL RANCHON MEXICAN RESTAURANT
+3418 W MCGRAW ST,GIM WAH RESTAURANT,Alcohol (on-premise),liquor_on_premise,GIM WAH RESTAURANT
+342 NE 193RD ST,THE REBEL,Alcohol (on-premise),liquor_on_premise,REBEL
+3430 SW SCHOLLS FERRY RD,MASON'S FAMOUS LOBSTER ROLLS,Alcohol (on-premise),liquor_on_premise,MASON S FAMOUS LOBSTER ROLLS
+347 NE 151ST ST,XOM,Alcohol (on-premise),liquor_on_premise,XOM
+34TH PL W,EL REY PERUVIAN RESTAURANT SEATTLE LLC,Alcohol (on-premise),liquor_on_premise,EL REY PERUVIAN RESTAURANT SEATTLE
+3519 NE 95TH ST,HAMDI RESTAURANT,Alcohol (on-premise),liquor_on_premise,HAMDI RESTAURANT
+3523 ANTHONY PL S,CANTINA SAUVAGE,Alcohol (on-premise),liquor_on_premise,CANTINA SAUVAGE
+3540 STONE WAY N,#HASHTAG,Cannabis (applicant),cannabis_applicants,HASHTAG
+35TH AVE SE,CAPITALE PIZZERIA,Alcohol (on-premise),liquor_on_premise,CAPITALE PIZZERIA
+35TH AVE W,RICKSHAW RESTAURANT & LOUNGE,Alcohol (on-premise),liquor_on_premise,RICKSHAW RESTAURANT LOUNGE
+3601 WOODLAND PARK AVE N,MY FRIEND DEREK'S,Alcohol (on-premise),liquor_on_premise,MY FRIEND DEREK S
+3604 158TH PL SE,YOPPARAI,Alcohol (on-premise),liquor_on_premise,YOPPARAI
+3611 173RD PL SW,BE MI,Alcohol (on-premise),liquor_on_premise,BE MI
+3624 WINSLOW PL N,KAMONEGI,Alcohol (on-premise),liquor_on_premise,KAMONEGI
+3634 COURTLAND PL S,CORVUS AND COMPANY,Alcohol (on-premise),liquor_on_premise,CORVUS AND COMPANY
+3715 S SHERIDAN AVE,FOOTPRINT WINE TAP,Alcohol (on-premise),liquor_on_premise,FOOTPRINT WINE TAP
+3716 LARCH WAY,KITTENS,Alcohol (on-premise),liquor_on_premise,KITTENS
+3724 NE 9TH ST,BELLWETHER BBQ & GRILL,Alcohol (on-premise),liquor_on_premise,BELLWETHER BBQ GRILL
+3729 LINCOLN WAY,A PIZZA MART,Alcohol (on-premise),liquor_on_premise,A PIZZA MART
+3736 W COMMODORE WAY,THE MEYER,Alcohol (on-premise),liquor_on_premise,MEYER
+3770 SW ALASKA ST,WEST OF CHICAGO PIZZA COMPANY,Alcohol (on-premise),liquor_on_premise,WEST OF CHICAGO PIZZA COMPANY
+3805 164TH ST SW,SUSHI NORI,Alcohol (on-premise),liquor_on_premise,SUSHI NORI
+3809 DELRIDGE WAY SW,OUNCES TAPROOM & BEER GARDEN,Alcohol (on-premise),liquor_on_premise,OUNCES TAPROOM BEER GARDEN
+3820 S FERDINANC ST,ROOKIES SPORTS BAR AND GRILL,Alcohol (on-premise),liquor_on_premise,ROOKIES SPORTS BAR AND GRILL
+3831 STONE WAY N,OZ.,Cannabis (applicant),cannabis_applicants,OZ
+3837 E AMES LAKE DR NE,MILLHEADS HAIR CUTTING COMPANY,Alcohol (on-premise),liquor_on_premise,MILLHEADS HAIR CUTTING COMPANY
+3837 STONE WAY N,BATEAU,Alcohol (on-premise),liquor_on_premise,BATEAU
+3841 35TH AVE W,GREAT STATE BURGER,Alcohol (on-premise),liquor_on_premise,GREAT STATE BURGER
+3850 NE 97TH ST,UPTOWN HOPHOUSE,Alcohol (on-premise),liquor_on_premise,UPTOWN HOPHOUSE
+38TH NE,SULLY'S SNOWGOOSE SALOON,Alcohol (on-premise),liquor_on_premise,SULLY S SNOWGOOSE SALOON
+3901 1ST AVE S,GULF STREAM BREWING COMPANY SEATTLE,Alcohol (on-premise),liquor_on_premise,GULF STREAM BREWING COMPANY SEATTLE
+3908 172ND ST SW,AMY'S MERKATO,Alcohol (on-premise),liquor_on_premise,AMY S MERKATO
+3911 LAKE,BOWRIDERS GRILL,Alcohol (on-premise),liquor_on_premise,BOWRIDERS GRILL
+3915 223RD PL SE,ZAIKA RESTAURANT AND LOUNGE,Alcohol (on-premise),liquor_on_premise,ZAIKA RESTAURANT AND LOUNGE
+3917 SW RAYMOND ST,PHOENECIA,Alcohol (on-premise),liquor_on_premise,PHOENECIA
+3927 149TH ST SW,MOSHI MOSHI SUSHI,Alcohol (on-premise),liquor_on_premise,MOSHI MOSHI SUSHI
+3RD PL SW,BAR HARBOR,Alcohol (on-premise),liquor_on_premise,BAR HARBOR
+400 BROADACRES DR,LEGENDS MUSIC,Alcohol (on-premise),liquor_on_premise,LEGENDS MUSIC
+4008 & 4010 NE 55TH ST,YUMMY CAFE,Alcohol (on-premise),liquor_on_premise,YUMMY CAFE
+403 MADISON AVE N,ADMIRAL CINEMA,Alcohol (on-premise),liquor_on_premise,ADMIRAL CINEMA
+4036 23RD AVE W FRNT,LUCY'S BOTTLE SHOP,Alcohol (on-premise),liquor_on_premise,LUCY S BOTTLE SHOP
+405 W MERCER ST,AR MERCER MINI MART,Tobacco/vapor,vapor_tobacco,AR MERCER MINI MART
+40TH AVE S,TILL DAWN,Alcohol (on-premise),liquor_on_premise,TILL DAWN
+410 BELLEVUE WAY SE,GREENLAKE SUSHI AND ROLL,Alcohol (on-premise),liquor_on_premise,GREENLAKE SUSHI AND ROLL
+4115 SW ADMIRAL WAY,SAFEWAY FUEL #2932,Tobacco/vapor,vapor_tobacco,SAFEWAY FUEL 2932
+4120 UNIVERSITY WAY NE,U DUPBOP,Alcohol (on-premise),liquor_on_premise,U DUPBOP
+4140 UNIVERSITY WAY NE,AVE SMOKE VAPE,Tobacco/vapor,vapor_tobacco,AVE SMOKE VAPE
+415 118TH AVE SE,AEGIS LIVING BALLARD,Alcohol (on-premise),liquor_on_premise,AEGIS LIVING BALLARD
+415 WESTLAKE AVE N,KAKAO,Alcohol (on-premise),liquor_on_premise,KAKAO
+417 RAVENNA BLVD N25,REVOLUTIONS COFFEE,Alcohol (on-premise),liquor_on_premise,REVOLUTIONS COFFEE
+4172 42ND AVE NE,THREE SACKS FULL,Alcohol (on-premise),liquor_on_premise,THREE SACKS FULL
+4200 11TH AVE NE,CSZ SEATTLE,Alcohol (on-premise),liquor_on_premise,CSZ SEATTLE
+4200 94TH AVE NE,BY'S FISH AND CHIPS,Alcohol (on-premise),liquor_on_premise,BY S FISH AND CHIPS
+4201 FREEMONT AVE N,THE GARRISON,Alcohol (on-premise),liquor_on_premise,GARRISON
+4210 198TH ST SW,KAMAKURA JAPANESE CUISINE,Alcohol (on-premise),liquor_on_premise,KAMAKURA JAPANESE CUISINE
+4210 E MADISON,RED ONION TAVERN,Alcohol (on-premise),liquor_on_premise,RED ONION TAVERN
+4210 E MADISON ST,RED ONION TAVERN,Tobacco/vapor,vapor_tobacco,RED ONION TAVERN
+4220 E MADISON,CACTUS ENTERPRISES,Alcohol (on-premise),liquor_on_premise,CACTUS ENTERPRISES
+4225 FREMONT AVE N,PASEO,Alcohol (on-premise),liquor_on_premise,PASEO
+4227 S GRAHAM ST,SPICE WAALA,Alcohol (on-premise),liquor_on_premise,SPICE WAALA
+4228 249TH CT SE,COCINA CASERA,Alcohol (on-premise),liquor_on_premise,COCINA CASERA
+423 SW 152ND ST,FABLE,Alcohol (on-premise),liquor_on_premise,FABLE
+4239 UNIVERSITY WAY NE,SMOKE DISTRICT,Tobacco/vapor,vapor_tobacco,SMOKE DISTRICT
+424 3RD AVE S,FRANK'S OYSTER HOUSE & CHAMPAGNE PARLOR,Alcohol (on-premise),liquor_on_premise,FRANK S OYSTER HOUSE CHAMPAGNE PARLOR
+4258 S 166TH ST,BAJA BISTRO,Alcohol (on-premise),liquor_on_premise,BAJA BISTRO
+430 N KILLINGSWORTH,MCMENAMIN'S,Alcohol (on-premise),liquor_on_premise,MCMENAMIN S
+4302 SW ALASKA ST (BASEMENT),CORNER POCKET BILLIARDS AND LOUNGE,Alcohol (on-premise),liquor_on_premise,CORNER POCKET BILLIARDS AND LOUNGE
+4306 228TH ST SW,EL CANTOR MEXICAN CUISINE,Alcohol (on-premise),liquor_on_premise,EL CANTOR MEXICAN CUISINE
+4323 WOODLAND PARK AVE N,IMPERIAL LOUNGE,Alcohol (on-premise),liquor_on_premise,IMPERIAL LOUNGE
+4329 137TH PL SW,OHM SEATTLE,Alcohol (on-premise),liquor_on_premise,OHM SEATTLE
+433 CALIFORNIA ST,ASTRA HOTEL,Alcohol (on-premise),liquor_on_premise,ASTRA HOTEL
+4333 S HOLDEN ST,GRAB N SNACK ON GRAHAM,Alcohol (on-premise),liquor_on_premise,GRAB N SNACK ON GRAHAM
+4333 UNIVERSITY WAT NE,EARL'S ON THE AVE.,Alcohol (on-premise),liquor_on_premise,EARL S ON AVE
+4344 UNIVERSITY WAY NE,GOLDEN SMOKE HOUSE,Tobacco/vapor,vapor_tobacco,GOLDEN SMOKE HOUSE
+4346 15TH AVE S,KILIG SEATTLE,Alcohol (on-premise),liquor_on_premise,KILIG SEATTLE
+4359 S HOLDEN ST,GAN BEI EATERY & BAR,Alcohol (on-premise),liquor_on_premise,GAN BEI EATERY BAR
+43RD AVE S,CHEBA HUT,Alcohol (on-premise),liquor_on_premise,CHEBA HUT
+44 COOK ST,TOM'S WATCH BAR,Alcohol (on-premise),liquor_on_premise,TOM S WATCH BAR
+4400 WALLINGFORD AVE N,FORTUNA BOTTEGA ITALIANA,Alcohol (on-premise),liquor_on_premise,FORTUNA BOTTEGA ITALIANA
+4401 218TH ST SW,ST. JOHN'S BAR AND EATERY,Alcohol (on-premise),liquor_on_premise,ST JOHN S BAR AND EATERY
+4401 A 218TH ST SW,SOLO BAR AND GALLERY,Alcohol (on-premise),liquor_on_premise,SOLO BAR AND GALLERY
+4408 4TH AVE NW,CLOUDY CAFE LLC,Alcohol (on-premise),liquor_on_premise,CLOUDY CAFE
+4412 39TH AVE S,FLAIR TACO,Alcohol (on-premise),liquor_on_premise,FLAIR TACO
+4425 4TH AVE NE,FUTURE PRIMITIVE BREWING,Alcohol (on-premise),liquor_on_premise,FUTURE PRIMITIVE BREWING
+4425 RAINIER AVE S,ALEM RESTAURANT LLC,Tobacco/vapor,vapor_tobacco,ALEM RESTAURANT
+4427 S FRONTENAC ST,PHO 25,Alcohol (on-premise),liquor_on_premise,PHO 25
+4449 155TH AVE SE,TEN SECONDS YUNNAN RICE NOODLE,Alcohol (on-premise),liquor_on_premise,TEN SECONDS YUNNAN RICE NOODLE
+4465 FREMONT AVE N,LUX POT SHOP,Cannabis (applicant),cannabis_applicants,LUX POT SHOP
+4475 S 134TH PL,SUMO EXPRESS JAPANESE RESTAURANT,Alcohol (on-premise),liquor_on_premise,SUMO EXPRESS JAPANESE RESTAURANT
+44TH PL S,SPICE BLISS BAR,Alcohol (on-premise),liquor_on_premise,SPICE BLISS BAR
+4500 WALLINGFORD AVE N,QUALITY FOOD CENTER #869,Tobacco/vapor,vapor_tobacco,QUALITY FOOD CENTER 869
+4503 8TH AVE NW,GOPUFF,Tobacco/vapor,vapor_tobacco,GOPUFF
+4515 S WILLOW ST,TOMO RESTAURANT,Alcohol (on-premise),liquor_on_premise,TOMO RESTAURANT
+4522 51ST PL SW,BEVERIDGE PLACE PUB,Alcohol (on-premise),liquor_on_premise,BEVERIDGE PLACE PUB
+4526 42ND AVE SW,MOTO,Alcohol (on-premise),liquor_on_premise,MOTO
+4537B UNIVERSITY WAY NE,TIME BISTRO,Alcohol (on-premise),liquor_on_premise,TIME BISTRO
+4540 42ND AVE SW 308,ICONIQ,Alcohol (on-premise),liquor_on_premise,ICONIQ
+4541 CALIFORNIA AVE SW,THE HYDRANT,Alcohol (on-premise),liquor_on_premise,HYDRANT
+455 MADISON AVE,LOTTE HOTEL SEATTLE,Alcohol (on-premise),liquor_on_premise,LOTTE HOTEL SEATTLE
+4580 KLAHANIE DR SE,ISARN THAI SOUL KITCHEN,Alcohol (on-premise),liquor_on_premise,ISARN THAI SOUL KITCHEN
+459 N 36TH,FREMONT COFFEE,Alcohol (on-premise),liquor_on_premise,FREMONT COFFEE
+45TH AVE S,SAI SUSHI & SAKE,Alcohol (on-premise),liquor_on_premise,SAI SUSHI SAKE
+4603 NE 38TH ST,MIRO TEA,Alcohol (on-premise),liquor_on_premise,MIRO TEA
+4624 CENTRAL PARK BLVD,SSA GROUP,Alcohol (on-premise),liquor_on_premise,SSA GROUP
+4715 44TH AVE S,THE ROYAL ROOM,Alcohol (on-premise),liquor_on_premise,ROYAL ROOM
+4724 164TH ST SE,GANTRY PUBLIC HOUSE,Alcohol (on-premise),liquor_on_premise,GANTRY PUBLIC HOUSE
+4726 50TH AVE S,CANON: WHISKEY AND BITTERS EMPORIUM,Alcohol (on-premise),liquor_on_premise,CANON WHISKEY AND BITTERS EMPORIUM
+4745 22ND AVE SW,KOREAN ALLEY MARKET,Alcohol (on-premise),liquor_on_premise,KOREAN ALLEY MARKET
+475 NE BELLEVUE DR,ARCTIC CLUB HOTEL,Alcohol (on-premise),liquor_on_premise,ARCTIC CLUB HOTEL
+4750 CALIFORNIA AVE SW,BANG BAR THAI RESTAURANT AND LOUNGE,Alcohol (on-premise),liquor_on_premise,BANG BAR THAI RESTAURANT AND LOUNGE
+4757 12TH AVE NE,BROADFORK CAFE,Alcohol (on-premise),liquor_on_premise,BROADFORK CAFE
+4771 BAYOU BLVD,PARADISE,Alcohol (on-premise),liquor_on_premise,PARADISE
+4800 40TH AVE SW,ORIGINS,Cannabis (applicant),cannabis_applicants,ORIGINS
+4801 FREMONT AVE N,DEEP DIVE,Alcohol (on-premise),liquor_on_premise,DEEP DIVE
+4826 S 166TH ST,MYTHAI RESTAURANT,Alcohol (on-premise),liquor_on_premise,MYTHAI RESTAURANT
+4828 S JUNEAU ST,BROADVIEW TAPHOUSE,Alcohol (on-premise),liquor_on_premise,BROADVIEW TAPHOUSE
+4870 RAINIER AVE S,GERALDINE'S COUNTER,Alcohol (on-premise),liquor_on_premise,GERALDINE S COUNTER
+4949 S NIAGARA ST,HILTON MOTIF SEATTLE,Alcohol (on-premise),liquor_on_premise,HILTON MOTIF SEATTLE
+4TH ST E,CAN CAN,Alcohol (on-premise),liquor_on_premise,CAN CAN
+5 W MYRTLE LN,KOKOS SEATTLE,Alcohol (on-premise),liquor_on_premise,KOKOS SEATTLE
+500 NW 65TH ST,GINGER AND SCALLION,Alcohol (on-premise),liquor_on_premise,GINGER AND SCALLION
+5011 1ST AVE NE,DRAFT PUNK,Alcohol (on-premise),liquor_on_premise,DRAFT PUNK
+502 BOUNDARY BLVD,DISTRICT H,Alcohol (on-premise),liquor_on_premise,DISTRICT H
+5028 HIGHLAND DR SE,NATALIE S ON ALKI,Alcohol (on-premise),liquor_on_premise,NATALIE S ON ALKI
+5048 90TH AVE SE,BISHOPS FREMONT,Alcohol (on-premise),liquor_on_premise,BISHOPS FREMONT
+5051 JOURNAL CENTER BLVD,COURTYARD BY MARRIOTT SEATTLE NORTHGATE,Alcohol (on-premise),liquor_on_premise,COURTYARD BY MARRIOTT SEATTLE NORTHGATE
+509 DEXTER AVE N,LITTLE CITY,Alcohol (on-premise),liquor_on_premise,LITTLE CITY
+50TH PL W,CAROLINE TAVERN,Alcohol (on-premise),liquor_on_premise,CAROLINE TAVERN
+5101 47TH AVE SO,LA MEDUSA,Alcohol (on-premise),liquor_on_premise,LA MEDUSA
+5102 RAINIER AVE S,CANBEE SMOKE SHOP,Tobacco/vapor,vapor_tobacco,CANBEE SMOKE SHOP
+5111 S RAYMOND ST,ORA NIGHTCLUB,Alcohol (on-premise),liquor_on_premise,ORA NIGHTCLUB
+512 NW 4TH PL,GLO'S,Alcohol (on-premise),liquor_on_premise,GLO S
+515 SW 332ND CT,KISAKU SUSHI,Alcohol (on-premise),liquor_on_premise,KISAKU SUSHI
+5209 MARTIN LUTHER KING JR,A GREENER TODAY MARIJUANA,Cannabis (applicant),cannabis_applicants,A GREENER TODAY MARIJUANA
+5214-16 20TH AVE NW,FRATERNAL ORDER OF EAGLES SALMON BAY 2141,Alcohol (on-premise),liquor_on_premise,FRATERNAL ORDER OF EAGLES SALMON BAY 2141
+5228 21ST AVE NE,SAINT BREAD,Alcohol (on-premise),liquor_on_premise,SAINT BREAD
+523 QUEEN ANNE AVE N,GREENSIDE RECREATIONAL,Cannabis (applicant),cannabis_applicants,GREENSIDE RECREATIONAL
+5240 BROOKLYN AVE NE,HAPPY CRAB SEAVIEW LLC,Alcohol (on-premise),liquor_on_premise,HAPPY CRAB SEAVIEW
+5240 UNIVERSITY WAT NE,ARAYA'S  PLACE SEATTLE,Alcohol (on-premise),liquor_on_premise,ARAYA S PLACE SEATTLE
+5245 CALIFORNIA AVE SW,EFES IS RESTAURANT,Alcohol (on-premise),liquor_on_premise,EFES IS RESTAURANT
+526 1ST AVE N,SPOT SMOKE & BEER,Tobacco/vapor,vapor_tobacco,SPOT SMOKE BEER
+526 2ND AVE,THE COLLINS PUB,Alcohol (on-premise),liquor_on_premise,COLLINS PUB
+5265 16TH AVE NE,BEN'S BREAD,Alcohol (on-premise),liquor_on_premise,BEN S BREAD
+52ND AVE S,FUEGO RESTAURANT-LOUNGE,Alcohol (on-premise),liquor_on_premise,FUEGO RESTAURANT LOUNGE
+5303 ROOSEVELT WAY NE,THE MONKEY,Alcohol (on-premise),liquor_on_premise,MONKEY
+5313-B BALLARD AVE NW,GRACIA,Alcohol (on-premise),liquor_on_premise,GRACIA
+5314 N RIVER RUN DR,THE CHARTER HOTEL SEATTLE CURIO COLLECTION BY,Alcohol (on-premise),liquor_on_premise,CHARTER HOTEL SEATTLE CURIO COLLECTION BY
+535 THURLOW ST,COAST SEATTLE DOWNTOWN HOTEL BY APA,Alcohol (on-premise),liquor_on_premise,COAST SEATTLE DOWNTOWN HOTEL BY APA
+538 BROADWAY E,STAR,Alcohol (on-premise),liquor_on_premise,STAR
+5410 AIRPORT WAY S,ELYSIAN BREWING COMPANY,Alcohol (on-premise),liquor_on_premise,ELYSIAN BREWING COMPANY
+545 E JOHN CARPENTER FWY,KIMPTON PALLADIAN HOTEL,Alcohol (on-premise),liquor_on_premise,KIMPTON PALLADIAN HOTEL
+545 MANZANITA ST,THE TIN HAT BAR & GRILL,Alcohol (on-premise),liquor_on_premise,TIN HAT BAR GRILL
+5465 LEARY WAY NW,EL BORRACHO,Alcohol (on-premise),liquor_on_premise,EL BORRACHO
+549 10TH AVE NW,THE RABBIT BOX,Alcohol (on-premise),liquor_on_premise,RABBIT BOX
+5538 S AVON ST,DONER BOX,Alcohol (on-premise),liquor_on_premise,DONER BOX
+558 121ST PL NE,BAMBOO THAI CUISINE,Alcohol (on-premise),liquor_on_premise,BAMBOO THAI CUISINE
+5601 RENTON AVE S,WINNIE COFFEE & DELI,Alcohol (on-premise),liquor_on_premise,WINNIE COFFEE DELI
+5623 AIRPORT WAY S,GEORGETOWN BALLROOM SEATTLE,Alcohol (on-premise),liquor_on_premise,GEORGETOWN BALLROOM SEATTLE
+5625 22ND AVE NW,BARTELL DRUGS #06971,Tobacco/vapor,vapor_tobacco,BARTELL DRUGS 06971
+570 ROY ST,THE RUINS,Alcohol (on-premise),liquor_on_premise,RUINS
+5700 24TH AVE NW,QUALITY FOOD CENTER #891,Tobacco/vapor,vapor_tobacco,QUALITY FOOD CENTER 891
+5701 RAINIER AVE S SUIT,SAKE NOIRE,Alcohol (on-premise),liquor_on_premise,SAKE NOIRE
+571 HWY 133,CRIPPLE CREEK BACKCOUNTRY,Alcohol (on-premise),liquor_on_premise,CRIPPLE CREEK BACKCOUNTRY
+5711 60TH DR NE,OLYMPIC PIZZA & PASTA,Alcohol (on-premise),liquor_on_premise,OLYMPIC PIZZA PASTA
+5818 E DR,THE BOTTLENECK LOUNGE,Alcohol (on-premise),liquor_on_premise,BOTTLENECK LOUNGE
+58TH AVE W,1928 TAP AND GRILL,Alcohol (on-premise),liquor_on_premise,1928 TAP AND GRILL
+5902 BEACON AVE S,PHNOM PENH NOODLE HOUSE,Alcohol (on-premise),liquor_on_premise,PHNOM PENH NOODLE HOUSE
+5903 117TH PL SW,NYC 7TH AVENUE DELI & MARKET,Alcohol (on-premise),liquor_on_premise,NYC 7TH AVENUE DELI MARKET
+591 W PUTNAM AVE,1 HOTEL SEATTLE,Alcohol (on-premise),liquor_on_premise,1 HOTEL SEATTLE
+5TH LN S,LOTUS ON THE BEACH,Alcohol (on-premise),liquor_on_premise,LOTUS ON BEACH
+6000 18TH AVE S,TSUKUSHINBO RESTAURANT,Alcohol (on-premise),liquor_on_premise,TSUKUSHINBO RESTAURANT
+6008 50TH AVE NE,WUNDERKIND,Alcohol (on-premise),liquor_on_premise,WUNDERKIND
+603 BROADWAY E,CHOICE TOBACCO,Tobacco/vapor,vapor_tobacco,CHOICE TOBACCO
+6030 MLK JR WAY S,DING FENG SEAFOOD RESTAURANT,Alcohol (on-premise),liquor_on_premise,DING FENG SEAFOOD RESTAURANT
+6032 6TH AVE NW,SEATTLE JAZZ FELLOWSHIP,Alcohol (on-premise),liquor_on_premise,SEATTLE JAZZ FELLOWSHIP
+6036 S REDWING ST,REDWING CAFE,Alcohol (on-premise),liquor_on_premise,REDWING CAFE
+6056 MARITN LUTHER KING WAY S,KING 76,Tobacco/vapor,vapor_tobacco,KING 76
+606 N 138TH ST,A LA MODE PIES,Alcohol (on-premise),liquor_on_premise,A LA MODE PIES
+609 SHATTUCK AVE S,BRUNELLO RISTORANTE,Alcohol (on-premise),liquor_on_premise,BRUNELLO RISTORANTE
+60TH AVE NE,VOX KARAOKE,Alcohol (on-premise),liquor_on_premise,VOX KARAOKE
+60TH AVE W,WILD MOUNTAIN CAFE,Alcohol (on-premise),liquor_on_premise,WILD MOUNTAIN CAFE
+610 SMITHFIELD ST,ARAMARK @ UNIVERSITY OF WASHINGTON,Alcohol (on-premise),liquor_on_premise,ARAMARK UNIVERSITY OF WASHINGTON
+6100 ROOSEVELT WY NE,SALVATORE RISTORANTE ITALIANO,Alcohol (on-premise),liquor_on_premise,SALVATORE RISTORANTE ITALIANO
+611 SUMMIT AVE E,SINGLE SHOT,Alcohol (on-premise),liquor_on_premise,SINGLE SHOT
+6132 181ST PL SW,SALTORO,Alcohol (on-premise),liquor_on_premise,SALTORO
+6153 159TH PL SE,ISHONI SEATTLE,Alcohol (on-premise),liquor_on_premise,ISHONI SEATTLE
+616 S 1ST ST,SAM YAN,Alcohol (on-premise),liquor_on_premise,SAM YAN
+618 S 17TH ST,MAA KIIN,Alcohol (on-premise),liquor_on_premise,MAA KIIN
+619 GLACIER AVE S,JAMJUREE THAI CUISINE,Alcohol (on-premise),liquor_on_premise,JAMJUREE THAI CUISINE
+6256 35TH AVE NE,WEDGEWOOD MART,Tobacco/vapor,vapor_tobacco,WEDGEWOOD MART
+6257 3RD AVE NW,VITALE,Alcohol (on-premise),liquor_on_premise,VITALE
+62ND AVE NE,BANGRAK MARKET,Alcohol (on-premise),liquor_on_premise,BANGRAK MARKET
+62ND PL NE,WASABI SUSHI & IZAKAYA,Alcohol (on-premise),liquor_on_premise,WASABI SUSHI IZAKAYA
+6301 CALIFORNIA AVE SW,THE BRIDGE,Alcohol (on-premise),liquor_on_premise,BRIDGE
+6328 24TH AVE SW,BELMONT,Alcohol (on-premise),liquor_on_premise,BELMONT
+6400 MARTIN LUTHER KING JUNIOR,RAINIER RESTAURANT,Alcohol (on-premise),liquor_on_premise,RAINIER RESTAURANT
+6410 LATONA AVE NE,JDM SMOKE SHOP,Tobacco/vapor,vapor_tobacco,JDM SMOKE SHOP
+6411 SEAVIEW AVE N W,B.P.O. ELKS BALLARD LODGE 827,Alcohol (on-premise),liquor_on_premise,B P O ELKS BALLARD LODGE 827
+6411 WOODLAND PL N,MARIPILI CAFE,Alcohol (on-premise),liquor_on_premise,MARIPILI CAFE
+6420 NE 60TH ST,GASWORKS BREWING,Alcohol (on-premise),liquor_on_premise,GASWORKS BREWING
+6464 MARTIN LUTHER KING JR WAY,AZMERA RESTAURANT,Alcohol (on-premise),liquor_on_premise,AZMERA RESTAURANT
+6510 PHINNEY AVE N,THE WHIT'S END,Alcohol (on-premise),liquor_on_premise,WHIT S END
+6535A 34TH AVE NE,TOP DEAD CENTER CAFE,Alcohol (on-premise),liquor_on_premise,TOP DEAD CENTER CAFE
+6566 24TH AVE SW,CRYSTALLOGRAPHY GEMS,Alcohol (on-premise),liquor_on_premise,CRYSTALLOGRAPHY GEMS
+660 S INDUSTRIAL WAY,THE LOBBY BAR AT REN,Alcohol (on-premise),liquor_on_premise,LOBBY BAR AT REN
+6600 MARTIN LUTHER KING JR WY,M L K CHEVRON,Tobacco/vapor,vapor_tobacco,M L K CHEVRON
+66TH AVE W,MOTHER INDIA CUISINE,Alcohol (on-premise),liquor_on_premise,MOTHER INDIA CUISINE
+6717 3RD AVE NW,LUPE'S SITU TACOS,Alcohol (on-premise),liquor_on_premise,LUPE S SITU TACOS
+672 SW 100TH ST,RESPITE,Alcohol (on-premise),liquor_on_premise,RESPITE
+6720 EVERGREEN WAY,PATTY'S EGGNEST,Alcohol (on-premise),liquor_on_premise,PATTY S EGGNEST
+6738A 14TH AVE NW,LA CARTA DE OAXACA,Alcohol (on-premise),liquor_on_premise,LA CARTA DE OAXACA
+6741 BEACH DR SW,SHUG'S MINI,Alcohol (on-premise),liquor_on_premise,SHUG S MINI
+6751 N SUNSET BLVD,THE PRESS BOX,Alcohol (on-premise),liquor_on_premise,PRESS BOX
+6754 MLK JR WAY S,MOMONA CAFE & RESTAURANT,Alcohol (on-premise),liquor_on_premise,MOMONA CAFE RESTAURANT
+6757 16TH AVE SW,THE MONKEY BRIDGE,Alcohol (on-premise),liquor_on_premise,MONKEY BRIDGE
+6808 46TH AVE S,SAIGON OI! KITCHEN & BAR,Alcohol (on-premise),liquor_on_premise,SAIGON OI KITCHEN BAR
+6815 RAINER AVE S,LUCKY ONE FOOD STORE,Tobacco/vapor,vapor_tobacco,LUCKY ONE FOOD STORE
+6860 E GREENLAKE WAY N,SPUD FISH & CHIPS,Alcohol (on-premise),liquor_on_premise,SPUD FISH CHIPS
+6911 38TH PL NE,PIZZA IL VILLAGGIO MAGNOLIA,Alcohol (on-premise),liquor_on_premise,PIZZA IL VILLAGGIO MAGNOLIA
+6947 COAL CREEK PKWY SE,SEATTLE HARBOR RESTAURANT,Alcohol (on-premise),liquor_on_premise,SEATTLE HARBOR RESTAURANT
+6947 COAL CREEK PKWY SE PMB402,PIKE PLACE BAR & GRILL,Alcohol (on-premise),liquor_on_premise,PIKE PLACE BAR GRILL
+700 12TH AVE,CIRCLE K 9651,Tobacco/vapor,vapor_tobacco,CIRCLE K 9651
+7029 SEAVIEW AVE NW,SHILSHOLE BAY FUEL DOCK,Tobacco/vapor,vapor_tobacco,SHILSHOLE BAY FUEL DOCK
+7034 15TH AVE NW,WATER WHEEL LOUNGE,Alcohol (on-premise); Tobacco/vapor,liquor_on_premise; vapor_tobacco,WATER WHEEL LOUNGE
+7035 SYCAMORE AVE NW,CHEZ PHINNEY,Alcohol (on-premise),liquor_on_premise,CHEZ PHINNEY
+704 N 34TH ST,KAYAVA,Alcohol (on-premise),liquor_on_premise,KAYAVA
+7053 23RD AVE NE,VARSITY INN RESTAURANT,Alcohol (on-premise),liquor_on_premise,VARSITY INN RESTAURANT
+708 RAINIER AVE S,THE GREEN DOOR SEATTLE,Cannabis (applicant),cannabis_applicants,GREEN DOOR SEATTLE
+7090 JOHNSON DR,ARENA SPORTS MAGNUSON PARK,Alcohol (on-premise),liquor_on_premise,ARENA SPORTS MAGNUSON PARK
+7101 ML KING JR WAY S,THAI THANI KITCHEN,Alcohol (on-premise),liquor_on_premise,THAI THANI KITCHEN
+7101 MLK JR WAY S,FOO LAM CHINESE RESTAURANT,Alcohol (on-premise),liquor_on_premise,FOO LAM CHINESE RESTAURANT
+715 9TH AVE,SKYLINE AT FIRST HILL,Alcohol (on-premise),liquor_on_premise,SKYLINE AT FIRST HILL
+7212 33RD AVE NW,PONO RANCH,Alcohol (on-premise),liquor_on_premise,PONO RANCH
+7213 134TH CT SE,CHUAN BBQ,Alcohol (on-premise),liquor_on_premise,CHUAN BBQ
+7218 134TH AVE NE,INDNON,Alcohol (on-premise),liquor_on_premise,INDNON
+727 E PIKE,AYUTTHAYA THAI RESTAURANT,Alcohol (on-premise),liquor_on_premise,AYUTTHAYA THAI RESTAURANT
+7276 44TH PL W,EAT ASIAN TAPAS,Alcohol (on-premise),liquor_on_premise,EAT ASIAN TAPAS
+72ND AVE S,GORDO STEAK INC,Alcohol (on-premise),liquor_on_premise,GORDO STEAK
+7313 BELL CREEK RD,GARAGE,Alcohol (on-premise),liquor_on_premise,GARAGE
+732 12TH AVE,BYREK AND BAGUETTE,Alcohol (on-premise),liquor_on_premise,BYREK AND BAGUETTE
+733 7TH AVE,EL LUGAR,Alcohol (on-premise),liquor_on_premise,EL LUGAR
+7335 NE 201ST PL,KAJIKEN,Alcohol (on-premise),liquor_on_premise,KAJIKEN
+737 S HOMER ST,THE MOUNTAIN ROOM,Alcohol (on-premise),liquor_on_premise,MOUNTAIN ROOM
+7429 RAINIER AVE S,BOOMBOX,Alcohol (on-premise),liquor_on_premise,BOOMBOX
+7509 DIBBLE AVE NW,THE BLUE GLASS,Alcohol (on-premise),liquor_on_premise,BLUE GLASS
+7515 29TH AVE NW,THUNDERBIRD TAVERN,Alcohol (on-premise),liquor_on_premise,THUNDERBIRD TAVERN
+7529 32ND AVE SW,TEKU TAVERN,Alcohol (on-premise),liquor_on_premise,TEKU TAVERN
+7531 13TH AVE SW,2 FINGERS SOCIAL,Alcohol (on-premise),liquor_on_premise,2 FINGERS SOCIAL
+7541 37TH AVE NE,COPINE,Alcohol (on-premise),liquor_on_premise,COPINE
+757 BELLEVUE AVE E,THE LOOKOUT,Alcohol (on-premise),liquor_on_premise,LOOKOUT
+7605 SE 29TH ST,SUGO SUSHI,Alcohol (on-premise),liquor_on_premise,SUGO SUSHI
+7616 NE HAZEL DELL AVE,TENGU JAPANESE RESTAURANT,Alcohol (on-premise),liquor_on_premise,TENGU JAPANESE RESTAURANT
+76TH AVE W,EAT AND GO THAI STREET FOOD,Alcohol (on-premise),liquor_on_premise,EAT AND GO THAI STREET FOOD
+7708 113TH AVE SE,DI FIORA,Alcohol (on-premise),liquor_on_premise,DI FIORA
+7726 203RD AVE SE,MARIPILI RESTAURANT,Alcohol (on-premise),liquor_on_premise,MARIPILI RESTAURANT
+7730 13TH AVE NW,BRIMMER & HEELTAP,Alcohol (on-premise),liquor_on_premise,BRIMMER HEELTAP
+7747 15TH AVE SW,UNCLE EDDIE'S,Alcohol (on-premise),liquor_on_premise,UNCLE EDDIE S
+7858 GREENLAKE DR N,DUKE'S GREENLAKE SEAFOOD & CHOWDER7850,Alcohol (on-premise),liquor_on_premise,DUKE S GREENLAKE SEAFOOD CHOWDER7850
+7909 CALIFORNIA AVE SW,FRESHY'S,Alcohol (on-premise),liquor_on_premise,FRESHY S
+7912 WOLCOTT AVE S,CAFE IBEX,Alcohol (on-premise),liquor_on_premise,CAFE IBEX
+7917 WOLCOTT AVE S,KAFFA COFFEE AND WINE BAR,Alcohol (on-premise),liquor_on_premise,KAFFA COFFEE AND WINE BAR
+7919 194TH PL SW,ROJO'S MEXICAN FOOD,Alcohol (on-premise),liquor_on_premise,ROJO S MEXICAN FOOD
+7919 ROOSEVELT WAY NE,DON LUCHO'S,Alcohol (on-premise),liquor_on_premise,DON LUCHO S
+79TH PL W,WOO BAR,Alcohol (on-premise),liquor_on_premise,WOO BAR
+7TH AVE NE,RUMBA NOTES LOUNGE,Alcohol (on-premise),liquor_on_premise,RUMBA NOTES LOUNGE
+7TH AVE S,MV ON THE HIYU,Alcohol (on-premise),liquor_on_premise,MV ON HIYU
+7TH AVE W,THAI THANI KITCHEN,Alcohol (on-premise),liquor_on_premise,THAI THANI KITCHEN
+80 S MAIN,UNDERBELLY,Alcohol (on-premise),liquor_on_premise,UNDERBELLY
+8014 17TH AVE NW,RUPEE,Alcohol (on-premise),liquor_on_premise,RUPEE
+8016 15TH AVE NE,THE LAST DROP,Alcohol (on-premise),liquor_on_premise,LAST DROP
+802 117TH ST SW,AHADU,Alcohol (on-premise),liquor_on_premise,AHADU
+805 S 112TH ST,CEMITAS POBLANAS,Alcohol (on-premise); Tobacco/vapor,liquor_on_premise; vapor_tobacco,CEMITAS POBLANAS
+81-A PIKE ST,MAXIMILIEN,Alcohol (on-premise),liquor_on_premise,MAXIMILIEN
+817 S CLOVERDALE ST,GOOD VOYAGE,Alcohol (on-premise),liquor_on_premise,GOOD VOYAGE
+81ST AVE NE,SELFIE MUSEUM,Alcohol (on-premise),liquor_on_premise,SELFIE MUSEUM
+81ST AVE W,THE RETRO,Alcohol (on-premise),liquor_on_premise,RETRO
+820 NW MARKET ST,STRUCTURE CELLARS,Alcohol (on-premise),liquor_on_premise,STRUCTURE CELLARS
+8201 LAKE CIY WAY NE,FRATERNAL ORDER OF EAGLES SEATTLE AERIE 1,Alcohol (on-premise),liquor_on_premise,FRATERNAL ORDER OF EAGLES SEATTLE AERIE 1
+8213 155TH AVE SE,REGENT BAKERY AND CAFE,Alcohol (on-premise),liquor_on_premise,REGENT BAKERY AND CAFE
+822 SW 152ND ST,STEVIE'S FAMOUS - PHINNEY RIDGE,Alcohol (on-premise),liquor_on_premise,STEVIE S FAMOUS PHINNEY RIDGE
+823 DENNY WAY,THE ANNAPURNA CAFE,Alcohol (on-premise),liquor_on_premise,ANNAPURNA CAFE
+82ND LN NE,BOTTECO BRAZIL,Alcohol (on-premise),liquor_on_premise,BOTTECO BRAZIL
+8303B 12TH AVE NW,PANINO,Alcohol (on-premise),liquor_on_premise,PANINO
+8324 54TH AVE S,KAU KAU BBQ RESTAURANT,Alcohol (on-premise),liquor_on_premise,KAU KAU BBQ RESTAURANT
+8327 JONES AVE NW,PIDGIN COOPERATIVE INCORPORATED,Alcohol (on-premise),liquor_on_premise,PIDGIN COOPERATIVE INCORPORATED
+833 W,HOTEL WESTLAND,Alcohol (on-premise),liquor_on_premise,HOTEL WESTLAND
+84 INDUSTRIAL PARK RD,LUKES LOBSTER,Alcohol (on-premise),liquor_on_premise,LUKES LOBSTER
+8403 128TH AVE SE,MANAO,Alcohol (on-premise),liquor_on_premise,MANAO
+8415 S 119TH ST,IN PIZZA WE CRUST,Alcohol (on-premise),liquor_on_premise,IN PIZZA WE CRUST
+8421 NE 142ND ST,PIZZERIA LA ROCCA,Alcohol (on-premise),liquor_on_premise,PIZZERIA LA ROCCA
+843 NE 194TH ST,LA VITA E BELLA,Alcohol (on-premise),liquor_on_premise,LA VITA E BELLA
+8465 HOLLOWAY DR,PALIHOTEL SEATTLE,Alcohol (on-premise),liquor_on_premise,PALIHOTEL SEATTLE
+8509 GREENWOOD AVE N,RUBY,Alcohol (on-premise),liquor_on_premise,RUBY
+8550 GREENWOOD AVE N,GAINSBOURG,Alcohol (on-premise),liquor_on_premise,GAINSBOURG
+8552 1/2 GREENWOOD AVE N,ABUELITA'S KITCHEN,Alcohol (on-premise),liquor_on_premise,ABUELITA S KITCHEN
+8556 FAUNTLEE CREST SW,BUDDHA RUKSA,Alcohol (on-premise),liquor_on_premise,BUDDHA RUKSA
+8600 LAKE CITY WAY NE,CPC TWO,Cannabis (applicant),cannabis_applicants,CPC TWO
+8609 17TH AVE S,HOOVERVILLE,Alcohol (on-premise),liquor_on_premise,HOOVERVILLE
+8620 16TH AVE SO,CAFFE UMBRIA,Alcohol (on-premise),liquor_on_premise,CAFFE UMBRIA
+8625 22ND AVE SW,BOON BOONA COFFEE,Alcohol (on-premise),liquor_on_premise,BOON BOONA COFFEE
+8704 242ND ST SW,PINEHURST PUB,Alcohol (on-premise),liquor_on_premise,PINEHURST PUB
+8730 16TH AVE NW,OTHER COAST CAFE,Alcohol (on-premise),liquor_on_premise,OTHER COAST CAFE
+87TH PL NE,CAIRO RESTAURANT & LOUNGE,Alcohol (on-premise),liquor_on_premise,CAIRO RESTAURANT LOUNGE
+8803 MERIDIAN AVE N,ZEEKS PIZZA RAVENNA,Alcohol (on-premise),liquor_on_premise,ZEEKS PIZZA RAVENNA
+8820 RENTON AVE S,UNION N TOBACCO LLC,Tobacco/vapor,vapor_tobacco,UNION N TOBACCO
+8825 M L KING JR WY S,SONG'S FAMILY GROCERY & POLYNESIAN DELI,Tobacco/vapor,vapor_tobacco,SONG S FAMILY GROCERY POLYNESIAN DELI
+883 AVE OF THE AMERICAS FL3,FIVE IRON GOLF SEATTLE,Alcohol (on-premise),liquor_on_premise,FIVE IRON GOLF SEATTLE
+9 SE 3RD AVE,BAMBOO SUSHI U VILLAGE SEATTLE,Alcohol (on-premise),liquor_on_premise,BAMBOO SUSHI U VILLAGE SEATTLE
+900 MADISON,SORRENTO HOTEL,Alcohol (on-premise),liquor_on_premise,SORRENTO HOTEL
+9001 DELRIDGE WAY SW,DELRIDGE GAS,Tobacco/vapor,vapor_tobacco,DELRIDGE GAS
+901 MERCER ST,LAPALMERA,Alcohol (on-premise),liquor_on_premise,LAPALMERA
+9017 LOYAL AVE NW,PERCY'S,Alcohol (on-premise),liquor_on_premise,PERCY S
+902 22ND AVE E,ROCKET TACO,Alcohol (on-premise),liquor_on_premise,ROCKET TACO
+9023 30TH AVE NE,ROAM,Alcohol (on-premise),liquor_on_premise,ROAM
+903 E MAIN ST,HONEY COURT SEAFOOD RESTAURANT,Alcohol (on-premise),liquor_on_premise,HONEY COURT SEAFOOD RESTAURANT
+9039 12TH AVE SW,POST PIKE BAR AND CAFE,Alcohol (on-premise),liquor_on_premise,POST PIKE BAR AND CAFE
+904 NW 97TH ST,ESTERS ENOTECA,Alcohol (on-premise),liquor_on_premise,ESTERS ENOTECA
+9045 13TH AVE SW,HIGHLAND PARK CORNER STORE,Alcohol (on-premise),liquor_on_premise,HIGHLAND PARK CORNER STORE
+9047 4TH AVE S,RESISTENCIA COFFEE,Alcohol (on-premise),liquor_on_premise,RESISTENCIA COFFEE
+907 18TH AVE E,LITTLE THING WINE,Alcohol (on-premise),liquor_on_premise,LITTLE THING WINE
+910 E PROSPECT ST UPPR,THE INDEPENDENT PIZZERIA,Alcohol (on-premise),liquor_on_premise,INDEPENDENT PIZZERIA
+9116 M L KING JR WAY,B.P.O. ELKS CASCADE LODGE 1416,Alcohol (on-premise),liquor_on_premise,B P O ELKS CASCADE LODGE 1416
+916 E PIKE ST FRNT,CULTURA SEATTLE,Alcohol (on-premise),liquor_on_premise,CULTURA SEATTLE
+9205 DENSMORE AVE N,BAJA TACOS&BEER,Alcohol (on-premise),liquor_on_premise,BAJA TACOS BEER
+922 MC GILVRA BLVD E,SEATTLE TENNIS CLUB,Alcohol (on-premise),liquor_on_premise,SEATTLE TENNIS CLUB
+92ND AVE W,FORGOTTEN REALMS ESCAPES,Alcohol (on-premise),liquor_on_premise,FORGOTTEN REALMS ESCAPES
+93 4TH AVE,ALDER & ASH,Alcohol (on-premise),liquor_on_premise,ALDER ASH
+9308 9TH DR SE,THE VIBE PUB & GRILL,Alcohol (on-premise),liquor_on_premise,VIBE PUB GRILL
+9427 17TH AVE SW,CAN BAR,Alcohol (on-premise),liquor_on_premise,CAN BAR
+9428 SW 192ND ST,SNAPDRAGON WEST,Alcohol (on-premise),liquor_on_premise,SNAPDRAGON WEST
+9456 35TH AVE SW,NORTHWEST PATIENT RESOURCE CENTER,Cannabis (applicant),cannabis_applicants,NORTHWEST PATIENT RESOURCE CENTER
+9517 16TH DR W,HONOR MEXICANO RESTAURANT,Alcohol (on-premise),liquor_on_premise,HONOR MEXICANO RESTAURANT
+9525 14TH AVE S,SOUTHPARK SHELL,Tobacco/vapor,vapor_tobacco,SOUTHPARK SHELL
+953 23RD AVE,MARJORIE RESTAURANT,Alcohol (on-premise),liquor_on_premise,MARJORIE RESTAURANT
+9548 PHINNEY AVE N,TAPROOM AT PIKE PLACE,Alcohol (on-premise),liquor_on_premise,TAPROOM AT PIKE PLACE
+9602 S TACOMA WAY,PROLETARIAT PIZZA,Alcohol (on-premise),liquor_on_premise,PROLETARIAT PIZZA
+9615 15TH AVE SW,CARNICERIA EL PAISANO,Alcohol (on-premise),liquor_on_premise,CARNICERIA EL PAISANO
+9624 BELMONT DR,SUSHI TAIYO,Alcohol (on-premise),liquor_on_premise,SUSHI TAIYO
+9625 15TH AVE SW,A GREEN LIFE,Cannabis (applicant),cannabis_applicants,A GREEN LIFE
+9646 17TH AVE SW,SOUTH GATE ROLLER RINK,Alcohol (on-premise),liquor_on_premise,SOUTH GATE ROLLER RINK
+9660 16TH AVE SW,GROCERY PLUS,Tobacco/vapor,vapor_tobacco,GROCERY PLUS
+980 N MICHIGAN AVE,LEVY AT LUMEN FIELD,Alcohol (on-premise),liquor_on_premise,LEVY AT LUMEN FIELD
+9801 16TH AVE SW,BEER STAR,Alcohol (on-premise),liquor_on_premise,BEER STAR
+9804 LAKE CITY WAY NE,GREEN SKY SEATTLE,Cannabis (applicant),cannabis_applicants,GREEN SKY SEATTLE
+9808 16TH AVE SW,WHATEKE SPORTS BAR,Alcohol (on-premise),liquor_on_premise,WHATEKE SPORTS BAR
+9808 25TH AVE SW,THE LUMBERYARD BAR,Alcohol (on-premise),liquor_on_premise,LUMBERYARD BAR
+9809 16TH AVE SW,ZEEKS PIZZA WHITE CENTER,Alcohol (on-premise),liquor_on_premise,ZEEKS PIZZA WHITE CENTER
+9810 27TH DR SE,ACAPULCO BAKERY & PASTRY,Alcohol (on-premise),liquor_on_premise,ACAPULCO BAKERY PASTRY
+9822 15TH AVE SW,UNCLE IKE'S,Cannabis (applicant),cannabis_applicants,UNCLE IKE S
+9828 15TH AVE SW,WHITE CENTER LIQUOR,Tobacco/vapor,vapor_tobacco,WHITE CENTER LIQUOR
+9835 16TH AVE SW,DIAMOND HALL,Alcohol (on-premise),liquor_on_premise,DIAMOND HALL
+9854 25TH AVE SW,GROWLERZ,Alcohol (on-premise),liquor_on_premise,GROWLERZ
+99 102ND AVE NE,2120 RESTAURANT,Alcohol (on-premise),liquor_on_premise,2120 RESTAURANT
+9900 SW 168TH ST,TANEDA SUSHI IN KAISEKI,Alcohol (on-premise),liquor_on_premise,TANEDA SUSHI IN KAISEKI
+9914 S 220TH PL,SEATTLE PIZZA & BAR,Alcohol (on-premise),liquor_on_premise,SEATTLE PIZZA BAR
+9TH CT SE,BOMBAY BURGER,Alcohol (on-premise),liquor_on_premise,BOMBAY BURGER
+ASH ST ATTN TAX DEPT,TOWER BAR & CAFE,Alcohol (on-premise),liquor_on_premise,TOWER BAR CAFE
+BALLINGER WAY NE,PAJU,Alcohol (on-premise),liquor_on_premise,PAJU
+BEL RED RD,KIZUKI RAMEN & IZAKAYA,Alcohol (on-premise),liquor_on_premise,KIZUKI RAMEN IZAKAYA
+BOTHELL EVERETT HWY,DOS CHAMUCOS TAQUERIA,Alcohol (on-premise),liquor_on_premise,DOS CHAMUCOS TAQUERIA
+C/O AMP SERVICES,THE WALRUS AND THE CARPENTER,Alcohol (on-premise),liquor_on_premise,WALRUS AND CARPENTER
+CRENSHAW BLVD,EUREKA!,Alcohol (on-premise),liquor_on_premise,EUREKA
+CRIMSON PARTNERS INC,MARCO POLO BAR & GRILL,Alcohol (on-premise),liquor_on_premise,MARCO POLO BAR GRILL
+DAYKIN ST,Sam's Tavern,Alcohol (on-premise),liquor_on_premise,SAM S TAVERN
+E VALLEY HWY,MEEKONG BAR,Alcohol (on-premise),liquor_on_premise,MEEKONG BAR
+FINE WINE RD NW,WHITE HERON CELLARS,Alcohol (on-premise),liquor_on_premise,WHITE HERON CELLARS
+FISHERMENS' CENTER,BAY CAFE,Alcohol (on-premise),liquor_on_premise,BAY CAFE
+GOODRICH DR NW,CURATED BALLARD,Alcohol (on-premise),liquor_on_premise,CURATED BALLARD
+GREENWOOD AVE N S,BROADVIEW DIVA,Alcohol (on-premise),liquor_on_premise,BROADVIEW DIVA
+HARBOUR POINTE BLVD N203,ROSS PARK CONVENIENCE STORE LLC,Alcohol (on-premise),liquor_on_premise,ROSS PARK CONVENIENCE STORE
+HWY 99,KAS,Alcohol (on-premise),liquor_on_premise,KAS
+INTERNATIONAL BLVD,VON'S GRAND CITY CAFE,Alcohol (on-premise),liquor_on_premise,VON S GRAND CITY CAFE
+INTERURBAN AVE S,IMPERIAL PALACE CASINO,Alcohol (on-premise),liquor_on_premise,IMPERIAL PALACE CASINO
+JOEY RESTAURANT (UNIV VILLAGE),JOEY KITCHEN,Alcohol (on-premise),liquor_on_premise,JOEY KITCHEN
+LAKE CITY WAY NE C101,PANDORA'S,Alcohol (on-premise),liquor_on_premise,PANDORA S
+MAIN ST,NISHINO,Alcohol (on-premise),liquor_on_premise,NISHINO
+MARTIN LUTHER KING JR,HAVE A HEART,Cannabis (applicant),cannabis_applicants,HAVE A HEART
+MARTIN LUTHER KING WAY S,7-ELEVEN #23525F,Tobacco/vapor,vapor_tobacco,7 ELEVEN 23525F
+MARTIN LUTHER KINGJR WAY,KINGS RECREATIONAL CANNABIS DISPENSARY 21,Cannabis (applicant),cannabis_applicants,KINGS RECREATIONAL CANNABIS DISPENSARY 21
+N US HWY 41,MCCAW HALL,Alcohol (on-premise),liquor_on_premise,MCCAW HALL
+NE 10TH PL,BALANDRA,Alcohol (on-premise),liquor_on_premise,BALANDRA
+NE 134TH PL,19 GOLD,Alcohol (on-premise),liquor_on_premise,19 GOLD
+NE 13TH ST,PLENTY USA.,Alcohol (on-premise),liquor_on_premise,PLENTY USA
+NE 19TH PL,THAPRACHAN,Alcohol (on-premise),liquor_on_premise,THAPRACHAN
+NE 1ST ST,PHO CYCLO CAFE,Alcohol (on-premise),liquor_on_premise,PHO CYCLO CAFE
+NE 20TH ST,KUKAI RAMEN & IZAKAYA,Alcohol (on-premise),liquor_on_premise,KUKAI RAMEN IZAKAYA
+NE 30TH ST,SAM'S TAVERN SOUTH LAKE UNION,Alcohol (on-premise),liquor_on_premise,SAM S TAVERN SOUTH LAKE UNION
+NE 36TH ST,SIDEOUT TSUNAMI PICKLEBALL CENTER,Alcohol (on-premise),liquor_on_premise,SIDEOUT TSUNAMI PICKLEBALL CENTER
+NE 37TH PL,KHA-BAR,Alcohol (on-premise),liquor_on_premise,KHA BAR
+NE 46TH CT,DELFINO'S CHICAGO STYLE PIZZA,Alcohol (on-premise),liquor_on_premise,DELFINO S CHICAGO STYLE PIZZA
+NE 6TH ST,ASEAN STREAT FOOD HALL,Alcohol (on-premise),liquor_on_premise,ASEAN STREAT FOOD HALL
+NE 8TH ST,ELEMENT SEATTLE,Alcohol (on-premise),liquor_on_premise,ELEMENT SEATTLE
+NE 90TH ST,SUPREME DUMPLINGS,Alcohol (on-premise),liquor_on_premise,SUPREME DUMPLINGS
+NE 92ND ST,WA'Z JAPANESE RESTAURANT,Alcohol (on-premise),liquor_on_premise,WA Z JAPANESE RESTAURANT
+NE 95TH ST,GAO LHAO BANGKOK NOODLE SHOP,Alcohol (on-premise),liquor_on_premise,GAO LHAO BANGKOK NOODLE SHOP
+NE BEL RED RD,DESI PIZZA KITCHEN,Alcohol (on-premise),liquor_on_premise,DESI PIZZA KITCHEN
+P O BOX,THE WAX BAR,Alcohol (on-premise),liquor_on_premise,WAX BAR
+P O BOX 1709,WASHINGTON ATHLETIC CLUB,Alcohol (on-premise),liquor_on_premise,WASHINGTON ATHLETIC CLUB
+PACIFIC HWY S,FUJI SUSHI,Alcohol (on-premise),liquor_on_premise,FUJI SUSHI
+PO BOX,AC HOTEL SEATTLE DOWNTOWN,Alcohol (on-premise),liquor_on_premise,AC HOTEL SEATTLE DOWNTOWN
+PO BOX 1422,KUMA KITCHEN + LOUNGE,Alcohol (on-premise),liquor_on_premise,KUMA KITCHEN LOUNGE
+PO BOX 1439,5 SPOT DINER DELUXE,Alcohol (on-premise),liquor_on_premise,5 SPOT DINER DELUXE
+PO BOX 15,FREMONT AVENUE TOURS LLC,Alcohol (on-premise),liquor_on_premise,FREMONT AVENUE TOURS
+PO BOX 182566,CHIPOTLE MEXICAN GRILL,Alcohol (on-premise),liquor_on_premise,CHIPOTLE MEXICAN GRILL
+PO BOX 1952,THE MARKET SEATTLE,Alcohol (on-premise),liquor_on_premise,MARKET SEATTLE
+PO BOX 2233,DELILLE EN VILLE,Alcohol (on-premise),liquor_on_premise,DELILLE EN VILLE
+PO BOX 2602,DEJA VU SHOWGIRLS,Alcohol (on-premise),liquor_on_premise,DEJA VU SHOWGIRLS
+PO BOX 3,"DOE BAY WINE COMPANY, PHINNEY RIDGE          ",Alcohol (on-premise),liquor_on_premise,DOE BAY WINE COMPANY PHINNEY RIDGE
+PO BOX 305103,Q20 PUB,Alcohol (on-premise),liquor_on_premise,Q20 PUB
+PO BOX 309,VICTROLA COFFEE ROASTERS,Alcohol (on-premise),liquor_on_premise,VICTROLA COFFEE ROASTERS
+PO BOX 351120,BY GEORGE,Alcohol (on-premise),liquor_on_premise,BY GEORGE
+PO BOX 3805,ANTHONY'S PIER 66 & BELL STREET DINER,Alcohol (on-premise),liquor_on_premise,ANTHONY S PIER 66 BELL STREET DINER
+PO BOX 387,PREMIER MEAT PIES,Alcohol (on-premise),liquor_on_premise,PREMIER MEAT PIES
+PO BOX 388,THE COVE,Alcohol (on-premise),liquor_on_premise,COVE
+PO BOX 408,PUERTO VALLARTA,Alcohol (on-premise),liquor_on_premise,PUERTO VALLARTA
+PO BOX 4399/DILLON RESTAURANTS,THE CORSON BUILDING,Alcohol (on-premise),liquor_on_premise,CORSON BUILDING
+PO BOX 6939,MOD PIZZA,Alcohol (on-premise),liquor_on_premise,MOD PIZZA
+PO BOX 695016,RUTH'S CHRIS STEAK HOUSE,Alcohol (on-premise),liquor_on_premise,RUTH S CHRIS STEAK HOUSE
+PO BOX 782,Q NIGHTCLUB,Alcohol (on-premise),liquor_on_premise,Q NIGHTCLUB
+PO BOX 8000,PIATTI,Alcohol (on-premise),liquor_on_premise,PIATTI
+PO BOX 806,PIKE PLACE CHINESE CUISINE,Alcohol (on-premise),liquor_on_premise,PIKE PLACE CHINESE CUISINE
+PO BOX 899,WEST WINGS,Alcohol (on-premise),liquor_on_premise,WEST WINGS
+PO BOX 9642,BIG MARIOS,Alcohol (on-premise),liquor_on_premise,BIG MARIOS
+PO BOX 9864,WEST WALL BAR,Alcohol (on-premise),liquor_on_premise,WEST WALL BAR
+PO BOX 9942,EASTLAKE COFFEE + CAFE,Alcohol (on-premise),liquor_on_premise,EASTLAKE COFFEE CAFE
+PUGET SOUND BLVD,PI VEGAN PIZZERIA,Alcohol (on-premise),liquor_on_premise,PI VEGAN PIZZERIA
+QUORUM DR,FOGO DE CHAO,Alcohol (on-premise),liquor_on_premise,FOGO DE CHAO
+RIDGE RD SW,"DEEP SEA SUGAR & SALT, LLC                   ",Alcohol (on-premise),liquor_on_premise,DEEP SEA SUGAR SALT
+ROOSEVELT WY NE,MERCED MARKET,Tobacco/vapor,vapor_tobacco,MERCED MARKET
+S,CAFE TRUONG NGUYEN,Tobacco/vapor,vapor_tobacco,CAFE TRUONG NGUYEN
+SAN VICENTE BLVD,RED ROBIN GOURMET BURGERS & BREWS,Alcohol (on-premise),liquor_on_premise,RED ROBIN GOURMET BURGERS BREWS
+SE 180TH ST,ROMA RESTAURANT,Alcohol (on-premise),liquor_on_premise,ROMA RESTAURANT
+SE 219TH PL,DAWAT GRILL AND BAR,Alcohol (on-premise),liquor_on_premise,DAWAT GRILL AND BAR
+SE 230TH PL,MURPHY'S PUB,Alcohol (on-premise),liquor_on_premise,MURPHY S PUB
+SE 24TH WAY,TAILWIND CAFE AT GOOD WEATHER,Alcohol (on-premise),liquor_on_premise,TAILWIND CAFE AT GOOD WEATHER
+SE 252ND ST,ZHUGE FISH,Alcohol (on-premise),liquor_on_premise,ZHUGE FISH
+SE 256TH PL,THE BRYANT CORNER CAFE,Alcohol (on-premise),liquor_on_premise,BRYANT CORNER CAFE
+SE 25TH ST,4TH AVE BEACH,Alcohol (on-premise),liquor_on_premise,4TH AVE BEACH
+SE 260TH PL,MAGGIE POINT,Alcohol (on-premise),liquor_on_premise,MAGGIE POINT
+SE 268TH ST,SPICE KING,Alcohol (on-premise),liquor_on_premise,SPICE KING
+SE 269TH PL,CRAWFISH CHEF SEAFOOD RESTAURANT,Alcohol (on-premise),liquor_on_premise,CRAWFISH CHEF SEAFOOD RESTAURANT
+SE 270TH PL,PETIT PIERRE BAKERY,Alcohol (on-premise),liquor_on_premise,PETIT PIERRE BAKERY
+SE 297TH PL,MIRCH MASALA,Alcohol (on-premise),liquor_on_premise,MIRCH MASALA
+SE 298TH PL,INDO FUSION RESTAURANT AND BAR,Alcohol (on-premise),liquor_on_premise,INDO FUSION RESTAURANT AND BAR
+SE 302ND ST,ASTRA LOUNGE,Alcohol (on-premise),liquor_on_premise,ASTRA LOUNGE
+SE 306TH ST,VUE LOUNGE,Alcohol (on-premise),liquor_on_premise,VUE LOUNGE
+SE 33RD PL,SKILLET,Alcohol (on-premise),liquor_on_premise,SKILLET
+SE 38TH ST,MURA ASIAN EATERY,Alcohol (on-premise),liquor_on_premise,MURA ASIAN EATERY
+SE 39TH ST,JOYALE SEAFOOD RESTAURANT,Alcohol (on-premise),liquor_on_premise,JOYALE SEAFOOD RESTAURANT
+SE 3RD PL,KASTOORI GRILL,Alcohol (on-premise),liquor_on_premise,KASTOORI GRILL
+SE 46TH ST,LITTLE RED HEN,Alcohol (on-premise),liquor_on_premise,LITTLE RED HEN
+SE 59TH ST,YU SUSHI AND KATSU,Alcohol (on-premise),liquor_on_premise,YU SUSHI AND KATSU
+SE 6TH ST,SHEWA-BER BAR & RESTAURANT,Alcohol (on-premise),liquor_on_premise,SHEWA BER BAR RESTAURANT
+SE 7TH ST,KRICKET CLUB,Alcohol (on-premise),liquor_on_premise,KRICKET CLUB
+SE JONES RD,OCEAN STAR RESTAURANT,Alcohol (on-premise),liquor_on_premise,OCEAN STAR RESTAURANT
+SE KENT KANGLEY RD,SECRET BURGER KITCHEN CAPITOL HILL,Alcohol (on-premise),liquor_on_premise,SECRET BURGER KITCHEN CAPITOL HILL
+SOUTHCENTER PKWY,ARASHI RAMEN,Alcohol (on-premise),liquor_on_premise,ARASHI RAMEN
+STAGG ST,SUSHI KATSU-YA,Alcohol (on-premise),liquor_on_premise,SUSHI KATSU YA
+TWO NEWTON PL,THE ALEXIS ROYAL SONESTA HOTEL,Alcohol (on-premise),liquor_on_premise,ALEXIS ROYAL SONESTA HOTEL
+WOODINVILLE REDMOND RD N,KABAB CORNER & GREEK DELI,Alcohol (on-premise),liquor_on_premise,KABAB CORNER GREEK DELI

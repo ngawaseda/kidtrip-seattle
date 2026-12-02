@@ -1,0 +1,252 @@
+{
+  "exported_at": "2026-10-23T17:20:36.492378+00:00",
+  "database_host": "dpg-dbb5onqgjjms73d4it20-a.oregon-postgres.render.com",
+  "tables": [
+    {
+      "table": "source",
+      "row_count": 3,
+      "columns": [
+        {
+          "name": "source_id",
+          "udt": "text"
+        },
+        {
+          "name": "name",
+          "udt": "text"
+        },
+        {
+          "name": "url",
+          "udt": "text"
+        },
+        {
+          "name": "kind",
+          "udt": "text"
+        },
+        {
+          "name": "retrieved_at",
+          "udt": "timestamptz"
+        },
+        {
+          "name": "notes",
+          "udt": "text"
+        }
+      ],
+      "parquet": "data/processed/render_export/source.parquet",
+      "csv": "data/processed/render_export/source.csv",
+      "skipped_empty": false
+    },
+    {
+      "table": "list_entry",
+      "row_count": 1229,
+      "columns": [
+        {
+          "name": "entry_id",
+          "udt": "int8"
+        },
+        {
+          "name": "source_id",
+          "udt": "text"
+        },
+        {
+          "name": "source_key",
+          "udt": "text"
+        },
+        {
+          "name": "name",
+          "udt": "text"
+        },
+        {
+          "name": "address",
+          "udt": "text"
+        },
+        {
+          "name": "latitude",
+          "udt": "float8"
+        },
+        {
+          "name": "longitude",
+          "udt": "float8"
+        },
+        {
+          "name": "list_label",
+          "udt": "text"
+        },
+        {
+          "name": "source_url",
+          "udt": "text"
+        },
+        {
+          "name": "extract",
+          "udt": "text"
+        },
+        {
+          "name": "retrieved_at",
+          "udt": "timestamptz"
+        }
+      ],
+      "parquet": "data/processed/render_export/list_entry.parquet",
+      "csv": "data/processed/render_export/list_entry.csv",
+      "skipped_empty": false
+    },
+    {
+      "table": "gl_business",
+      "row_count": 14756,
+      "columns": [
+        {
+          "name": "gmap_id",
+          "udt": "text"
+        },
+        {
+          "name": "name",
+          "udt": "text"
+        },
+        {
+          "name": "address",
+          "udt": "text"
+        },
+        {
+          "name": "latitude",
+          "udt": "float8"
+        },
+        {
+          "name": "longitude",
+          "udt": "float8"
+        },
+        {
+          "name": "category",
+          "udt": "_text"
+        },
+        {
+          "name": "avg_rating",
+          "udt": "float4"
+        },
+        {
+          "name": "num_of_reviews",
+          "udt": "int4"
+        },
+        {
+          "name": "price",
+          "udt": "text"
+        },
+        {
+          "name": "hours",
+          "udt": "jsonb"
+        },
+        {
+          "name": "misc",
+          "udt": "jsonb"
+        },
+        {
+          "name": "status",
+          "udt": "text"
+        },
+        {
+          "name": "url",
+          "udt": "text"
+        },
+        {
+          "name": "n_reviews_in_corpus",
+          "udt": "int4"
+        }
+      ],
+      "parquet": "data/processed/render_export/gl_business.parquet",
+      "csv": "data/processed/render_export/gl_business.csv",
+      "skipped_empty": false
+    },
+    {
+      "table": "venue_match",
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "entry_id",
+          "udt": "int8"
+        },
+        {
+          "name": "gmap_id",
+          "udt": "text"
+        },
+        {
+          "name": "name_score",
+          "udt": "float4"
+        },
+        {
+          "name": "distance_m",
+          "udt": "float4"
+        },
+        {
+          "name": "checked_by",
+          "udt": "text"
+        },
+        {
+          "name": "is_correct",
+          "udt": "bool"
+        }
+      ],
+      "parquet": "data/processed/render_export/venue_match.parquet",
+      "csv": "data/processed/render_export/venue_match.csv",
+      "skipped_empty": false
+    },
+    {
+      "table": "venue_label",
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "gmap_id",
+          "udt": "text"
+        },
+        {
+          "name": "label_type",
+          "udt": "text"
+        },
+        {
+          "name": "label",
+          "udt": "text"
+        },
+        {
+          "name": "origin",
+          "udt": "text"
+        },
+        {
+          "name": "confidence",
+          "udt": "float4"
+        }
+      ],
+      "parquet": "data/processed/render_export/venue_label.parquet",
+      "csv": "data/processed/render_export/venue_label.csv",
+      "skipped_empty": false
+    },
+    {
+      "table": "forecast_hour",
+      "row_count": 0,
+      "columns": [
+        {
+          "name": "fetched_at",
+          "udt": "timestamptz"
+        },
+        {
+          "name": "start_time",
+          "udt": "timestamptz"
+        },
+        {
+          "name": "temperature_f",
+          "udt": "float4"
+        },
+        {
+          "name": "precip_prob",
+          "udt": "float4"
+        },
+        {
+          "name": "wind_mph",
+          "udt": "float4"
+        },
+        {
+          "name": "short_forecast",
+          "udt": "text"
+        }
+      ],
+      "parquet": "data/processed/render_export/forecast_hour.parquet",
+      "csv": "data/processed/render_export/forecast_hour.csv",
+      "skipped_empty": false
+    }
+  ]
+}

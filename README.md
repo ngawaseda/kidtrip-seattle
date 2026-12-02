@@ -1,80 +1,207 @@
 # KidTrip Seattle
 
-Weather-aware family outing planner for Seattle — **CSE 6242 Fall 2026, Team 162**.
+Weather-aware family outing planner for Seattle and Washington State — **CSE 6242 Fall 2026, Team 162**.
 
-This repo is the Week 1+ project scaffold: Postgres schema, Google Local → Seattle extract scripts, Seattle open-data loader, label scheme, and team rules. The interactive map UI comes later (team plan Weeks 6–8).
+## Project aim
 
-## Quick start
+Parents planning a day out with children want answers to questions that Google Maps does not
+answer well:
+
+- Which places are actually **for kids** (and which are adult-only: bars, cannabis, casinos, …)?
+- Is it **indoor, outdoor, or mixed**, so I can swap plans when it rains?
+- What **age group** is it for — preschoolers, children, youth/teens, or mixed?
+- Is it a **summer-only** or **winter** activity, or fine year-round?
+- Is it **wheelchair / stroller friendly**, near transit, with parking?
+- And, right now, **what does the weather say?** Pediatric guidance is to keep children indoors
+  when the heat index is ≥ 90 °F (32 °C) or the wind chill is ≤ 20 °F (−6.5 °C).
+
+KidTrip Seattle builds a labelled catalogue of family POIs from the public **Google Local (UCSD)**
+dataset plus Seattle open data and curated parenting lists, then serves it in an interactive
+explorer that filters by those labels, lets you pick a shortlist, plots it on Google Maps with
+walking / driving / transit / bicycling directions, and re-ranks results using a live weather
+forecast.
+
+## Pipeline at a glance
+
+```
+ ┌──────────────┐  ┌───────────────┐  ┌────────────────┐
+ │ Google Local │  │ Seattle open  │  │ Curated lists  │
+ │ WA (UCSD)    │  │ data (parks,  │  │ (VisitSeattle, │
+ │ meta+reviews │  │ play equip.,  │  │ ParentMap, …)  │
+ └──────┬───────┘  │ libraries)    │  └───────┬────────┘
+        │          └──────┬────────┘          │ scrape + match to gmap_id
+        ▼                 ▼                   ▼
+  1 Extract / split   2 Load to Postgres   3 Seed labels
+  Seattle vs Outside  (Render, shared)     (age, exposure, season, theme)
+        │                                     │
+        └──────────────┬──────────────────────┘
+                       ▼
+        4 Family-friendly scoring + 21+ cleaning (adult_only)
+                       ▼
+        5 Label classifiers (exposure / age / seasonality / accessibility)
+                       ▼
+        6 Classify ALL 121k POIs  →  poi_label_predictions
+                       ▼
+        7 Explorer dataset (drop adult-only, keep family-relevant categories,
+          cluster into 9 category groups)
+                       ▼
+        8 Web app: React + FastAPI + Google Maps + NWS weather rules
+```
+
+### Stage-by-stage
+
+| # | Stage | Scripts | Main outputs (`data/processed/…`) |
+|---|---|---|---|
+| 0 | Smoke check | `00_smoke_check.py` | – |
+| 1 | **Download & extract.** Google Local WA metadata/reviews; Seattle subset (address + bounding box); split into Seattle vs Outside with distance to the Seattle border | `01_download_google_local.sh`, `02_extract_seattle.py`, `06_split_wa_seattle_distance.py` | `Seattle_WA.json.gz` (15,168), `Outside_Seattle_WA.json.gz` (106,136), `seattle_business.parquet`, `seattle_review.parquet` (local only) |
+| 2 | **Shared DB.** Schema, Seattle open data (play areas, park features, libraries), source catalogue, businesses → Render Postgres; pull back a local copy | `db/schema.sql`, `03_load_open_data.py`, `04_push_businesses.py`, `05_load_source_catalog.py`, `07_pull_render_to_local.py`, `db/migrate_venue_label_types.sql` | `render_export/*.parquet|csv` |
+| 3 | **Seeds.** Hand-curated and scraped gold labels, matched to `gmap_id` by name + address | `10_curate_seattleattractions_labels.py`, `11_scrape_seed_list_pages.py`, `12_ingest_play_equipment_ages.py`, `scrape_seattleattractions.py` | `ml/seed_*.csv`, `raw/scrapes/**` |
+| 4 | **Family-friendly scoring & adult filter.** Unsupervised + supervised family scores; city/state 21+ lists cleaned into hard negatives | `08_family_friendly_models.py`, `09_clean_21plus_negatives.py` | `ml/predictions.csv`, `ml/seed_negatives_21plus.csv`, `ml/report.md` |
+| 5 | **Label rules & classifiers.** Category → default labels; TF-IDF + LogisticRegression for exposure / age / theme; seasonality rules; accessibility from Google `MISC` + list text | `label_rules.py`, `13_build_category_defaults.py`, `14_train_label_classifiers.py`, `15_assign_seasonality.py`, `16_accessibility_from_misc.py`, `17_export_venue_labels.py` | `ml/category_label_defaults.csv`, `ml/models/*.joblib`, `ml/venue_{seasonality,accessibility}.csv`, `ml/venue_labels_export.csv` |
+| 6 | **Classify all POIs** (Seattle + Outside). Priority: seed override → category default → ML model → keyword rule | `18_classify_all_pois.py` | `ml/poi_label_predictions.{parquet,csv.gz}`, `ml/poi_label_predictions_report.md` |
+| 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining); cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (4,429), `explorer/pois_wa.json` (31,073), `explorer/category_groups.tsv` |
+| 8 | **Web app** | `web/` | – |
+
+Scripts are numbered in run order; each docstring lists its inputs and outputs.
+
+**Relevant-category filter.** Stages 4–6 (`08`, `14`, `18`) fit and score models only on POIs with
+at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
+all dining; ~34.9k of 120.6k WA businesses), via `scripts/relevant_filter.py`. Pass
+`--all-categories` to `08` / `18` to model everything. Before/after metrics:
+`data/processed/ml/comparison_before_after_category_filter.md`.
+
+### Label scheme
+
+Defined in [`docs/labels.md`](docs/labels.md): activity themes, **age group**
+(`preschoolers` / `children` / `youth` / `mixed_age`), **exposure** (`indoor` / `outdoor` /
+`mixed`), **seasonality** (`summer` / `winter` / `yearround` / `seasonal_other`),
+**accessibility** flags, and `adult_only`.
+
+Seed-set cross-validation macro-F1 for the all-POI classifiers: exposure 0.56, age 0.41,
+seasonality 0.47 — labels outside the seed lists lean heavily on category defaults, so treat
+them as best-effort (see `data/processed/ml/poi_label_predictions_report.md`).
+
+### Category groups
+
+The explorer's *Category* filter uses 9 groups built by `scripts/20_build_category_groups.py`
+(edit the `EXACT` / `RULES` lists there to move a category):
+
+`Restaurant` · `Cafe & sweets` · `Nature` · `Physical activity` · `Recreation` ·
+`Sightseeing` · `Shopping` · `Tours & rentals` · `Services`
+
+Full mapping: `data/processed/explorer/category_groups.tsv`.
+
+## The web app (`web/`)
+
+- **Backend** — FastAPI (`web/app.py`): `/api/pois`, `/api/config`, `/api/weather`, `/api/health`.
+  Weather comes from the keyless **NWS** hourly forecast; heat index (Rothfusz) and wind chill are
+  computed server-side and `recommend_indoor` is raised on rain, heat index ≥ 90 °F or wind chill
+  ≤ 20 °F.
+- **Frontend** — Vite + React + TypeScript: scope (Seattle only / WA-wide), name search,
+  multi-select dropdowns (category group, theme, age, seasonality, indoor/outdoor,
+  accessibility), checkbox shortlist, Google Map with route modes, weather strip, and
+  weather-aware ordering (indoor first when unsafe outside; soft season penalty).
+- **Secrets** — `GOOGLE_MAPS_API_KEY` lives only in the git-ignored `.env`, is served to the
+  browser through `/api/config`, and must be restricted (APIs + HTTP referrers) in Google Cloud.
+
+Run and deploy instructions: [`web/README.md`](web/README.md). Quick version:
+
+```bash
+# one-time
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install -r web/requirements.txt
+cp .env.example .env            # add GOOGLE_MAPS_API_KEY (and DATABASE_URL if you use Render)
+cd web/frontend && npm install && npm run build && cd ../..
+
+# run
+uvicorn web.app:app --port 8000     # → http://127.0.0.1:8000
+```
+
+## Quick start (data pipeline)
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # paste Render DATABASE_URL when you have it
+cp .env.example .env               # DATABASE_URL (Render), GOOGLE_MAPS_API_KEY
+python scripts/00_smoke_check.py   # no network, no DB
 ```
 
-Optional sanity check (no network, no DB):
+Rebuilding from scratch (the committed `data/processed/` already contains every output, so you
+only need this to regenerate):
 
 ```bash
-python scripts/00_smoke_check.py
+bash scripts/01_download_google_local.sh        # multi-GB; not committed
+python scripts/02_extract_seattle.py
+python scripts/06_split_wa_seattle_distance.py
+python scripts/09_clean_21plus_negatives.py
+python scripts/08_family_friendly_models.py
+python scripts/10_curate_seattleattractions_labels.py
+python scripts/11_scrape_seed_list_pages.py
+python scripts/12_ingest_play_equipment_ages.py
+python scripts/13_build_category_defaults.py
+python scripts/14_train_label_classifiers.py
+python scripts/15_assign_seasonality.py
+python scripts/16_accessibility_from_misc.py
+python scripts/17_export_venue_labels.py
+python scripts/18_classify_all_pois.py
+python scripts/20_build_category_groups.py
+python scripts/19_build_explorer_pois.py
 ```
+
+(Database steps — `db/schema.sql`, `03`, `04`, `05`, `07` — need `DATABASE_URL`; see below.)
 
 ## Where data lives
 
-| Data | Where | Why |
+| Data | Where | In Git? |
 |---|---|---|
-| Raw Google Local files (GB) | `data/raw/` on each laptop (not in Git) | too large for Git |
-| Seattle reviews with text | `data/processed/seattle_review.parquet` (local) | training corpus |
-| Businesses, list entries, labels, forecasts | **Render Postgres** via `DATABASE_URL` | shared, small |
+| Raw Google Local dumps (GB) | `data/raw/google_local/` | no — `01_download_google_local.sh` |
+| Seattle review text corpus (~210 MB) | `data/processed/seattle_review.parquet` | no — GitHub 100 MB limit; rebuild with `02_extract_seattle.py` |
+| Seattle / Outside WA business metadata | `data/processed/*_WA.json.gz`, `seattle_business.parquet` | yes |
+| Open data, 21+ lists, scraped list pages | `data/raw/opendata/`, `data/raw/21plus_*.csv`, `data/raw/scrapes/` | yes |
+| Seeds, models, predictions, reports | `data/processed/ml/` | yes |
+| Explorer dataset + category groups | `data/processed/explorer/` | yes |
+| Render DB export | `data/processed/render_export/` | yes |
+| Shared business / list / label tables | Render Postgres via `DATABASE_URL` | – |
+| Secrets | `.env` | **never** |
 
-Shared DB host: Render Postgres in Oregon (`*.oregon-postgres.render.com`, database `kidtrip_sea`). Paste the External Database URL into `.env` as `DATABASE_URL` (add `?sslmode=require` if missing). Never commit `.env`.
+Shared DB host: Render Postgres in Oregon (database `kidtrip_sea`). Paste the External Database
+URL into `.env` as `DATABASE_URL` (add `?sslmode=require`). Render free DBs expire after ~30 days.
+Apply the schema with `psql "$DATABASE_URL" -f db/schema.sql` (and
+`db/migrate_venue_label_types.sql` for the extra label types).
 
-Render free DBs are deleted after ~30 days; for a ~10-week project prefer a paid small plan or upgrade before day 30.
+## Repository layout
 
-## Week 1 pipeline
-
-1. **Schema** — create Render Postgres, then:
-   ```bash
-   psql "$DATABASE_URL" -f db/schema.sql
-   ```
-2. **Google Local (WA)** — download, extract Seattle, push businesses:
-   ```bash
-   bash scripts/01_download_google_local.sh
-   python scripts/02_extract_seattle.py
-   python scripts/04_push_businesses.py
-   ```
-3. **Open data** — download GeoJSON/CSV into `data/raw/opendata/`, then load (see examples in `scripts/03_load_open_data.py`):
-   ```bash
-   python scripts/03_load_open_data.py data/raw/opendata/play_area.geojson --inspect
-   ```
-4. **Agree** `docs/labels.md` and fill `docs/team-charter.md`.
-5. Track progress with `docs/FIRST_TASKS.md` and later fill `docs/data_summary.md`.
-
-### Catalog links
-
-- Seattle Parks Play Area: catalog.data.gov/dataset/seattle-parks-and-recreation-gis-map-layer-web-services-url-play-area-e568d
-- Park Features by PMAID: catalog.data.gov/dataset/park-features-by-pmaid
-- Seattle Public Libraries: data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::seattle-public-libraries-1
-
-## Week 1 done when
-
-- [ ] All members can open PRs against `main` (no direct pushes)
-- [ ] Render DB exists and `db/schema.sql` has been applied
-- [ ] `docs/extract_counts.json` committed (counts only)
-- [ ] `gl_business` and `list_entry` have rows
-- [ ] `docs/labels.md` and `docs/team-charter.md` agreed
-
-## Stack (Week 1)
-
-Python 3 · DuckDB · PyArrow · psycopg · Postgres (Render) · shell + curl for downloads.
-
-No auth app, no local web server in this slice.
+```
+db/            Postgres schema + migrations
+scripts/       numbered pipeline scripts (00 … 20) and shared helpers (label_rules.py, lib/)
+data/raw/      downloads, open data, scraped pages, 21+ lists
+data/processed extracts, ML seeds/models/predictions, explorer dataset, Render export
+docs/          label scheme, team charter, task list, data summary
+project files/ scoping notes: child-friendly POI sources, data inventory, Seattle datasets
+web/           FastAPI app + React frontend
+```
 
 ## Data sources
 
-- Google Local Data (2021), UCSD McAuley Lab — cite Li et al. 2022 / Yan et al. 2023
-- City of Seattle open data (data.seattle.gov, Seattle GIS)
+- **Google Local Data (2021)**, UCSD McAuley Lab — Washington business metadata and reviews.
+- **Seattle open data** — Parks Play Area, Park Features by PMAID, Play Equipment (age design),
+  Seattle Public Libraries.
+- **Curated lists** — Visit Seattle family list, seattleattractions.com, ParentMap, Vibemap,
+  LA Parent, Fox in a Box teen lists (see `project files/kid-poi-source-catalog (1).md`).
+- **21+ lists** — city / state business licence data (alcohol, tobacco, cannabis) used only as
+  negative seeds.
+- **National Weather Service** (api.weather.gov) — hourly forecast.
 
-## Git
+The Google Local data is for academic use under its original terms; keep this repository private.
 
-Branch per task (e.g. `w1-extract-seattle`), open a PR, one teammate reviews before merge. Never commit `.env` or Parquet/raw dumps.
+## Team rules & status
+
+Work through pull requests against `main` (no direct pushes). See
+[`docs/team-charter.md`](docs/team-charter.md), [`docs/FIRST_TASKS.md`](docs/FIRST_TASKS.md) and
+[`docs/data_summary.md`](docs/data_summary.md).
+
+## Stack
+
+Python 3 · pandas / scikit-learn / DuckDB / PyArrow · psycopg · Postgres (Render) ·
+FastAPI + httpx · React 19 + TypeScript + Vite · `@vis.gl/react-google-maps` · NWS API.
