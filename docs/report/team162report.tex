@@ -16,11 +16,12 @@
 
 \titleformat{\section}{\normalsize\bfseries}{\thesection}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection}{0.4em}{}
-\titlespacing*{\section}{0pt}{5pt}{1pt}
-\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
 \setlist{nosep,leftmargin=1.2em}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.5pt}
+\setlength{\parskip}{3pt}
+\linespread{1.02}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
@@ -85,10 +86,15 @@ $\rho(w)=\mathbb 1[\,p\ge 50\ \lor\ \text{precip text}\ \lor\ \text{HI}(T,\text{
 \textbf{(4) Label cascade} (exposure, age group, seasonality). For each POI the first available source wins: (a) \emph{seed override} from curated lists / play-equipment age design; (b) \emph{category default}, a hand-written table (e.g., \emph{Library}$\to$indoor, year-round; \emph{Playground}$\to$outdoor); (c) a \emph{TF-IDF (1--2-gram) + logistic-regression} model on name and categories, trained on the seeds with class balancing and accepted when confidence $\ge 0.40$ (0.45 for seasonality); (d) \emph{keyword rules} on the name text. Accessibility comes from Google's \texttt{MISC} attributes (wheelchair-friendly) and list text. \textbf{(5) Family-friendliness score.} In parallel we compare five unsupervised models (review-lexicon score, $k$-means $k{=}2,8$, Gaussian mixture on SVD, NMF topics) with supervised logistic regression and linear SVM on TF-IDF of aggregated review text; seeds are positives (Visit Seattle list, kid categories) and negatives (adult categories, 21+ lists). The supervised score is attached to each POI as a secondary signal.
 
 \subsection{Weather rules and ranking}
-The backend (FastAPI) fetches the NWS hourly forecast for the viewer's location and computes the heat index with the Rothfusz regression (for $T\ge 80^\circ$F) and wind chill with the NWS formula (for $T\le 50^\circ$F, wind $\ge 3$\,mph). \texttt{recommend\_indoor} is true if rain probability $\ge 50\%$, the forecast text mentions rain/shower/snow/storm, HI $\ge 90^\circ$F, or WC $\le 20^\circ$F, and the reasons are shown in a weather strip. The front end then sorts indoor $\to$ mixed $\to$ outdoor, applies a soft penalty to summer-only places in winter and winter-only places in summer, breaks ties by rating, and dims outdoor places.
+The backend (FastAPI) fetches the NWS hourly forecast for the viewer's location and computes two apparent-temperature indices. The \emph{heat index} uses the Rothfusz regression on temperature $T$ ($^\circ$F) and relative humidity RH, applied for $T\ge 80^\circ$F. The \emph{wind chill} uses the NWS formula
+\[ \text{WC}=35.74+0.6215\,T-35.75\,u^{0.16}+0.4275\,T\,u^{0.16}, \]
+applied for $T\le 50^\circ$F and wind speed $u\ge 3$\,mph. \texttt{recommend\_indoor} is true if rain probability $\ge 50\%$, the forecast text mentions rain/shower/snow/storm, HI $\ge 90^\circ$F, or WC $\le 20^\circ$F, and the reasons are shown in a weather strip. The front end then sorts indoor $\to$ mixed $\to$ outdoor, applies a soft penalty to summer-only places in winter and winter-only places in summer, breaks ties by rating, and dims outdoor places.
 
 \subsection{Interface}
 A React (Vite, TypeScript) single-page app with a FastAPI backend (endpoints \texttt{pois}, \texttt{weather}, \texttt{config}). Controls: scope (Seattle only vs.\ WA-wide), name search, and multi-select dropdowns for category group, theme, age group, seasonality, indoor/outdoor and accessibility. Each result has a checkbox; selected POIs are plotted on an embedded Google Map with a mode switch (walking, driving, transit, bicycling) that requests Directions between them. The Maps key is read from a git-ignored \texttt{.env} and served at runtime; the repo, scripts, data, and a one-command local run are documented in the README.
+
+\subsection{Implementation and reproducibility}
+The pipeline is a numbered series of Python scripts (\texttt{01}--\texttt{23}) driven by a shared relevance module, so every stage reads the same filtered tables. Script \texttt{23} filters the large extracts once into a compact \texttt{relevant/} folder; script \texttt{18} trains the three label models and classifies every POI; script \texttt{19} joins labels, coordinates, accessibility, category groups and the adult flag into the explorer files that the API serves. Scripts \texttt{21} and \texttt{22} regenerate every number in Sec.~5. The 21+ and curated lists are small CSVs checked into the repository, whereas the raw 16.5M-review file (several GB) is not; a teammate can therefore rebuild the explorer from that folder in minutes and from raw data in a few hours. The submission package (\texttt{team162final.zip}) is built by one script and was smoke-tested from a clean unzip. Design choices that kept the system explainable: every label records its \emph{source} (seed, category default, model or keyword), the model confidence threshold is explicit, and the UI exposes the rule that triggered an indoor recommendation.
 
 % =====================================================================
 \section{Evaluation}
@@ -109,6 +115,28 @@ Seasonality (226) & .22 (.78) & .22 (.09) & .19 (.48) & .47 (.94) & \textbf{.51}
 \bottomrule
 \end{tabularx}}\par
 Keyword and category rules abstain on many POIs (coverage 66\%/47\% for exposure; 18\%/21\% for age), which counts as errors above; when the category rule \emph{fires}, it is accurate (exposure 97.5\%, seasonality 92.3\%, age 70.4\%). \emph{Observations.} (a) Exposure is easy once categories are used: the cascade lifts macro-F1 from .56 (model alone) to .85; the model alone never recovers the 5 \emph{mixed} seeds (F1 0) and reaches only .71 on \emph{indoor}. (b) Age group is the weak link: preschoolers get F1 0 and children .10, because only 13 and 23 seeds exist and the text of a venue says little about age; the model's score is carried by \emph{youth} (.80) and \emph{mixed} (.73). (c) Seasonality is dominated by year-round (F1 .98) and summer (.89); winter has only 3 seeds.
+
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=2.5cm]
+  \def\w{0.26}
+  % axes
+  \draw[->] (0,0)--(0,1.0) node[above]{macro-F1};
+  \foreach \y in {0,0.25,0.5,0.75,1.0} {\draw (-0.05,\y)--(0,\y) node[left]{\y};}
+  \draw (0,0)--(12.2,0);
+  % groups: exposure at x=0.3.., age at 4.3.., season at 8.3.. ; bars: Keyword, Category, TF-IDF+LR, Cascade
+  \foreach \x/\v/\c in {0.4/.67/gray!45, 0.7/.55/gray!65, 1.0/.56/blue!35, 1.3/.85/blue!70,
+                        4.4/.19/gray!45, 4.7/.09/gray!65, 5.0/.41/blue!35, 5.3/.39/blue!70,
+                        8.4/.22/gray!45, 8.7/.19/gray!65, 9.0/.47/blue!35, 9.3/.51/blue!70}
+    {\fill[\c] (\x,0) rectangle ++(\w,\v);}
+  \node at (1.0,-0.1) {Exposure}; \node at (5.0,-0.1) {Age group}; \node at (9.0,-0.1) {Seasonality};
+  \fill[gray!45] (10.3,0.92) rectangle ++(0.2,0.06); \node[right] at (10.5,0.95) {Keyword};
+  \fill[gray!65] (10.3,0.82) rectangle ++(0.2,0.06); \node[right] at (10.5,0.85) {Category default};
+  \fill[blue!35] (10.3,0.72) rectangle ++(0.2,0.06); \node[right] at (10.5,0.75) {TF-IDF+LR};
+  \fill[blue!70] (10.3,0.62) rectangle ++(0.2,0.06); \node[right] at (10.5,0.65) {Cascade};
+\end{tikzpicture}\\[-2pt]
+{\footnotesize Figure 2: Macro-F1 of each label source (5-fold CV on curated seeds; values from the table above).}
+\end{center}
 
 \textbf{Q2 Relevant-category filter on the family-friendliness models (F1 vs.\ seeds).}\par
 \vspace{-3pt}
@@ -149,7 +177,25 @@ Services & 9 & 95 & 686 & community center, library, camp\\
 \end{tabularx}}\par
 (A POI can belong to several groups; 17\% do.) \emph{Observations.} (a) The \emph{age} filter is nearly uninformative: 95\% of Seattle POIs are \emph{mixed age}; only 157 are \emph{youth}, 44 \emph{children} and 13 \emph{preschool}, so selecting a young age group returns very few places. (b) 95\% are year-round (23 summer-only, 2 winter-only in Seattle), so the season filter mainly serves outdoor pools and beaches. (c) The wheelchair flag exists for 74\% of Seattle POIs (3{,}463/4{,}655) but for none outside Seattle, where Google \texttt{MISC} attributes were not processed. (d) Restaurants and cafes are 73\% of Seattle POIs, so a ``family places'' view needs the category-group filter to be useful.
 
-\textbf{Q7 Weather rules and app.} Our formulas match NWS chart values within 0.9$^\circ$F for heat index (5 points) and 0.4$^\circ$F for wind chill (5 points). All 7 rule scenarios behave as intended (e.g., 92$^\circ$F/60\% RH $\to$ HI 105 $\to$ indoor; 88$^\circ$F/20\% RH $\to$ HI 85 $\to$ no; 22$^\circ$F with 20\,mph wind $\to$ WC 7 $\to$ indoor; 30$^\circ$F calm $\to$ no). Indoor places are 73\% of the Seattle catalogue; the default top-10 by rating is 60\% indoor, whereas under an ``unsafe'' weather state it is 100\% indoor. Response times (in-process, warm): 79\,ms and 1.7\,MB for Seattle, 555\,ms and 10.9\,MB for WA-wide.
+\textbf{Q7 Weather rules and app.} \emph{Formulas.} Our implementation matches ten NWS chart points within 0.9$^\circ$F for heat index (max.\ error, five points; e.g., 90$^\circ$F/70\% RH: chart 105, ours 105.9) and 0.4$^\circ$F for wind chill (five points; e.g., 20$^\circ$F with 10\,mph wind: chart 9, ours 8.9). \emph{Rules.} All seven scenarios give the intended decision:
+\par\vspace{-3pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}L r r c@{}}
+\toprule
+Scenario & Heat index & Wind chill & Indoor recommended\\
+\midrule
+Clear, mild & 65 & 65 & no\\
+Rain likely (probability $\ge 50\%$) & 50 & 47 & yes\\
+Forecast text mentions showers only & 55 & 55 & yes\\
+Hot and humid & 105 & 92 & yes (HI $\ge 90$)\\
+Hot but dry & 85 & 88 & no\\
+Bitter wind & 22 & 7 & yes (WC $\le 20$)\\
+Cold but calm & 30 & 30 & no\\
+\bottomrule
+\end{tabularx}}\par
+\emph{Ranking and speed.} Indoor places are 73\% of the Seattle catalogue; the default top-10 by rating is 60\% indoor, whereas under an ``unsafe'' weather state it is 100\% indoor. Response times (in-process, warm): 79\,ms and 1.7\,MB for Seattle, 555\,ms and 10.9\,MB for WA-wide; the WA-wide payload is the main performance cost, so the default scope is Seattle.
+
+\textbf{Threats to validity.} (i) \emph{Circularity:} seeds and category rules both derive from lists and Google categories, so Q1--Q2 reward agreement with those heuristics. (ii) \emph{Imbalance:} we therefore report macro-F1 and per-class F1. (iii) \emph{Coverage:} gold seeds are mostly Seattle parks and playgrounds, so restaurants, shops and non-Seattle areas are unvalidated. (iv) \emph{Data age and timing:} reviews end in 2021, and latency is a single in-process laptop run. The numbers show the pipeline behaves sensibly, not true family-friendliness accuracy.
 
 % =====================================================================
 \section{Conclusions and Discussion}
@@ -157,11 +203,14 @@ Services & 9 & 95 & 686 & community center, library, camp\\
 
 \textbf{Limitations.} (1) Age-group labels are weak (macro-F1 $\approx$ .4): preschool and children classes have $\le$ 23 seeds, and 78\% of POIs inherit a coarse category default. (2) Gold data are small (about 250 seeds, mostly Seattle playgrounds) and partly circular with category rules, so reported F1 is optimistic outside that domain; we ran no independent human audit or user study. (3) Only the wheelchair flag has data, and only inside Seattle; stroller, transit and parking filters are placeholders. (4) Reviews end in 2021, some venues (Woodland Park Zoo) are absent, and a handful of restaurants that serve alcohol remain. (5) Compared with our proposal we did \emph{not} implement multi-age itinerary optimization, Sentence-BERT features, Snorkel/PU calibration or the 7-day best-day view; routing is shown per selection, not optimized.
 
+\textbf{Lessons learned and responsible use.} Filtering for relevance changed results more than any model choice, and inspecting well-known venues exposed the adult-filter bug that aggregate metrics did not. The labels are probabilistic guesses derived from public data, so the interface shows rules and reasons rather than guarantees: it is a planning aid, not a safety system, and parents should confirm opening hours, accessibility and conditions with the venue. The Maps key stays in a git-ignored server-side file and should be restricted in the cloud console.
+
 \textbf{Future work.} Collect 100+ preschool/children labels (play-equipment ages, school lists) and a human-audited sample; replace category defaults with learned review-text features; add an alcohol-service flag and transit/parking data; compute a best-day view from the 7-day forecast; and run a within-subjects usability study against Google Maps plus a weather app. The labelled catalogue and the code are released for reuse.
 
 \textbf{Effort distribution.} All team members have contributed a similar amount of effort.
 
 % =====================================================================
+\clearpage
 \small
 \renewcommand{\refname}{References}
 \begin{thebibliography}{20}
