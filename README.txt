@@ -5,7 +5,7 @@ DESCRIPTION
 -----------
 KidTrip Seattle turns the public Google Local dataset (121K Washington businesses,
 16.5M reviews), Seattle open data and a few curated kid lists into a labelled catalogue
-of 32,250 family-relevant places (4,655 in Seattle). Each place has an exposure
+of 32,082 family-relevant places (4,639 in Seattle). Each place has an exposure
 (indoor / outdoor / mixed), age group, seasonality, accessibility flag and one of nine
 category groups (Restaurant, Cafe & sweets, Nature, Physical activity, Recreation,
 Sightseeing, Shopping, Tours & rentals, Services). Adult-only venues are removed.

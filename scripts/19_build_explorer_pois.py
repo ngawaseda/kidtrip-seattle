@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -199,6 +200,55 @@ def load_family_scores() -> pd.DataFrame:
     return df
 
 
+DUP_LISTING_METERS = 60.0
+
+
+def _norm_name(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", str(name or "").lower())
+
+
+def _meters(a: dict, b: dict) -> float:
+    r = 6371000.0
+    p1, p2 = math.radians(a["lat"]), math.radians(b["lat"])
+    dphi = p2 - p1
+    dlmb = math.radians(b["lon"] - a["lon"])
+    h = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlmb / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+def dedupe_rows(rows: list[dict]) -> tuple[list[dict], int, int]:
+    """Drop repeated records so each place is listed once.
+
+    1. The business dump repeats some records verbatim: keep one row per gmap_id.
+    2. Google sometimes has two listings (different gmap_id) for one place: same name within
+       DUP_LISTING_METERS. Keep the listing with the most reviews (ties: lowest gmap_id).
+    Order of the remaining rows is unchanged.
+    """
+    best: dict[str, dict] = {}
+    for r in rows:
+        cur = best.get(r["gmap_id"])
+        if cur is None or r["num_of_reviews"] > cur["num_of_reviews"]:
+            best[r["gmap_id"]] = r
+    unique = [r for r in rows if best[r["gmap_id"]] is r]
+    n_dup_id = len(rows) - len(unique)
+
+    by_name: dict[str, list[dict]] = {}
+    for r in unique:
+        by_name.setdefault(_norm_name(r["name"]), []).append(r)
+    drop: set[str] = set()
+    for same in by_name.values():
+        if len(same) < 2:
+            continue
+        kept: list[dict] = []
+        for r in sorted(same, key=lambda x: (-x["num_of_reviews"], x["gmap_id"])):
+            if any(_meters(r, k) <= DUP_LISTING_METERS for k in kept):
+                drop.add(r["gmap_id"])
+            else:
+                kept.append(r)
+    out = [r for r in unique if r["gmap_id"] not in drop]
+    return out, n_dup_id, len(drop)
+
+
 def main() -> None:
     print("loading predictions …")
     pred = pd.read_parquet(ML / "poi_label_predictions.parquet")
@@ -275,6 +325,9 @@ def main() -> None:
             "num_of_reviews": int(r.num_of_reviews) if r.num_of_reviews is not None and not pd.isna(r.num_of_reviews) else 0,
         })
 
+    rows, n_dup_id, n_dup_listing = dedupe_rows(rows)
+    print(f"removed {n_dup_id} repeated gmap_id rows and {n_dup_listing} duplicate listings")
+
     out_df = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -318,6 +371,8 @@ def main() -> None:
         "n_excluded_not_relevant_category": n_not_relevant,
         "n_relevant_categories": len(relevant),
         "n_skipped_no_coords": n_nocoord,
+        "n_removed_repeated_gmap_id": n_dup_id,
+        "n_removed_duplicate_listings": n_dup_listing,
     }
     (OUT / "build_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))

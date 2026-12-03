@@ -136,23 +136,23 @@
     }
   ],
   "A3_ranking": {
-    "n_pois": 4655,
+    "n_pois": 4639,
     "indoor_share_all": 0.732,
-    "indoor_share_top10_default": 0.6,
+    "indoor_share_top10_default": 0.4,
     "indoor_share_top10_unsafe_weather": 1.0
   },
   "A4_api": {
     "seattle": {
-      "first_ms": 93.6,
-      "warm_median_ms": 76.9,
-      "payload_mb": 1.65,
-      "n": 4655
+      "first_ms": 97.3,
+      "warm_median_ms": 76.2,
+      "payload_mb": 1.64,
+      "n": 4639
     },
     "wa": {
-      "first_ms": 625.2,
-      "warm_median_ms": 559.4,
-      "payload_mb": 10.86,
-      "n": 32250
+      "first_ms": 646.8,
+      "warm_median_ms": 569.4,
+      "payload_mb": 10.81,
+      "n": 32082
     }
   }
 }

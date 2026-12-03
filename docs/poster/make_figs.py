@@ -51,7 +51,7 @@ s = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' width='{W}'
      f"<rect width='{W}' height='{H}' fill='white'/>",
      f"<text x='{W/2}' y='44' text-anchor='middle' {FONT} font-size='34' font-weight='700'>Weather rules move indoor places up</text>",
      f"<text x='{W/2}' y='84' text-anchor='middle' {FONT} font-size='26' fill='#444'>Share of indoor places in the top 10 (Seattle)</text>"]
-bars = [("Rating only", 0.60, "#7e8b95"), ("Rain / heat / cold", 1.00, "#1b6ca8")]
+bars = [("Rating only", 0.40, "#7e8b95"), ("Rain / heat / cold", 1.00, "#1b6ca8")]
 bx, by, bh, bwid = 90, 130, 330, 220
 for i, (name, v, col) in enumerate(bars):
     x = bx + 90 + i * (bwid + 90)

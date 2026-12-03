@@ -44,7 +44,7 @@ Today they juggle a map app, kid-activity lists and a weather app.
 **Goal:** a trustworthy list of kid-suitable places that **changes with today's weather**, never lists bars, and plans the route.
 
 ### B. Our approach
-**Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): 2,733 places.
+**Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): about 2,700 places, and 168 duplicate listings.
 
 **Step 2. Label every place** with a cascade (first available source wins):
 1. curated kid lists (gold seeds) ->
@@ -58,7 +58,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 
 **Why it works.** Lists are too small, categories cover everyone: lists teach the rules, rules label the rest. Filtering first makes every filter useful. Simple weather rules can be explained and checked.
 
-**What is new.** (1) A catalogue of **32,250 family places with age, indoor/outdoor and season labels** built only from public data. (2) **Pediatric weather rules** drive the ranking and explain themselves. (3) Place, weather and route in **one** interface; each place card shows live Google details, with an offline fallback.
+**What is new.** (1) A catalogue of **32,082 family places with age, indoor/outdoor and season labels** built only from public data. (2) **Pediatric weather rules** drive the ranking and explain themselves. (3) Place, weather and route in **one** interface; each place card shows live Google details, with an offline fallback.
 
 *Figure: pipeline diagram (Sources -> relevance filter -> adult filter -> label cascade -> catalogue -> explorer). Redraw Fig. 1 of the report, large.*
 *Figure: screenshot of the explorer with a place card open (capture in a full-size window).*
@@ -68,7 +68,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 |---|---|
 | **Google Local (Washington)** | downloaded (UCSD Google Local 2021): **121,304 places**, 27 MB metadata (gz) and **16.5 M reviews**, 1.3 GB (gz) |
 | **Time span** | static snapshot; reviews 2010-2021 |
-| **After our filters** | 34,882 relevant places -> **32,250 family places** (4,655 in Seattle) |
+| **After our filters** | 34,882 relevant places -> **32,082 family places** (4,639 in Seattle) |
 | **Gold labels** | about 250 places from curated lists, **collected** from 6 sites (seattleattractions, ParentMap, Visit Seattle...) plus Seattle Parks play-equipment ages |
 | **Adult negatives** | 874 venues from city/state 21+ licence **downloads** |
 | **Weather** | National Weather Service hourly forecast, live API (free) |
@@ -85,7 +85,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 - **Indoor/outdoor: macro-F1 .85** with our cascade (text model alone .56; keywords .67; majority guess .32).
 - **Season: .51**, age group: **.39** (best single model .41). Age is hard: few preschool examples (13) and text says little about age.
 - **Landmarks: 15 of 16** in the catalogue, with sensible labels (e.g. Pacific Science Center: indoor; Gas Works Park: outdoor).
-- **Weather: heat index within 0.9 F, wind chill within 0.4 F** of the NWS charts; all 7 scenarios gave the intended decision. In bad weather the top 10 are **100% indoor** (60% when ranking by rating only).
+- **Weather: heat index within 0.9 F, wind chill within 0.4 F** of the NWS charts; all 7 scenarios gave the intended decision. In bad weather the top 10 are **100% indoor** (40% when ranking by rating only).
 - Fast: **79 ms** for Seattle, 555 ms for all of Washington.
 - Adult filter: a first version removed the Space Needle by mistake; fixing it restored **1,392 family places**.
 - Review text: helps only indoor/outdoor (.56 -> .60), so only that model uses it.
