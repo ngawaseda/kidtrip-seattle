@@ -30,10 +30,24 @@
         "accuracy": 0.933,
         "macro_f1": 0.562
       },
-      "combined_pipeline": {
+      "tfidf_logreg_cv_reviews": {
         "n": 254,
         "accuracy": 0.961,
-        "macro_f1": 0.847
+        "macro_f1": 0.601
+      },
+      "n_seeds_with_reviews": 123,
+      "combined_pipeline": {
+        "n": 254,
+        "accuracy": 0.98,
+        "macro_f1": 0.85,
+        "uses_review_model": true,
+        "uses_review_keywords": true
+      },
+      "review_keyword_signal": {
+        "seeds_with_reviews": 123,
+        "fired": 42,
+        "accuracy_when_fired": 0.952,
+        "majority_accuracy_on_fired": 0.952
       }
     },
     "age_group": {
@@ -67,10 +81,24 @@
         "accuracy": 0.676,
         "macro_f1": 0.407
       },
+      "tfidf_logreg_cv_reviews": {
+        "n": 262,
+        "accuracy": 0.66,
+        "macro_f1": 0.382
+      },
+      "n_seeds_with_reviews": 118,
       "combined_pipeline": {
         "n": 262,
         "accuracy": 0.664,
-        "macro_f1": 0.394
+        "macro_f1": 0.394,
+        "uses_review_model": false,
+        "uses_review_keywords": false
+      },
+      "review_keyword_signal": {
+        "seeds_with_reviews": 118,
+        "fired": 3,
+        "accuracy_when_fired": 0.0,
+        "majority_accuracy_on_fired": 1.0
       }
     },
     "seasonality": {
@@ -104,19 +132,34 @@
         "accuracy": 0.942,
         "macro_f1": 0.466
       },
+      "tfidf_logreg_cv_reviews": {
+        "n": 226,
+        "accuracy": 0.938,
+        "macro_f1": 0.466
+      },
+      "n_seeds_with_reviews": 119,
       "combined_pipeline": {
         "n": 226,
         "accuracy": 0.934,
-        "macro_f1": 0.51
+        "macro_f1": 0.51,
+        "uses_review_model": false,
+        "uses_review_keywords": false
+      },
+      "review_keyword_signal": {
+        "seeds_with_reviews": 119,
+        "fired": 16,
+        "accuracy_when_fired": 0.5,
+        "majority_accuracy_on_fired": 0.812
       }
     }
   },
   "L2_provenance": {
     "exposure": {
       "category_default": 0.778,
-      "model": 0.218,
+      "model": 0.217,
       "seed": 0.003,
-      "keyword_rule": 0.0
+      "review_keyword": 0.001,
+      "keyword_rule": 0.001
     },
     "age_group": {
       "category_default": 0.778,
@@ -138,7 +181,7 @@
       "found": true,
       "exposure": "mixed",
       "age_group": "youth",
-      "seasonality": "seasonal_other",
+      "seasonality": "yearround",
       "groups": [
         "Recreation"
       ]
@@ -264,9 +307,9 @@
     {
       "name": "Seattle Center",
       "found": true,
-      "exposure": "outdoor",
+      "exposure": "mixed",
       "age_group": "mixed_age",
-      "seasonality": "seasonal_other",
+      "seasonality": "yearround",
       "groups": [
         "Recreation"
       ]
@@ -276,7 +319,7 @@
       "found": true,
       "exposure": "mixed",
       "age_group": "youth",
-      "seasonality": "seasonal_other",
+      "seasonality": "yearround",
       "groups": [
         "Sightseeing",
         "Shopping"

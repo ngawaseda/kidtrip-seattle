@@ -3,9 +3,12 @@ import {
   APIProvider,
   Map,
   Marker,
+  useApiIsLoaded,
   useMap,
   useMapsLibrary,
 } from "@vis.gl/react-google-maps";
+import { PlaceCard } from "./PlaceCard";
+import { poiMeta } from "../lib/format";
 import type { LocState } from "../lib/useUserLocation";
 import type { Poi, TransportMode } from "../types";
 
@@ -29,6 +32,15 @@ interface Props {
   /** Called with the new order of selected gmap_ids. */
   onReorder: (ids: string[]) => void;
   onRemove: (id: string) => void;
+  /** Places shown as browse markers (the results list). */
+  browsePois: Poi[];
+  /** The one place whose card is open (null = no card). */
+  activePoi: Poi | null;
+  onOpen: (id: string) => void;
+  onCloseCard: () => void;
+  onToggleRoute: (id: string) => void;
+  routeFull: boolean;
+  distances: Map<string, number>;
 }
 
 export interface RouteStep {
@@ -151,6 +163,85 @@ function DirectionsLayer({
   }, [map, routesLib, pois, mode, origin?.lat, origin?.lng, ready]);
 
   return null;
+}
+
+
+// Space the open card covers (kept in sync with .place-card in index.css).
+const CARD_W = 316;
+const CARD_PORTRAIT_SHARE = 0.62;
+const NARROW_MAP = 560; // below this width the card is a bottom sheet (see @container in index.css)
+
+/** Centres the open place in the part of the map the card does not cover. */
+function PanToActive({ poi }: { poi: Poi | null }) {
+  const map = useMap();
+  const id = poi?.gmap_id;
+  useEffect(() => {
+    if (!map || !poi || !window.google?.maps) return;
+    if ((map.getZoom() ?? 0) < 15) map.setZoom(15);
+    const target = new google.maps.LatLng(poi.lat, poi.lon);
+    // The map resizes when the card opens (.has-card); wait a frame so its size is final.
+    const t = setTimeout(() => {
+      const el = map.getDiv();
+      const W = el.clientWidth;
+      const H = el.clientHeight;
+      const proj = map.getProjection();
+      if (!proj || !W || !H) {
+        map.panTo(target);
+        return;
+      }
+      const free = W < NARROW_MAP
+        ? { x: W / 2, y: (H * (1 - CARD_PORTRAIT_SHARE)) / 2 }
+        : { x: CARD_W + (W - CARD_W) / 2, y: H / 2 };
+      const scale = 2 ** (map.getZoom() ?? 15);
+      const wp = proj.fromLatLngToPoint(target)!;
+      const centre = proj.fromPointToLatLng(
+        new google.maps.Point(wp.x - (free.x - W / 2) / scale, wp.y - (free.y - H / 2) / scale),
+      );
+      if (centre) map.panTo(centre);
+    }, 60);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, id]);
+  return null;
+}
+
+function BrowseMarkers({
+  pois,
+  hideIds,
+  activeId,
+  onOpen,
+}: {
+  pois: Poi[];
+  hideIds: Set<string>;
+  activeId: string | null;
+  onOpen: (id: string) => void;
+}) {
+  const loaded = useApiIsLoaded();
+  if (!loaded || !window.google?.maps) return null;
+  const icon = (active: boolean): google.maps.Symbol => ({
+    path: google.maps.SymbolPath.CIRCLE,
+    scale: active ? 11 : 6,
+    fillColor: active ? "#e07a5f" : "#3d8b74",
+    fillOpacity: 1,
+    strokeColor: "#ffffff",
+    strokeWeight: active ? 3 : 1.5,
+  });
+  return (
+    <>
+      {pois
+        .filter((p) => !hideIds.has(p.gmap_id))
+        .map((p) => (
+          <Marker
+            key={p.gmap_id}
+            position={{ lat: p.lat, lng: p.lon }}
+            title={p.name}
+            icon={icon(p.gmap_id === activeId)}
+            zIndex={p.gmap_id === activeId ? 1000 : 1}
+            onClick={() => onOpen(p.gmap_id)}
+          />
+        ))}
+    </>
+  );
 }
 
 function FitSelected({ pois, origin }: { pois: Poi[]; origin: Origin | null }) {
@@ -370,6 +461,13 @@ export function MapPanel({
   onLocate: locate,
   onReorder,
   onRemove,
+  browsePois,
+  activePoi,
+  onOpen,
+  onCloseCard,
+  onToggleRoute,
+  routeFull,
+  distances,
 }: Props) {
   const [route, setRoute] = useState<RouteResult>(IDLE);
 
@@ -390,6 +488,16 @@ export function MapPanel({
     return pts.length < 2 ? null : `https://www.google.com/maps/dir/${pts.join("/")}`;
   }, [selectedPois, origin]);
 
+  const selectedIds = useMemo(() => new Set(selectedPois.map((p) => p.gmap_id)), [selectedPois]);
+  // The open place keeps its marker even when a filter change drops it from the results list.
+  const browseWithActive = useMemo(
+    () =>
+      activePoi && !browsePois.some((p) => p.gmap_id === activePoi.gmap_id)
+        ? [...browsePois, activePoi]
+        : browsePois,
+    [browsePois, activePoi],
+  );
+
   if (!apiKey) {
     return (
       <section className="panel map-panel">
@@ -404,15 +512,23 @@ export function MapPanel({
   return (
     <>
       <section className="panel map-panel">
-        <div className="map-canvas">
+        <div className={`map-canvas${activePoi ? " has-card" : ""}`}>
           <APIProvider apiKey={apiKey}>
             <Map defaultCenter={SEATTLE_CENTER} defaultZoom={12} gestureHandling="greedy">
+              <BrowseMarkers
+                pois={browseWithActive}
+                hideIds={selectedIds}
+                activeId={activePoi?.gmap_id ?? null}
+                onOpen={onOpen}
+              />
               {selectedPois.map((p, i) => (
                 <Marker
                   key={p.gmap_id}
                   position={{ lat: p.lat, lng: p.lon }}
                   title={`${i + 1}. ${p.name}`}
                   label={String(i + 1)}
+                  zIndex={p.gmap_id === activePoi?.gmap_id ? 1000 : 500}
+                  onClick={() => onOpen(p.gmap_id)}
                 />
               ))}
               {origin && window.google?.maps && (
@@ -430,6 +546,7 @@ export function MapPanel({
                 />
               )}
               <FitSelected pois={selectedPois} origin={origin} />
+              <PanToActive poi={activePoi} />
               <DirectionsLayer
                 pois={selectedPois}
                 mode={transport}
@@ -438,6 +555,21 @@ export function MapPanel({
                 onResult={setRoute}
               />
             </Map>
+            {activePoi && (
+              <PlaceCard
+                key={activePoi.gmap_id}
+                poi={activePoi}
+                meta={poiMeta(activePoi, distances.get(activePoi.gmap_id))}
+                routeIndex={
+                  selectedIds.has(activePoi.gmap_id)
+                    ? selectedPois.findIndex((p) => p.gmap_id === activePoi.gmap_id) + 1
+                    : null
+                }
+                routeFull={routeFull}
+                onToggleRoute={() => onToggleRoute(activePoi.gmap_id)}
+                onClose={onCloseCard}
+              />
+            )}
           </APIProvider>
         </div>
       </section>

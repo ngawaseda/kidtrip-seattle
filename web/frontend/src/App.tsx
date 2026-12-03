@@ -35,6 +35,7 @@ export default function App() {
   const [weatherError, setWeatherError] = useState<string | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(true);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [transport, setTransport] = useState<TransportMode>("WALKING");
   const { loc, request: locate } = useUserLocation();
   const here = loc.status === "ok" ? { lat: loc.lat, lng: loc.lng } : null;
@@ -57,6 +58,7 @@ export default function App() {
       .then((data) => {
         setPois(data);
         setSelected(new Set());
+        setActiveId(null);
       })
       .catch((e: Error) => setPoiError(e.message))
       .finally(() => setLoadingPois(false));
@@ -137,6 +139,25 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [panelOpen]);
 
+  const activePoi = useMemo(
+    () => (activeId ? (pois.find((p) => p.gmap_id === activeId) ?? null) : null),
+    [activeId, pois],
+  );
+
+  // One card at a time; opened from a list row or a map marker.
+  const openPoi = (id: string) => {
+    setActiveId(id);
+    setPanelOpen(false);
+    // Stacked (portrait) layout: bring the map into view; desktop: keep the row visible.
+    requestAnimationFrame(() => {
+      if (window.matchMedia("(orientation: portrait), (max-width: 640px)").matches) {
+        document.querySelector(".col-right")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        document.getElementById(`poi-${id}`)?.scrollIntoView({ block: "nearest" });
+      }
+    });
+  };
+
   const reorderSelected = (ids: string[]) => setSelected(new Set(ids));
 
   const toggle = (id: string) => {
@@ -184,6 +205,8 @@ export default function App() {
               selected={selected}
               weather={weather}
               distances={distances}
+              activeId={activeId}
+              onOpen={openPoi}
               onToggle={toggle}
               maxSelected={MAX_SELECTED}
               onSelectVisible={() =>
@@ -204,6 +227,13 @@ export default function App() {
             onLocate={locate}
             onReorder={reorderSelected}
             onRemove={toggle}
+            browsePois={visible}
+            activePoi={activePoi}
+            onOpen={openPoi}
+            onCloseCard={() => setActiveId(null)}
+            onToggleRoute={toggle}
+            routeFull={selected.size >= MAX_SELECTED}
+            distances={distances}
           />
         </div>
       </div>

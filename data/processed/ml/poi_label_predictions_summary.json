@@ -2,12 +2,12 @@
   "n": 34983,
   "scope": "all",
   "category_filter": "relevant_categories",
-  "seconds": 2.6,
+  "seconds": 13.9,
   "label_counts": {
     "exposure": {
-      "indoor": 21643,
+      "indoor": 21624,
       "outdoor": 12170,
-      "mixed": 1170
+      "mixed": 1189
     },
     "age_group": {
       "mixed_age": 33403,
@@ -25,9 +25,10 @@
   "origin_counts": {
     "exposure": {
       "category_default": 27226,
-      "model": 7643,
+      "model": 7591,
       "seed": 107,
-      "keyword_rule": 7
+      "review_keyword": 32,
+      "keyword_rule": 27
     },
     "age_group": {
       "category_default": 27205,
@@ -46,9 +47,9 @@
     "seattle": {
       "n": 5375,
       "exposure": {
-        "indoor": 4077,
-        "outdoor": 1183,
-        "mixed": 115
+        "indoor": 4082,
+        "outdoor": 1175,
+        "mixed": 118
       },
       "age_group": {
         "mixed_age": 5152,
@@ -66,9 +67,9 @@
     "outside": {
       "n": 29608,
       "exposure": {
-        "outdoor": 10987,
-        "indoor": 17566,
-        "mixed": 1055
+        "outdoor": 10995,
+        "indoor": 17542,
+        "mixed": 1071
       },
       "age_group": {
         "mixed_age": 28251,

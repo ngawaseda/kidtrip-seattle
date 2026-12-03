@@ -1,5 +1,6 @@
 import type { Poi, WeatherPayload } from "../types";
 import { outdoorDimmed } from "../lib/recommend";
+import { poiMeta } from "../lib/format";
 
 interface Props {
   pois: Poi[];
@@ -9,6 +10,9 @@ interface Props {
   weather: WeatherPayload | null;
   /** Miles from the user's location, by gmap_id (empty when location is unknown). */
   distances: Map<string, number>;
+  /** gmap_id of the place whose card is open on the map. */
+  activeId: string | null;
+  onOpen: (id: string) => void;
   onToggle: (id: string) => void;
   onSelectVisible: () => void;
   onClear: () => void;
@@ -21,6 +25,8 @@ export function PoiList({
   maxSelected,
   weather,
   distances,
+  activeId,
+  onOpen,
   onToggle,
   onSelectVisible,
   onClear,
@@ -50,25 +56,31 @@ export function PoiList({
         {pois.map((p) => {
           const dim = outdoorDimmed(p, weather);
           return (
-            <li key={p.gmap_id} className={dim ? "dim" : undefined} title={dim ? weather?.reasons?.join("; ") : undefined}>
-              <label className="poi-row">
+            <li
+              key={p.gmap_id}
+              id={`poi-${p.gmap_id}`}
+              className={[dim ? "dim" : "", activeId === p.gmap_id ? "active" : ""].filter(Boolean).join(" ") || undefined}
+              title={dim ? weather?.reasons?.join("; ") : undefined}
+            >
+              <div className="poi-row">
                 <input
                   type="checkbox"
+                  aria-label={`Add ${p.name} to route`}
                   checked={selected.has(p.gmap_id)}
                   disabled={full && !selected.has(p.gmap_id)}
-                  title={full && !selected.has(p.gmap_id) ? `Max ${maxSelected} places` : undefined}
+                  title={full && !selected.has(p.gmap_id) ? `Max ${maxSelected} places` : "Add to route"}
                   onChange={() => onToggle(p.gmap_id)}
                 />
-                <span className="poi-main">
+                <button
+                  type="button"
+                  className="poi-main"
+                  aria-pressed={activeId === p.gmap_id}
+                  onClick={() => onOpen(p.gmap_id)}
+                >
                   <strong>{p.name}</strong>
-                  <span className="meta">
-                    {p.exposure} · {p.age_group} · {p.seasonality}
-                    {p.theme ? ` · ${p.theme}` : ""}
-                    {p.avg_rating != null ? ` · ★ ${p.avg_rating.toFixed(1)}` : ""}
-                    {distances.has(p.gmap_id) ? ` · ${distances.get(p.gmap_id)!.toFixed(1)} mi` : ""}
-                  </span>
-                </span>
-              </label>
+                  <span className="meta">{poiMeta(p, distances.get(p.gmap_id))}</span>
+                </button>
+              </div>
             </li>
           );
         })}

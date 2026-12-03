@@ -1,6 +1,12 @@
 {
   "trainer": "18_classify_all_pois.py",
   "relevant_only": true,
+  "review_features": "available",
+  "task_features": {
+    "exposure": "name_category_reviews",
+    "age_group": "name_category",
+    "seasonality": "name_category"
+  },
   "tasks": [
     "age_group",
     "exposure",

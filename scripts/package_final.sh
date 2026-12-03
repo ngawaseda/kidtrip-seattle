@@ -37,7 +37,7 @@ rsync -a --exclude '__pycache__' --exclude node_modules web/ "$C/web/"
 
 # data needed by the demo and by the scripts that run on shipped data
 mkdir -p "$C/data/processed/explorer" "$C/data/processed/ml" "$C/data/raw/opendata"
-cp data/processed/explorer/{pois_seattle.json,pois_wa.json,category_groups.tsv,relevant_categories.tsv} "$C/data/processed/explorer/"
+cp data/processed/explorer/{pois_seattle.json,pois_wa.json,place_details.json.gz,category_groups.tsv,relevant_categories.tsv} "$C/data/processed/explorer/"
 mkdir -p "$C/data/processed/relevant"
 rsync -a data/processed/relevant/ "$C/data/processed/relevant/"   # pre-filtered businesses + seeds (script 23)
 rsync -a --exclude 'wa_run*.log' --exclude 'predictions.csv' --exclude 'business_features.parquet' \

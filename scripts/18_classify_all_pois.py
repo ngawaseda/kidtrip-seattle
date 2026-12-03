@@ -3,13 +3,17 @@
 Priority per label (highest first):
   1. curated seed override (list / Age Design)
   2. category → default table (when non-empty)
-  3. TF-IDF + LogisticRegression model (trained on seeds)
-  4. keyword rules (fallback; seasonality always gets a value)
+  3. TF-IDF + LogisticRegression model (trained on seeds); its text is name + categories
+     + a short digest of the POI's reviews (data/processed/relevant/review_text.parquet,
+     built by scripts/24_build_review_text.py; disable with --no-reviews)
+  4. keyword rules on the name/categories, then on review keywords (fallback; seasonality
+     always gets a value)
 
 Usage:
   python scripts/18_classify_all_pois.py
   python scripts/18_classify_all_pois.py --scope seattle
   python scripts/18_classify_all_pois.py --retrain
+  python scripts/18_classify_all_pois.py --no-reviews     # name + category text only (ablation)
 
 Outputs under data/processed/ml/:
   poi_label_predictions.parquet
@@ -48,6 +52,7 @@ from label_rules import (  # noqa: E402
     age_bands_from_text,
     age_label_from_bands,
     exposure_from_text,
+    review_signals,
     seasonality_from_text,
 )
 
@@ -71,6 +76,32 @@ SEED_FILES = [
 # loading a mixture.
 MODEL_TRAINER = "18_classify_all_pois.py"
 MANIFEST = MODELS / "manifest.json"
+
+REVIEW_TEXT = ROOT / "data" / "processed" / "relevant" / "review_text.parquet"
+REVIEW_CHARS = 1500  # review characters appended to the model text
+FEATURES_NAME_CAT = "name_category"
+FEATURES_WITH_REVIEWS = "name_category_reviews"
+
+# A task's TF-IDF model uses review text only if that raises seed-CV macro-F1 by at least this
+# much over name + categories (checked on the same folds when training).
+MIN_REVIEW_GAIN = 0.03
+# Tasks whose keyword fallback may use review text. On the seeds that have reviews the review
+# keywords were right for exposure (95%, 42 hits) but not for age (0/3) or seasonality (50%, 16 hits),
+# so only exposure is enabled by default (override with --review-keywords).
+DEFAULT_REVIEW_KEYWORD_TASKS = ("exposure",)
+
+
+def load_review_text() -> dict[str, str]:
+    """gmap_id -> review digest ({} when the digest has not been built)."""
+    if not REVIEW_TEXT.exists():
+        return {}
+    df = pd.read_parquet(REVIEW_TEXT, columns=["gmap_id", "review_text"])
+    return dict(zip(df["gmap_id"], df["review_text"]))
+
+
+def model_text(base: str, review: str | None) -> str:
+    """Text fed to the TF-IDF models: name/categories plus (optionally) review text."""
+    return f"{base} {review[:REVIEW_CHARS]}".strip() if review else base
 
 
 def load_category_rules() -> list[dict]:
@@ -174,7 +205,7 @@ def train_model(texts: list[str], labels: list[str], task: str) -> tuple[Pipelin
     return pipe, meta
 
 
-def models_are_current(paths: dict[str, Path], category_filter: bool) -> bool:
+def models_are_current(paths: dict[str, Path], category_filter: bool, review_flag: str) -> bool:
     """True only if every model exists AND was written by this script for the same data universe."""
     if not all(p.exists() for p in paths.values()) or not MANIFEST.exists():
         return False
@@ -182,21 +213,39 @@ def models_are_current(paths: dict[str, Path], category_filter: bool) -> bool:
         m = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return False
-    return m.get("trainer") == MODEL_TRAINER and m.get("relevant_only") == category_filter
+    return (
+        m.get("trainer") == MODEL_TRAINER
+        and m.get("relevant_only") == category_filter
+        and m.get("review_features", "none") == review_flag
+    )
 
 
-def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipeline]:
+def read_task_features() -> dict[str, str]:
+    try:
+        return json.loads(MANIFEST.read_text(encoding="utf-8")).get("task_features", {})
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def ensure_models(
+    retrain: bool, category_filter: bool = True, reviews: dict[str, str] | None = None
+) -> tuple[dict[str, Pipeline], dict[str, str]]:
+    """Return (models, feature set per task).
+
+    reviews: gmap_id -> review digest; None/empty trains on name + category text only.
+    """
+    review_flag = "available" if reviews else "none"
     MODELS.mkdir(parents=True, exist_ok=True)
     paths = {
         "exposure": MODELS / "exposure.joblib",
         "age_group": MODELS / "age_group.joblib",
         "seasonality": MODELS / "seasonality.joblib",
     }
-    need = retrain or not models_are_current(paths, category_filter)
+    need = retrain or not models_are_current(paths, category_filter, review_flag)
     metrics_path = OUT / "all_poi_model_metrics.json"
     if not need:
         print("loading existing models …")
-        return {k: joblib.load(p) for k, p in paths.items()}
+        return {k: joblib.load(p) for k, p in paths.items()}, read_task_features()
 
     if not retrain:
         print("models missing or not produced by this script / data universe → retraining")
@@ -212,13 +261,18 @@ def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipe
                 r = json.loads(line)
                 gl_index[r["gmap_id"]] = poi_text(r.get("name") or "", r.get("category") or [])
 
-    texts_base = []
+    texts_nc, texts_rev = [], []
     for _, row in seeds.iterrows():
         name = str(row.get("poi_name") or "")
         blurb = str(row.get("blurb") or "")
         gid = row.get("gmap_id")
         extra = gl_index.get(gid, "") if isinstance(gid, str) else ""
-        texts_base.append(f"{name} {blurb} {extra}".strip())
+        base = f"{name} {blurb} {extra}".strip()
+        texts_nc.append(base)
+        texts_rev.append(model_text(base, (reviews or {}).get(gid) if isinstance(gid, str) else None))
+    n_with_reviews = sum(1 for a, b in zip(texts_nc, texts_rev) if a != b)
+    print(f"  seeds with review text: {n_with_reviews}/{len(seeds)}")
+    task_features: dict[str, str] = {}
 
     metrics = {}
     models = {}
@@ -229,12 +283,26 @@ def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipe
     ):
         y = seeds[col].fillna("").astype(str).str.strip() if col in seeds.columns else pd.Series([""] * len(seeds))
         mask = y.isin(allowed)
-        X = [texts_base[i] for i in np.where(mask)[0]]
+        idx = np.where(mask)[0]
         labels = y[mask].tolist()
         print(f"  {task}: {len(labels)} seeds {Counter(labels)}")
         if len(labels) < 8 or len(set(labels)) < 2:
             raise SystemExit(f"Not enough seeds to train {task}")
-        pipe, meta = train_model(X, labels, task)
+        X_nc = [texts_nc[i] for i in idx]
+        pipe, meta = train_model(X_nc, labels, task)
+        feats = FEATURES_NAME_CAT
+        if reviews:
+            # same seeds and CV folds, with review text; keep it only if it clearly helps
+            pipe_rev, meta_rev = train_model([texts_rev[i] for i in idx], labels, task)
+            f_nc, f_rev = meta.get("macro_f1"), meta_rev.get("macro_f1")
+            meta["macro_f1_name_category"] = f_nc
+            meta["macro_f1_with_reviews"] = f_rev
+            if f_nc is not None and f_rev is not None and f_rev - f_nc >= MIN_REVIEW_GAIN:
+                pipe, meta, feats = pipe_rev, {**meta_rev, **{k: meta[k] for k in ("macro_f1_name_category",)},
+                                               "macro_f1_with_reviews": f_rev}, FEATURES_WITH_REVIEWS
+            print(f"    macro-F1 name+category={f_nc} with reviews={f_rev} -> using {feats}")
+        meta["features"] = feats
+        task_features[task] = feats
         joblib.dump(pipe, paths[task])
         models[task] = pipe
         metrics[task] = {k: v for k, v in meta.items() if k != "classification_report"}
@@ -244,10 +312,11 @@ def ensure_models(retrain: bool, category_filter: bool = True) -> dict[str, Pipe
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     MANIFEST.write_text(
         json.dumps({"trainer": MODEL_TRAINER, "relevant_only": category_filter,
+                    "review_features": review_flag, "task_features": task_features,
                     "tasks": sorted(models)}, indent=2),
         encoding="utf-8",
     )
-    return models
+    return models, task_features
 
 
 def iter_pois(scope: str, category_filter: bool = True):
@@ -298,6 +367,11 @@ def main() -> None:
     ap.add_argument("--scope", choices=["all", "seattle", "outside"], default="all")
     ap.add_argument("--retrain", action="store_true")
     ap.add_argument("--batch-size", type=int, default=5000)
+    ap.add_argument("--no-reviews", action="store_true",
+                    help="do not use review text (model and keyword rules see only name + categories)")
+    ap.add_argument("--review-keywords", default=",".join(DEFAULT_REVIEW_KEYWORD_TASKS),
+                    help="comma-separated tasks whose keyword fallback may use review text "
+                         "(exposure,age_group,seasonality; '' = none)")
     ap.add_argument("--all-categories", action="store_true",
                     help="use the FULL local extracts + unfiltered seeds instead of the pre-filtered "
                          "data/processed/relevant/ dataset (built by scripts/23_build_relevant_dataset.py)")
@@ -305,7 +379,13 @@ def main() -> None:
     cat_filter = not a.all_categories
 
     t0 = time.time()
-    models = ensure_models(a.retrain, cat_filter)
+    reviews = {} if a.no_reviews else load_review_text()
+    if not a.no_reviews and not reviews:
+        print("note: no review digest found (run scripts/24_build_review_text.py); using name + categories only")
+    print(f"review text for {len(reviews):,} POIs")
+    models, task_features = ensure_models(a.retrain, cat_filter, reviews)
+    kw_tasks = {t for t in a.review_keywords.split(",") if t}
+    print(f"model features per task: {task_features}; review keywords for: {sorted(kw_tasks)}")
     rules = load_category_rules()
     overrides = load_seed_overrides(relevant=cat_filter)
     print(f"seed overrides: {len(overrides)}")
@@ -313,6 +393,8 @@ def main() -> None:
     # First pass: collect rows + texts for batch predict
     records = []
     texts = []
+    model_texts = []  # name + categories + reviews
+    rev_sig = []
     print(f"loading POIs scope={a.scope} …")
     for r in iter_pois(a.scope, cat_filter):
         name = r.get("name") or ""
@@ -325,8 +407,13 @@ def main() -> None:
             "region": r["_region"],
             "avg_rating": r.get("avg_rating"),
             "num_of_reviews": r.get("num_of_reviews"),
+            "has_review_text": r["gmap_id"] in reviews,
         })
         texts.append(text)
+        rev = reviews.get(r["gmap_id"])
+        model_texts.append(model_text(text, rev))
+        sigs = review_signals(rev) if rev else {}
+        rev_sig.append({t: v for t, v in sigs.items() if t in kw_tasks})
     print(f"pois: {len(records)} ({time.time() - t0:.1f}s)")
 
     # Batch model predictions + probabilities
@@ -335,8 +422,9 @@ def main() -> None:
     for task, pipe in models.items():
         print(f"predicting {task} …")
         classes = list(pipe.named_steps["clf"].classes_)
-        for i in range(0, len(texts), a.batch_size):
-            batch = texts[i : i + a.batch_size]
+        src = model_texts if task_features.get(task) == FEATURES_WITH_REVIEWS else texts
+        for i in range(0, len(src), a.batch_size):
+            batch = src[i : i + a.batch_size]
             pred = pipe.predict(batch)
             if hasattr(pipe, "predict_proba"):
                 proba = pipe.predict_proba(batch)
@@ -366,8 +454,12 @@ def main() -> None:
         ov = overrides.get(gid, {})
         cat_rule = match_category_rule(cats, rules) or {}
 
-        exp_kw = exposure_from_text(text)
-        age_kw = age_label_from_bands(age_bands_from_text(text))
+        sig = rev_sig[i]
+        exp_name_kw = exposure_from_text(text)
+        age_name_kw = age_label_from_bands(age_bands_from_text(text))
+        # review keywords only fill in where the name/categories say nothing
+        exp_kw = exp_name_kw or sig.get("exposure")
+        age_kw = age_name_kw or sig.get("age_group")
         # Strong summer cues before generic seasonality keyword
         low = text.lower()
         if any(k in low for k in (
@@ -376,6 +468,13 @@ def main() -> None:
             sea_kw = "summer"
         else:
             sea_kw = seasonality_from_text(text)
+            if sea_kw == "seasonal_other":  # name gives no cue
+                sea_kw = sig.get("seasonality") or sea_kw
+        from_rev = {
+            "exposure": exp_name_kw is None and sig.get("exposure") is not None,
+            "age_group": age_name_kw is None and sig.get("age_group") is not None,
+            "seasonality": sea_kw == sig.get("seasonality") and seasonality_from_text(text) == "seasonal_other",
+        }
 
         exposure, exp_origin, exp_conf = decide_label(
             "exposure",
@@ -401,6 +500,14 @@ def main() -> None:
             probas["seasonality"][i],
             sea_kw,
         )
+
+        # label which keyword fallbacks came from reviews rather than the name/categories
+        if exp_origin == "keyword_rule" and from_rev["exposure"]:
+            exp_origin = "review_keyword"
+        if age_origin == "keyword_rule" and from_rev["age_group"]:
+            age_origin = "review_keyword"
+        if sea_origin == "keyword_rule" and from_rev["seasonality"]:
+            sea_origin = "review_keyword"
 
         row = {
             **rec,

@@ -1,6 +1,7 @@
 """FastAPI backend for the KidTrip Seattle POI explorer."""
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
@@ -11,7 +12,7 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPLORER = ROOT / "data" / "processed" / "explorer"
@@ -133,6 +134,31 @@ def config():
 def pois(scope: str = Query("seattle", pattern="^(seattle|wa)$")):
     data = load_pois(scope)
     return {"scope": scope, "n": len(data), "pois": data}
+
+
+_details: dict | None = None
+
+
+def load_details() -> dict:
+    """Offline place-card data (scripts/25_build_place_details.py), loaded on first use."""
+    global _details
+    if _details is None:
+        path = EXPLORER / "place_details.json.gz"
+        if not path.exists():
+            _details = {}
+        else:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                _details = json.load(f)
+    return _details
+
+
+@app.get("/api/place/{gmap_id}")
+def place(gmap_id: str):
+    """Fallback details (address, hours, review snippets, reviewer photos) for the place card."""
+    d = load_details().get(gmap_id)
+    if d is None:
+        raise HTTPException(404, "No offline details for this place")
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=3600"})
 
 
 def to_fahrenheit(value, unit):

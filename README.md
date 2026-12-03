@@ -73,6 +73,14 @@ dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read it directly �
 re-filters. Re-run `23` only if `relevant_categories.tsv` or the full extracts change (the full
 extracts stay local). Pass `--all-categories` to `08` / `18` to use the full local extracts instead.
 
+**Review text as ML features.** `scripts/24_build_review_text.py` streams the raw review dump once (~40 s)
+and stores up to five 300-character reviews per relevant POI in `data/processed/relevant/review_text.parquet`
+(~14 MB, committed, 34,222 of 34,882 POIs). `18_classify_all_pois.py` appends this digest to the model text
+for a task only if seed-CV macro-F1 improves by ≥ 0.03 (currently **exposure** only: .56 → .60; age and
+seasonality stay on name + categories), and uses review keywords (`label_rules.review_signals`) as a fallback
+for exposure. Use `--no-reviews` for the name + category baseline and `--review-keywords` to change which
+tasks may use review keywords. Labels that came from review keywords have origin `review_keyword`.
+
 **Models.** `18_classify_all_pois.py` owns `ml/models/{exposure,age_group,seasonality}.joblib` (+
 `manifest.json`; a mismatching manifest forces a retrain). `14_train_label_classifiers.py` writes its
 CV-experiment models to `ml/models/label_seed/`, so the two never overwrite each other. Before/after metrics:
@@ -149,6 +157,8 @@ python scripts/11_scrape_seed_list_pages.py
 python scripts/12_ingest_play_equipment_ages.py
 python scripts/13_build_category_defaults.py
 python scripts/23_build_relevant_dataset.py   # filter once -> data/processed/relevant/
+python scripts/24_build_review_text.py        # review digest per POI (needs the raw review dump)
+python scripts/25_build_place_details.py      # offline place-card data for the explorer (needs the raw review dump)
 python scripts/14_train_label_classifiers.py
 python scripts/15_assign_seasonality.py
 python scripts/16_accessibility_from_misc.py

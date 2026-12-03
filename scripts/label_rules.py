@@ -104,3 +104,58 @@ def accessibility_flags(text: str) -> list[str]:
     if "parking" in t:
         flags.append("parking_available")
     return flags
+
+
+# ---------------------------------------------------------------------------
+# Keyword signals from REVIEW text (script 24 digest).  Reviews are long and noisy
+# ("sat inside", "outside seating"), so a label is returned only when there are at least
+# MIN_HITS matches and one class clearly dominates; otherwise None (= no evidence).
+# ---------------------------------------------------------------------------
+MIN_HITS = 2
+
+_R_INDOOR = re.compile(r"\b(indoors?|air[- ]conditioned|heated|rainy days?|rain or shine|inside play)\b")
+_R_OUTDOOR = re.compile(r"\b(outdoors?|outside|trails?|hik(?:e|ing)|picnic|beach|views?|fresh air|sunny)\b")
+
+_R_PRE = re.compile(r"\b(toddlers?|babies|baby|infants?|preschool(?:ers?)?|little ones|[1-4][- ]year[- ]olds?)\b")
+_R_CHILD = re.compile(r"\b(elementary|school[- ]age|kindergart\w*|[5-9][- ]year[- ]olds?|1[0-2][- ]year[- ]olds?)\b")
+_R_YOUTH = re.compile(r"\b(teens?|teenagers?|tweens?|1[3-9][- ]year[- ]olds?|high school|middle school)\b")
+
+_R_SUMMER = re.compile(r"\b(summer|splash|sprinklers?|swim(?:ming)?|lifeguards?|wading|sunscreen|hot days?)\b")
+_R_WINTER = re.compile(r"\b(snow|ski(?:ing)?|sled(?:ding)?|snowshoe(?:ing)?|winter)\b")
+_R_YEAR = re.compile(r"\b(year[- ]round|all year|rainy days?|indoors?)\b")
+
+
+def review_signals(text: str) -> dict[str, str | None]:
+    """Exposure / age_group / seasonality suggested by review keywords (None = not enough evidence)."""
+    t = (text or "").lower()
+    out: dict[str, str | None] = {"exposure": None, "age_group": None, "seasonality": None}
+    if not t:
+        return out
+
+    i, o = len(_R_INDOOR.findall(t)), len(_R_OUTDOOR.findall(t))
+    if i + o >= MIN_HITS:
+        if i >= 2 * o:
+            out["exposure"] = "indoor"
+        elif o >= 2 * i:
+            out["exposure"] = "outdoor"
+        else:
+            out["exposure"] = "mixed"
+
+    bands = {
+        "preschoolers": len(_R_PRE.findall(t)),
+        "children": len(_R_CHILD.findall(t)),
+        "youth": len(_R_YOUTH.findall(t)),
+    }
+    total = sum(bands.values())
+    if total >= MIN_HITS:
+        band, n = max(bands.items(), key=lambda kv: kv[1])
+        out["age_group"] = band if n / total >= 0.6 else "mixed_age"
+
+    s, w, y = len(_R_SUMMER.findall(t)), len(_R_WINTER.findall(t)), len(_R_YEAR.findall(t))
+    if s >= MIN_HITS and s >= 2 * w and s > y:
+        out["seasonality"] = "summer"
+    elif w >= MIN_HITS and w >= 2 * s and w > y:
+        out["seasonality"] = "winter"
+    elif y >= 1 and s < MIN_HITS and w < MIN_HITS:
+        out["seasonality"] = "yearround"
+    return out

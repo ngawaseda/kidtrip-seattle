@@ -4,7 +4,9 @@ Experiments (all run on the relevant-category universe):
 
   L1  Label-source comparison on curated seeds (gold = list / Age-Design seeds):
         majority baseline | keyword rules | category defaults | TF-IDF+LogReg (5-fold CV)
-        | combined pipeline (category default -> model -> keyword, as in script 18)
+        | the same model with review text added | combined pipeline (category default ->
+        model -> keyword, using the review features/keywords exactly as script 18 selected them)
+        + review-keyword signals scored on the seeds that have reviews
   L2  Label provenance: share of explorer POIs labelled by seed / category default / model / rule
   L3  Landmark sanity check: labels for well-known Seattle venues
   L4  Adult-leakage audit: explorer POIs whose name/category looks adult-only
@@ -30,7 +32,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 ML = ROOT / "data" / "processed" / "ml"
 EXP = ROOT / "data" / "processed" / "explorer"
 
-from label_rules import age_bands_from_text, age_label_from_bands, exposure_from_text, seasonality_from_text  # noqa: E402
+from label_rules import (  # noqa: E402
+    age_bands_from_text,
+    age_label_from_bands,
+    exposure_from_text,
+    review_signals,
+    seasonality_from_text,
+)
 from relevant_filter import BUSINESS_NAMES, business_path  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("classify_all", ROOT / "scripts" / "18_classify_all_pois.py")
@@ -67,15 +75,19 @@ def build_seed_table() -> pd.DataFrame:
             for line in f:
                 r = json.loads(line)
                 meta[r["gmap_id"]] = (r.get("name") or "", r.get("category") or [])
-    texts, cats = [], []
+    reviews = c18.load_review_text()
+    texts, cats, revs = [], [], []
     for _, row in seeds.iterrows():
         gid = row.get("gmap_id")
         name, cl = meta.get(gid, ("", [])) if isinstance(gid, str) else ("", [])
         base = f"{row.get('poi_name') or ''} {row.get('blurb') or ''} {c18.poi_text(name, cl)}"
         texts.append(base.strip())
         cats.append(cl)
+        revs.append(reviews.get(gid, "") if isinstance(gid, str) else "")
     seeds["text"] = texts
     seeds["cats"] = cats
+    seeds["review"] = revs
+    seeds["text_rev"] = [c18.model_text(t, r) for t, r in zip(texts, revs)]
     return seeds
 
 
@@ -98,6 +110,8 @@ def score(y_true, y_pred, labels) -> dict:
 
 def exp_L1(seeds: pd.DataFrame) -> dict:
     rules = c18.load_category_rules()
+    task_features = c18.read_task_features()
+    kw_tasks = set(c18.DEFAULT_REVIEW_KEYWORD_TASKS)
     out = {}
     for task, labels in TASKS.items():
         y = seeds[task].fillna("").astype(str).str.strip() if task in seeds.columns else pd.Series([""] * len(seeds))
@@ -106,6 +120,8 @@ def exp_L1(seeds: pd.DataFrame) -> dict:
         Y = y[mask].tolist()
         X = [seeds["text"].iloc[i] for i in idx]
         C = [seeds["cats"].iloc[i] for i in idx]
+        X_rev = [seeds["text_rev"].iloc[i] for i in idx]
+        R = [seeds["review"].iloc[i] for i in idx]
         res: dict = {"n_seeds": len(Y), "label_counts": dict(Counter(Y))}
 
         maj = Counter(Y).most_common(1)[0][0]
@@ -140,16 +156,42 @@ def exp_L1(seeds: pd.DataFrame) -> dict:
                 ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=12000)),
                 ("clf", LogisticRegression(max_iter=2000, class_weight="balanced")),
             ])
-            proba = cross_val_predict(pipe, X, Y, cv=cv, method="predict_proba")
             classes = sorted(counts)
+            proba = cross_val_predict(pipe, X, Y, cv=cv, method="predict_proba")
             mp = [classes[i] for i in proba.argmax(axis=1)]
-            mc = proba.max(axis=1)
             res["tfidf_logreg_cv"] = score(Y, mp, labels)
+            proba_r = cross_val_predict(pipe, X_rev, Y, cv=cv, method="predict_proba")
+            mp_r = [classes[i] for i in proba_r.argmax(axis=1)]
+            res["tfidf_logreg_cv_reviews"] = score(Y, mp_r, labels)
+            res["n_seeds_with_reviews"] = int(sum(bool(r) for r in R))
+
+            # combined cascade as run by script 18: per-task feature set + review keyword fallback
+            use_rev = task_features.get(task) == c18.FEATURES_WITH_REVIEWS
+            P, M = (proba_r, mp_r) if use_rev else (proba, mp)
+            kw_final = []
+            for i in range(len(Y)):
+                k = kw[i]
+                if task in kw_tasks and (k is None or (task == "seasonality" and k == "seasonal_other")):
+                    k = review_signals(R[i]).get(task) or k
+                kw_final.append(k)
             comb = [
-                c18.decide_label(task, None, catp[i], mp[i], float(mc[i]), kw[i])[0]
+                c18.decide_label(task, None, catp[i], M[i], float(P[i].max()), kw_final[i])[0]
                 for i in range(len(Y))
             ]
             res["combined_pipeline"] = score(Y, comb, labels)
+            res["combined_pipeline"]["uses_review_model"] = use_rev
+            res["combined_pipeline"]["uses_review_keywords"] = task in kw_tasks
+
+        # review-keyword signal alone, on the seeds that have review text
+        has = [i for i, r in enumerate(R) if r]
+        sig = [review_signals(R[i]).get(task) for i in has]
+        fired = [(Y[i], s) for i, s in zip(has, sig) if s is not None]
+        res["review_keyword_signal"] = {
+            "seeds_with_reviews": len(has),
+            "fired": len(fired),
+            "accuracy_when_fired": round(float(np.mean([y_ == s for y_, s in fired])), 3) if fired else None,
+            "majority_accuracy_on_fired": round(float(np.mean([y_ == Counter(y for y, _ in fired).most_common(1)[0][0] for y_, _ in fired])), 3) if fired else None,
+        }
         out[task] = res
     return out
 
@@ -216,10 +258,18 @@ def main() -> None:
         L.append(f"### {task} (n={r['n_seeds']}, {r['label_counts']})\n")
         L.append("| method | accuracy | macro-F1 | coverage |")
         L.append("|---|---:|---:|---:|")
-        for k in ("majority", "keyword_rule", "category_default", "tfidf_logreg_cv", "combined_pipeline"):
+        for k in ("majority", "keyword_rule", "category_default", "tfidf_logreg_cv",
+                  "tfidf_logreg_cv_reviews", "combined_pipeline"):
             if k in r:
                 m = r[k]
                 L.append(f"| {k} | {m['accuracy']} | {m['macro_f1']} | {m.get('coverage', '')} |")
+        if "review_keyword_signal" in r:
+            s = r["review_keyword_signal"]
+            L.append(
+                f"Review keywords alone: fired on {s['fired']} of {s['seeds_with_reviews']} seeds with reviews; "
+                f"accuracy when fired {s['accuracy_when_fired']} (always predicting the majority of those: "
+                f"{s['majority_accuracy_on_fired']}).\n"
+            )
         L.append("")
     L.append("## L2 provenance (share of classified POIs)\n")
     L.append("```\n" + json.dumps(res["L2_provenance"], indent=1) + "\n```\n")

@@ -22,3 +22,10 @@ export async function fetchWeather(lat?: number, lon?: number): Promise<WeatherP
   if (!r.ok) throw new Error("Failed to load weather");
   return r.json();
 }
+
+export async function fetchPlace(gmapId: string): Promise<import("./types").DatasetPlace | null> {
+  const r = await fetch(`/api/place/${encodeURIComponent(gmapId)}`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("Failed to load place details");
+  return r.json();
+}

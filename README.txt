@@ -57,6 +57,8 @@ Rebuild the catalogue from the raw Google Local dump (multi-GB download; see REA
   bash scripts/01_download_google_local.sh
   python scripts/02_extract_seattle.py && python scripts/06_split_wa_seattle_distance.py
   python scripts/23_build_relevant_dataset.py     # keep relevant categories once
+  python scripts/24_build_review_text.py          # review-text digest used by the label models
+  python scripts/25_build_place_details.py        # offline place-card data (hours, reviews, photos)
   # then scripts/08 ... 20 and finally scripts/19 (order listed in README.md)
 
 DEMO VIDEO
