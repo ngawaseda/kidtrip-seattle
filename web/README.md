@@ -6,7 +6,7 @@ Local-first family POI explorer: filters (Seattle / WA-wide, theme, age, seasona
 
 - Python 3.11+ with project `.venv`
 - Node.js 20+ (for Vite/React)
-- Google Maps API key with **Maps JavaScript API** + **Directions API** enabled
+- Google Maps API key with **Maps JavaScript API** + **Routes API** enabled (the legacy Directions API is not available to new projects)
 
 ## Secrets
 

@@ -82,7 +82,7 @@ CV-experiment models to `ml/models/label_seed/`, so the two never overwrite each
 
 Defined in [`docs/labels.md`](docs/labels.md): activity themes, **age group**
 (`preschoolers` / `children` / `youth` / `mixed_age`), **exposure** (`indoor` / `outdoor` /
-`mixed`), **seasonality** (`summer` / `winter` / `yearround` / `seasonal_other`),
+`mixed`), **seasonality** (`summer` / `winter` / `yearround`; ambiguous `seasonal_other` is shown as year-round),
 **accessibility** flags, and `adult_only`.
 
 Seed-set cross-validation macro-F1 for the all-POI classifiers: exposure 0.56, age 0.41,

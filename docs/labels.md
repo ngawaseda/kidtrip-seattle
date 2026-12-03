@@ -55,6 +55,8 @@ Aggregate bands at the play-area / `gmap_id` level; if ≥2 bands → `mixed_age
 | yearround | usable year-round (museums, libraries, indoor play, …) |
 | seasonal_other | ambiguous / unclear seasonal cue — do not force summer/winter/yearround |
 
+The classifiers still emit `seasonal_other`, but the explorer build (`scripts/19_build_explorer_pois.py`) maps it to `yearround`, so the app only shows summer / winter / yearround.
+
 `rainy` is an **exposure** cue, not a seasonality class.
 
 ## 5. Accessibility (`label_type = accessibility`)

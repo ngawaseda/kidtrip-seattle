@@ -266,7 +266,8 @@ def main() -> None:
             "groups": groups,
             "theme": theme,
             "age_group": r.age_group,
-            "seasonality": r.seasonality,
+            # ambiguous seasonal cues are treated as open year-round in the explorer
+            "seasonality": "yearround" if r.seasonality == "seasonal_other" else r.seasonality,
             "exposure": r.exposure,
             "accessibility": access.get(gid, []),
             "region": r.region,

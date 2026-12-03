@@ -212,7 +212,7 @@ def spa_root():
             503,
             "Frontend not built. Run: cd web/frontend && npm install && npm run build",
         )
-    return FileResponse(index)
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/{full_path:path}")
@@ -229,7 +229,7 @@ def spa(full_path: str):
         return FileResponse(candidate)
     index = DIST / "index.html"
     if index.exists():
-        return FileResponse(index)
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
     raise HTTPException(
         503,
         "Frontend not built. Run: cd web/frontend && npm install && npm run build",

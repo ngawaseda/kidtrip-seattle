@@ -2,7 +2,7 @@ export type Scope = "seattle" | "wa";
 
 export type Exposure = "indoor" | "outdoor" | "mixed";
 export type AgeGroup = "preschoolers" | "children" | "youth" | "mixed_age";
-export type Seasonality = "summer" | "winter" | "yearround" | "seasonal_other";
+export type Seasonality = "summer" | "winter" | "yearround";
 export type TransportMode = "WALKING" | "DRIVING" | "TRANSIT" | "BICYCLING";
 
 export interface Poi {
@@ -43,8 +43,18 @@ export interface WeatherPayload {
   }>;
 }
 
+export type SortBy =
+  | "weather"
+  | "name"
+  | "name_desc"
+  | "rating"
+  | "distance"
+  | "indoor"
+  | "outdoor";
+
 export interface Filters {
   scope: Scope;
+  sortBy: SortBy;
   groups: string[];
   themes: string[];
   ageGroups: string[];

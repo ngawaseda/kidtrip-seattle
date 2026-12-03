@@ -31,7 +31,7 @@ Requirements: Python 3.11+. (Node.js 20+ only if you want to rebuild the fronten
   # pip install -r requirements.txt                      # only for re-running the pipeline
   cp .env.example .env
   # edit .env and set GOOGLE_MAPS_API_KEY=<your key>
-  #   (Maps JavaScript API + Directions API enabled). Without a key everything works
+  #   (Maps JavaScript API + Routes API enabled). Without a key everything works
   #   except the map. Never commit .env.
 
 EXECUTION

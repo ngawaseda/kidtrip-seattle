@@ -7,6 +7,8 @@ interface Props {
   selected: Set<string>;
   maxSelected: number;
   weather: WeatherPayload | null;
+  /** Miles from the user's location, by gmap_id (empty when location is unknown). */
+  distances: Map<string, number>;
   onToggle: (id: string) => void;
   onSelectVisible: () => void;
   onClear: () => void;
@@ -18,6 +20,7 @@ export function PoiList({
   selected,
   maxSelected,
   weather,
+  distances,
   onToggle,
   onSelectVisible,
   onClear,
@@ -62,6 +65,7 @@ export function PoiList({
                     {p.exposure} · {p.age_group} · {p.seasonality}
                     {p.theme ? ` · ${p.theme}` : ""}
                     {p.avg_rating != null ? ` · ★ ${p.avg_rating.toFixed(1)}` : ""}
+                    {distances.has(p.gmap_id) ? ` · ${distances.get(p.gmap_id)!.toFixed(1)} mi` : ""}
                   </span>
                 </span>
               </label>

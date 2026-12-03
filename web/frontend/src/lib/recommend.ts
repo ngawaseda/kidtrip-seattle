@@ -1,4 +1,21 @@
-import type { Filters, Poi, WeatherPayload } from "../types";
+import type { Filters, Poi, SortBy, WeatherPayload } from "../types";
+
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
+const EARTH_RADIUS_MI = 3958.8;
+
+/** Great-circle distance in miles. */
+export function distanceMiles(a: LatLng, b: LatLng): number {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_MI * Math.asin(Math.sqrt(h));
+}
 
 const EXPOSURE_RANK: Record<string, number> = {
   indoor: 0,
@@ -11,7 +28,6 @@ function seasonSoftPenalty(seasonality: string, month: number): number {
   const winter = month === 12 || month <= 2;
   const summer = month >= 6 && month <= 8;
   if (seasonality === "yearround") return 0;
-  if (seasonality === "seasonal_other") return 1;
   if (winter && seasonality === "summer") return 3;
   if (summer && seasonality === "winter") return 3;
   if (winter && seasonality === "winter") return 0;
@@ -55,6 +71,40 @@ export function sortForWeather(pois: Poi[], weather: WeatherPayload | null): Poi
     const rb = b.avg_rating ?? 0;
     return rb - ra;
   });
+}
+
+export function sortPois(
+  pois: Poi[],
+  sortBy: SortBy,
+  weather: WeatherPayload | null,
+  here: LatLng | null = null,
+): Poi[] {
+  const rating = (p: Poi) => p.avg_rating ?? 0;
+  switch (sortBy) {
+    case "rating":
+      return [...pois].sort((a, b) => rating(b) - rating(a) || a.name.localeCompare(b.name));
+    case "name":
+      return [...pois].sort((a, b) => a.name.localeCompare(b.name));
+    case "name_desc":
+      return [...pois].sort((a, b) => b.name.localeCompare(a.name));
+    case "distance": {
+      // Without a position there is nothing to measure from; keep the weather-aware order.
+      if (!here) return sortForWeather(pois, weather);
+      const d = new Map(pois.map((p) => [p.gmap_id, distanceMiles(here, { lat: p.lat, lng: p.lon })]));
+      return [...pois].sort((a, b) => d.get(a.gmap_id)! - d.get(b.gmap_id)!);
+    }
+    case "indoor":
+    case "outdoor": {
+      const dir = sortBy === "indoor" ? 1 : -1;
+      return [...pois].sort(
+        (a, b) =>
+          dir * ((EXPOSURE_RANK[a.exposure] ?? 9) - (EXPOSURE_RANK[b.exposure] ?? 9)) ||
+          rating(b) - rating(a),
+      );
+    }
+    default:
+      return sortForWeather(pois, weather);
+  }
 }
 
 export function outdoorDimmed(poi: Poi, weather: WeatherPayload | null): boolean {
