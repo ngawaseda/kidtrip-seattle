@@ -1,0 +1,734 @@
+{
+  "n_audit": 150,
+  "tasks": {
+    "exposure": {
+      "n_scored": 117,
+      "n_dropped_unknown": 33,
+      "A_category_only": {
+        "n": 117,
+        "coverage": 0.7521,
+        "accuracy_given_prediction": 0.9318,
+        "macro_f1_given_prediction": 0.738,
+        "macro_f1_abstain_as_error": 0.3985,
+        "macro_f1_bootstrap_mean": 0.6138,
+        "macro_f1_ci95": [
+          0.3175,
+          0.8599
+        ],
+        "per_class": {
+          "indoor": {
+            "precision": 0.9302325581395349,
+            "recall": 1.0,
+            "f1": 0.963855421686747,
+            "support": 80
+          },
+          "outdoor": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "mixed": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "support": 7
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "indoor",
+            "outdoor",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              80,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              6,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "B_keyword_only": {
+        "n": 117,
+        "coverage": 0.0769,
+        "accuracy_given_prediction": 0.7778,
+        "macro_f1_given_prediction": 0.5697,
+        "macro_f1_abstain_as_error": 0.1992,
+        "macro_f1_bootstrap_mean": 0.5425,
+        "macro_f1_ci95": [
+          0.2815,
+          0.6667
+        ],
+        "per_class": {
+          "indoor": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "outdoor": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "mixed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "indoor",
+            "outdoor",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "C_model_only": {
+        "n": 117,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.1282,
+        "macro_f1_given_prediction": 0.0845,
+        "macro_f1_abstain_as_error": 0.0845,
+        "macro_f1_bootstrap_mean": 0.0849,
+        "macro_f1_ci95": [
+          0.0479,
+          0.1232
+        ],
+        "per_class": {
+          "indoor": {
+            "precision": 1.0,
+            "recall": 0.03260869565217391,
+            "f1": 0.06315789473684211,
+            "support": 92
+          },
+          "outdoor": {
+            "precision": 0.10526315789473684,
+            "recall": 1.0,
+            "f1": 0.19047619047619047,
+            "support": 12
+          },
+          "mixed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 13
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "indoor",
+            "outdoor",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              3,
+              89,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              13,
+              0
+            ]
+          ]
+        }
+      },
+      "H_hybrid_cascade": {
+        "n": 117,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377,
+        "macro_f1_bootstrap_mean": 0.5352,
+        "macro_f1_ci95": [
+          0.427,
+          0.6481
+        ],
+        "per_class": {
+          "indoor": {
+            "precision": 0.9302325581395349,
+            "recall": 0.8695652173913043,
+            "f1": 0.898876404494382,
+            "support": 92
+          },
+          "outdoor": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285714,
+            "support": 12
+          },
+          "mixed": {
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "f1": 0.14285714285714285,
+            "support": 13
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "indoor",
+            "outdoor",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              80,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              6,
+              6,
+              1
+            ]
+          ]
+        }
+      },
+      "H_stored_cascade": {
+        "n": 117,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377,
+        "macro_f1_bootstrap_mean": 0.5352,
+        "macro_f1_ci95": [
+          0.427,
+          0.6481
+        ],
+        "per_class": {
+          "indoor": {
+            "precision": 0.9302325581395349,
+            "recall": 0.8695652173913043,
+            "f1": 0.898876404494382,
+            "support": 92
+          },
+          "outdoor": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285714,
+            "support": 12
+          },
+          "mixed": {
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "f1": 0.14285714285714285,
+            "support": 13
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "indoor",
+            "outdoor",
+            "mixed"
+          ],
+          "matrix": [
+            [
+              80,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              6,
+              6,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "age_group": {
+      "n_scored": 106,
+      "n_dropped_unknown": 44,
+      "A_category_only": {
+        "n": 106,
+        "coverage": 0.7925,
+        "accuracy_given_prediction": 0.4762,
+        "macro_f1_given_prediction": 0.1613,
+        "macro_f1_abstain_as_error": 0.1449,
+        "macro_f1_bootstrap_mean": 0.1609,
+        "macro_f1_ci95": [
+          0.1348,
+          0.1842
+        ],
+        "per_class": {
+          "preschoolers": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "children": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 44
+          },
+          "youth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "mixed_age": {
+            "precision": 0.47619047619047616,
+            "recall": 1.0,
+            "f1": 0.6451612903225806,
+            "support": 40
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "preschoolers",
+            "children",
+            "youth",
+            "mixed_age"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              44
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              40
+            ]
+          ]
+        }
+      },
+      "B_keyword_only": {
+        "n": 106,
+        "coverage": 0.0,
+        "accuracy_given_prediction": null,
+        "macro_f1_given_prediction": null,
+        "macro_f1_abstain_as_error": 0.0,
+        "macro_f1_bootstrap_mean": null,
+        "macro_f1_ci95": [
+          null,
+          null
+        ],
+        "per_class": {},
+        "confusion_matrix": {
+          "labels": [
+            "preschoolers",
+            "children",
+            "youth",
+            "mixed_age"
+          ],
+          "matrix": []
+        }
+      },
+      "C_model_only": {
+        "n": 106,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.4528,
+        "macro_f1_given_prediction": 0.1726,
+        "macro_f1_abstain_as_error": 0.1726,
+        "macro_f1_bootstrap_mean": 0.1713,
+        "macro_f1_ci95": [
+          0.1444,
+          0.2025
+        ],
+        "per_class": {
+          "preschoolers": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "children": {
+            "precision": 1.0,
+            "recall": 0.019230769230769232,
+            "f1": 0.03773584905660377,
+            "support": 52
+          },
+          "youth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "mixed_age": {
+            "precision": 0.5222222222222223,
+            "recall": 0.8703703703703703,
+            "f1": 0.6527777777777778,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "preschoolers",
+            "children",
+            "youth",
+            "mixed_age"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              8,
+              43
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              47
+            ]
+          ]
+        }
+      },
+      "H_hybrid_cascade": {
+        "n": 106,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783,
+        "macro_f1_bootstrap_mean": 0.177,
+        "macro_f1_ci95": [
+          0.151,
+          0.2061
+        ],
+        "per_class": {
+          "preschoolers": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "children": {
+            "precision": 1.0,
+            "recall": 0.019230769230769232,
+            "f1": 0.03773584905660377,
+            "support": 52
+          },
+          "youth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "mixed_age": {
+            "precision": 0.52,
+            "recall": 0.9629629629629629,
+            "f1": 0.6753246753246753,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "preschoolers",
+            "children",
+            "youth",
+            "mixed_age"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              3,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              52
+            ]
+          ]
+        }
+      },
+      "H_stored_cascade": {
+        "n": 106,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783,
+        "macro_f1_bootstrap_mean": 0.177,
+        "macro_f1_ci95": [
+          0.151,
+          0.2061
+        ],
+        "per_class": {
+          "preschoolers": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "children": {
+            "precision": 1.0,
+            "recall": 0.019230769230769232,
+            "f1": 0.03773584905660377,
+            "support": 52
+          },
+          "youth": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "mixed_age": {
+            "precision": 0.52,
+            "recall": 0.9629629629629629,
+            "f1": 0.6753246753246753,
+            "support": 54
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "preschoolers",
+            "children",
+            "youth",
+            "mixed_age"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              3,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              52
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "threshold_sweep": {
+    "exposure": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.7949,
+        "macro_f1_given_prediction": 0.5377,
+        "macro_f1_abstain_as_error": 0.5377
+      }
+    ],
+    "age_group": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 1.0,
+        "accuracy_given_prediction": 0.5,
+        "macro_f1_given_prediction": 0.1783,
+        "macro_f1_abstain_as_error": 0.1783
+      }
+    ]
+  },
+  "family_score_note": null,
+  "family_tier_distribution": {
+    "2": 82,
+    "3": 56,
+    "4": 12
+  },
+  "n_tier23": 138,
+  "self_agreement": {
+    "exposure": 1.0,
+    "age_single": 1.0,
+    "family_tier": 1.0,
+    "n": 30
+  }
+}

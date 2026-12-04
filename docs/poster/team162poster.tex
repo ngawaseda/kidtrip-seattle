@@ -107,7 +107,7 @@
   box/.style={fill=klgold, align=center, minimum height=32mm, text width=0.285\linewidth},
   arr/.style={-{Stealth[length=4.5mm,width=4mm]}, line width=2.2pt, kgold}]
 \node[box] (a) {\textbf{1 Sources}\\Google Local, Seattle data, lists};
-\node[box, right=of a] (b) {\textbf{2 Filters}\\relevant, adult-free};
+\node[box, right=of a] (b) {\textbf{2 Filters}\\relevant, adult rules};
 \node[box, right=of b, fill=kgold!55, text=black] (c) {\textbf{3 Family classifier}\\7 ML models};
 \node[box, below=of a, fill=kgold!20] (d) {\textbf{4 Labels}\\indoor/outdoor, age, season};
 \node[box, right=of d] (e) {\textbf{5 Weather rules}\\NWS forecast};
@@ -266,7 +266,7 @@ Linear SVM & \textbf{.996} & \textbf{.991} & \textbf{.994} & \textbf{.998} & \te
 \textcolor{knavy!55}{\rule{4mm}{3.5mm}} easy test: F1 vs.\ 7,807 seeds\\ \textcolor{kgold}{\rule{4mm}{3.5mm}} hard test: restaurants found (of 60)
 \figcap{7}{Every model looks good on the easy test; none finds more than 45\% of the hard ones.}
 \begin{bul}
-\item \textbf{Supervised models win:} F1 .993--.994, AUC .998.
+\item \textbf{Supervised models win on seeds:} F1 .993--.994, but hard recall only 40--45\%.
 \item \textbf{Lexicon} is a strong baseline without labels (F1 .990).
 \item \textbf{Easy test is partly circular:} seeds come from categories. The hard test is the honest one: \hlo{only 0--45\%} are found.
 \item \textbf{Filtering first helps} (F1, all 117K $\to$ 34K relevant): $k$-means .736 $\to$ .944, mixture .615 $\to$ .828, NMF .802 $\to$ .926, logistic .971 $\to$ .993.
@@ -293,11 +293,11 @@ Linear SVM & \textbf{.996} & \textbf{.991} & \textbf{.994} & \textbf{.998} & \te
 
 \kgap
 \kblock{Conclusions and limits}{
-\callout{What is new}{(1) \textbf{Seven family-friendliness models compared} on review text of 34K places, with a hard test the category rules cannot pass. (2) \textbf{32K family places} with age, indoor/outdoor and season labels. (3) \textbf{Pediatric weather rules} in one view with place and route.}
+\callout{What is new}{(1) \textbf{Hybrid labels} with an independent audit (category rules carry most places; ML is weak alone). (2) \textbf{Scenario ranking} beats rating/distance baselines under an author rubric. (3) \textbf{Weather-aware explorer} with 7-day plan-for-day.}
 \vspace{2mm}
 \begin{bul}
 \item \textbf{Supervised word models classify family-friendliness best;} filtering to relevant places first mattered as much as the model.
-\item \hlo{Limits:} the hard test is only 60 places; age labels are weak; reviews end in 2021; no user study yet.
+\item \hlo{Limits:} seed F1 is circular; independent audit exposure F1 .54 / age .18; age mostly \emph{mixed}; 23\% closed in a live sample; no parent study.
 \end{bul}
 \vspace{1mm}
 {\bfseries References}\\

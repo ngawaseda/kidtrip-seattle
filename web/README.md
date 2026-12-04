@@ -4,6 +4,8 @@ Local-first family POI explorer: filters (Seattle / WA-wide, theme, age, seasona
 
 Layout: sort/filters : results : map = 2 : 3 : 5. The page scrolls as one when the pointer is on the background; a card scrolls on its own when the pointer is on it. Theme: orange `#FE5D26` page, dark-green cards, mint `#90DCCA`, amber `#F5C46B`, coral `#E65747`. The result list is paged (First / Previous / Next / Last, 10, 20 or 50 per page, the choice is remembered). The weather card shows the current conditions and the NWS 7-day forecast; click a day to re-rank the list with that day's rule (`GET /api/weather` returns a `daily` list, cached for 5 minutes).
 
+Evaluation extras (repo root): `python scripts/28_sample_audit.py && python scripts/28_label_audit.py && python scripts/28_audit_eval.py`, `python scripts/29_scenario_eval.py`, `python scripts/30_closure_sample.py` write under `data/processed/ml/`.
+
 ## Prerequisites
 
 - Python 3.11+ with project `.venv`

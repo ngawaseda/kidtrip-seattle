@@ -63,6 +63,6 @@ Rebuild the catalogue from the raw Google Local dump (multi-GB download; see REA
   python scripts/26_eda.py                        # exploratory data analysis (eda.json / eda.md)
   # then scripts/08 ... 20 and finally scripts/19 (order listed in README.md)
 
-DEMO VIDEO
+DEMO
 ----------
-(optional) <add unlisted YouTube URL here>
+Interactive website is live at https://kidtrip.consen.ai/

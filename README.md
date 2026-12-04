@@ -61,7 +61,7 @@ forecast.
 | 6 | **Classify all POIs** (Seattle + Outside). Priority: seed override → category default → ML model → keyword rule | `18_classify_all_pois.py` | `ml/poi_label_predictions.{parquet,csv.gz}`, `ml/poi_label_predictions_report.md` |
 | 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining; gold dining places always kept); merge duplicate listings; cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (4,648), `explorer/pois_wa.json` (27,458 outside Seattle; 32,106 total), `explorer/category_groups.tsv` |
 | 8 | **Web app** | `web/` | – |
-| 9 | **Evaluation & EDA.** Label-source comparison on curated seeds, landmark and adult-leakage audits; weather-formula checks vs NWS charts, ranking effect, API latency; exploratory data analysis | `21_evaluate_labels.py`, `22_evaluate_app.py`, `26_eda.py` | `ml/label_eval.{json,md}`, `ml/app_eval.{json,md}`, `ml/eda.{json,md}` |
+| 9 | **Evaluation & EDA.** Independent audit, scenario benchmark, closure sample; label-source comparison; weather checks; EDA | `21_evaluate_labels.py`, `22_evaluate_app.py`, `26_eda.py`, `28_sample_audit.py`, `28_label_audit.py`, `28_audit_eval.py`, `29_scenario_eval.py`, `30_closure_sample.py` | `ml/label_eval.*`, `ml/app_eval.*`, `ml/eda.*`, `ml/audit_*`, `ml/scenario_*`, `ml/closure_sample.*` |
 
 Scripts are numbered in run order; each docstring lists its inputs and outputs.
 
@@ -286,9 +286,13 @@ Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) 
 - **Family-friendliness:** all 4.1M reviews feed the models as term counts per POI; the 60 gold kid-friendly
   restaurants are positives, and held-out recall on them is 40–45% (LR / SVC), so treat scores as a ranking aid.
 - **Weather rules:** heat-index and wind-chill formulas match NWS charts within 1 °F; unsafe weather
-  (rain, snow or storm chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list;
-  the 7-day strip applies the same rules to each forecast day.
-- **Limitations:** small gold set, no human audit or user study, accessibility data only for Seattle.
+  (precip chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list
+  (correctness check: top-10 indoor 40% → 100%). The 7-day card applies the same rules per day.
+- **Independent audit & scenarios:** scripts `28`–`30` rebuild an audit of 150 held-out Seattle POIs
+  (hybrid exposure macro-F1 ≈ .54; age ≈ .18), a 14-scenario ranking benchmark (filters/weather beat
+  rating/distance baselines under an author rubric), and a 100-POI closure sample (≈23% permanently closed live).
+- **Limitations:** seed-CV F1 is an upper bound (circular); single-author audit/rubric; age mostly `mixed_age`;
+  family score unused in ranking; no parent user study; accessibility data only for Seattle.
 
 Reproduce the numbers with `python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py` and
 `python scripts/26_eda.py`.
