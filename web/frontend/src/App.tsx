@@ -34,7 +34,9 @@ export default function App() {
   const [loadingPois, setLoadingPois] = useState(true);
   const [poiError, setPoiError] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [mapsKey, setMapsKey] = useState("");
+  const [mapsKey, setMapsKey] = useState<string | null>(null); // null = still loading
+  const [configFailed, setConfigFailed] = useState(false);
+  const [configTry, setConfigTry] = useState(0);
   const [weather, setWeather] = useState<WeatherPayload | null>(null);
   const [weatherError, setWeatherError] = useState<string | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(true);
@@ -52,11 +54,27 @@ export default function App() {
     if (loc.status === "idle" && (filters.sortBy === "distance" || selected.size > 0)) locate();
   }, [filters.sortBy, selected.size, loc.status, locate]);
 
+  // The server may still be waking up (free hosting) or the request may fail once: retry a few times
+  // before telling the user, and never confuse "could not load" with "key not set".
   useEffect(() => {
-    fetchConfig()
-      .then((c) => setMapsKey(c.googleMapsApiKey || ""))
-      .catch(() => setMapsKey(""));
-  }, []);
+    let cancelled = false;
+    setConfigFailed(false);
+    (async () => {
+      for (let i = 0; i < 4 && !cancelled; i++) {
+        try {
+          const c = await fetchConfig();
+          if (!cancelled) setMapsKey(c.googleMapsApiKey || "");
+          return;
+        } catch {
+          await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+        }
+      }
+      if (!cancelled) setConfigFailed(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [configTry]);
 
   useEffect(() => {
     setLoadingPois(true);
@@ -213,7 +231,7 @@ export default function App() {
     <div className="app">
       <header className="hero">
         <div>
-          <p className="brand">KidTrip Seattle</p>
+          <img className="brand-logo" src="/kidtrip-logo.png" alt="KidTrip Seattle" />
           <h1>Rain or shine, find the right stop for little explorers.</h1>
           <p className="lede">
             Filter kid-friendly places, pick a shortlist, route on the map, and let live
@@ -270,6 +288,8 @@ export default function App() {
         <div className="col col-right">
           <MapPanel
             apiKey={mapsKey}
+            configFailed={configFailed}
+            onRetryConfig={() => setConfigTry((n) => n + 1)}
             selectedPois={selectedPois}
             transport={transport}
             onTransportChange={setTransport}
