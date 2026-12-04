@@ -125,13 +125,19 @@ Full mapping: `data/processed/explorer/category_groups.tsv`.
 ## The web app (`web/`)
 
 - **Backend** — FastAPI (`web/app.py`): `/api/pois`, `/api/config`, `/api/weather`, `/api/health`.
-  Weather comes from the keyless **NWS** hourly forecast; heat index (Rothfusz) and wind chill are
-  computed server-side and `recommend_indoor` is raised on rain, heat index ≥ 90 °F or wind chill
-  ≤ 20 °F.
+  Weather comes from the keyless **NWS** hourly and 7-day forecasts (cached 5 minutes); heat index
+  (Rothfusz) and wind chill are computed server-side. `recommend_indoor` is raised when the chance of
+  rain, snow, storm or similar is ≥ 50%, the heat index is ≥ 90 °F or the wind chill is ≤ 20 °F. The
+  response carries today's conditions plus a `daily` list with the same rule applied to each of the next 7 days.
 - **Frontend** — Vite + React + TypeScript: scope (Seattle only / WA-wide), name search,
   multi-select dropdowns (category group, theme, age, seasonality, indoor/outdoor,
-  accessibility), checkbox shortlist, Google Map with route modes, weather strip, and
-  weather-aware ordering (indoor first when unsafe outside; soft season penalty).
+  accessibility), checkbox shortlist, and a Google Map with route modes. Three columns in a
+  2 : 3 : 5 ratio (filters : results : map). The result list is paged (First / Previous / Next / Last;
+  10, 20 or 50 per page, remembered). The weather card shows the 7-day forecast; clicking a day
+  re-ranks the list with that day's rule (indoor first when unsafe outside; soft season penalty).
+  The page scrolls as a whole when the pointer is on the background and a single card scrolls when
+  the pointer is on it. Palette: orange background `#FE5D26` with dark-green cards, mint `#90DCCA`,
+  amber `#F5C46B`, coral `#E65747`.
 - **Secrets** — `GOOGLE_MAPS_API_KEY` lives only in the git-ignored `.env`, is served to the
   browser through `/api/config`, and must be restricted (APIs + HTTP referrers) in Google Cloud.
 
@@ -248,7 +254,8 @@ Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) 
 - **Family-friendliness:** all 4.1M reviews feed the models as term counts per POI; the 60 gold kid-friendly
   restaurants are positives, and held-out recall on them is 40–45% (LR / SVC), so treat scores as a ranking aid.
 - **Weather rules:** heat-index and wind-chill formulas match NWS charts within 1 °F; unsafe weather
-  moves indoor POIs to the top of the list.
+  (rain, snow or storm chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list;
+  the 7-day strip applies the same rules to each forecast day.
 - **Limitations:** small gold set, no human audit or user study, accessibility data only for Seattle.
 
 Reproduce the numbers with `python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py` and

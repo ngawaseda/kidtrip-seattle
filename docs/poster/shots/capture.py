@@ -13,9 +13,13 @@ ROUTE = ["Pacific Science Center", "Chihuly Garden and Glass", "Seattle Aquarium
 
 def rainy(route):
     """Figure 8 only: replace the live forecast by a rainy one (rain chance 70% >= 50%) so that the
-    'prefer indoor' strip is justified by a rule. The reasons text is the one the backend writes."""
+    'prefer indoor' card is justified by a rule. The reasons text is the one the backend writes."""
     r = route.fetch()
     w = r.json()
+    if w.get("daily"):          # the 7-day card: make today's tile match the simulated forecast
+        w["daily"][0].update(high_f=48.0, precip_prob=70, short_forecast="Rain", icon="rain", wind_mph=6.0,
+                             heat_index_f=48.0, wind_chill_f=48.0, is_rainy=True, recommend_indoor=True,
+                             reasons=["Chance of rain 70% \u2265 50%"])
     w.update(temp_f=48.0, precip_prob=70, short_forecast="Rain", wind_mph=6.0, humidity=90.0,
              heat_index_f=48.0, wind_chill_f=48.0, is_rainy=True, recommend_indoor=True,
              reasons=["Chance of rain 70% \u2265 50%"])

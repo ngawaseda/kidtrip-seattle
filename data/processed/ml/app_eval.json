@@ -135,6 +135,35 @@
       "wind_chill": 30
     }
   ],
+  "A2b_daily": [
+    {
+      "date": "2026-12-04",
+      "expected_indoor": true,
+      "got_indoor": true,
+      "precip_max": 60,
+      "expected_precip_max": 60,
+      "low_f": 41,
+      "ok": true
+    },
+    {
+      "date": "2026-12-05",
+      "expected_indoor": false,
+      "got_indoor": false,
+      "precip_max": 30,
+      "expected_precip_max": 30,
+      "low_f": 38,
+      "ok": true
+    },
+    {
+      "date": "2026-12-06",
+      "expected_indoor": true,
+      "got_indoor": true,
+      "precip_max": 70,
+      "expected_precip_max": 70,
+      "low_f": null,
+      "ok": true
+    }
+  ],
   "A3_ranking": {
     "n_pois": 4648,
     "indoor_share_all": 0.732,
@@ -143,14 +172,14 @@
   },
   "A4_api": {
     "seattle": {
-      "first_ms": 105.5,
-      "warm_median_ms": 82.3,
+      "first_ms": 94.8,
+      "warm_median_ms": 75.0,
       "payload_mb": 1.64,
       "n": 4648
     },
     "wa": {
-      "first_ms": 688.2,
-      "warm_median_ms": 591.4,
+      "first_ms": 633.9,
+      "warm_median_ms": 538.9,
       "payload_mb": 10.82,
       "n": 32106
     }

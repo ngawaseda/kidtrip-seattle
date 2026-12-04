@@ -1,18 +1,18 @@
 :root {
-  --bg0: #0f1c24;
-  --bg1: #173041;
-  --bg2: #1f3d4f;
+  --bg0: #0c211f;
+  --bg1: #123530;
+  --bg2: #1d4a42;
   --foam: #e8f2ef;
-  --mist: #b7cdc6;
-  --cedar: #d4a373;
-  --pine: #3d8b74;
-  --alert: #e07a5f;
-  --card: rgba(232, 242, 239, 0.06);
+  --mist: #bfe0d8;
+  --cedar: #f5c46b;
+  --pine: #90dcca;
+  --alert: #e65747;
+  --card: #123530;
   --line: rgba(232, 242, 239, 0.14);
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   font-family: "Source Sans 3", system-ui, sans-serif;
   color: var(--foam);
-  background: var(--bg0);
+  background: #fe5d26;
   line-height: 1.45;
 }
 
@@ -23,10 +23,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, #2a5a6e 0%, transparent 55%),
-    radial-gradient(900px 500px at 90% 0%, #3d8b7444 0%, transparent 50%),
-    linear-gradient(165deg, #0f1c24, #152833 45%, #0f1c24);
+  background: #fe5d26;
 }
 
 h1,
@@ -43,10 +40,10 @@ select {
 }
 
 .app {
-  max-width: 1800px;
+  max-width: 2200px;
   margin: 0 auto;
   padding: 0.75rem 1.25rem 1rem;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -54,7 +51,7 @@ select {
 .hero {
   display: grid;
   gap: 1rem;
-  grid-template-columns: 1fr minmax(260px, 380px);
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 46rem);
   align-items: center;
   margin-bottom: 0.75rem;
   flex: none;
@@ -64,13 +61,16 @@ select {
   margin: 0;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   letter-spacing: -0.02em;
-  color: var(--cedar);
+  color: #0c211f;
 }
 
 .hero h1 {
   margin: 0;
   font-size: 1rem;
-  font-weight: 500;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
 }
 
 .lede {
@@ -82,13 +82,12 @@ select {
 
 .layout {
   /* left: sort + filters | middle: results | right: map above route */
-  flex: 1;
-  min-height: 0;
+  flex: none;
   display: grid;
-  /* column width ratio 2.5 : 3.5 : 4 */
-  grid-template-columns: minmax(0, 2.5fr) minmax(0, 3.5fr) minmax(0, 4fr);
+  /* column width ratio 2 : 3 : 5 (filters : results : map) */
+  grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr) minmax(0, 5fr);
   gap: 1rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .col {
@@ -96,11 +95,12 @@ select {
   flex-direction: column;
   gap: 1rem;
   min-width: 0;
-  min-height: 0;
+  /* Pointer on a card: that column scrolls. Pointer on the background (gutters, header): the page
+     scrolls. At the end of a column the wheel hands over to the page (default scroll chaining). */
+  max-height: calc(100vh - 1.5rem);
   overflow-y: auto;
   scrollbar-gutter: stable;
   padding-right: 4px;
-  overscroll-behavior: contain;
 }
 
 
@@ -213,7 +213,7 @@ button.small {
 }
 
 .ms-trigger.active {
-  border-color: rgba(212, 163, 115, 0.6);
+  border-color: rgba(245, 196, 107, 0.6);
 }
 
 .ms-summary {
@@ -247,7 +247,7 @@ button.small {
   left: 0;
   right: 0;
   min-width: 220px;
-  background: #14262f;
+  background: #112b27;
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: var(--shadow);
@@ -319,7 +319,8 @@ button {
   border-radius: 999px;
   padding: 0.35rem 0.75rem;
   background: var(--pine);
-  color: white;
+  color: #0e2a24;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -374,12 +375,12 @@ button.ghost {
   padding: 0.85rem 1rem;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, rgba(61, 139, 116, 0.25), rgba(15, 28, 36, 0.55));
+  background: linear-gradient(135deg, #1d4a42, #123530);
 }
 
 .weather.prefer-indoor {
-  border-color: rgba(212, 163, 115, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(212, 163, 115, 0.25);
+  border-color: rgba(245, 196, 107, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(245, 196, 107, 0.25);
 }
 
 .weather-main {
@@ -404,7 +405,7 @@ button.ghost {
 }
 
 .map-canvas {
-  height: clamp(220px, 46vh, 520px);
+  height: clamp(260px, 54vh, 760px);
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -593,7 +594,9 @@ button.ghost {
 
   .col {
     overflow: visible;
+    max-height: none;
   }
+
 
   /* left column becomes a popover sheet, closed unless .open */
   .col-left {
@@ -610,7 +613,7 @@ button.ghost {
     max-height: calc(100dvh - 7.6rem);
     overflow-y: auto;
     border-radius: 18px;
-    background: #14262f;
+    background: #112b27;
     box-shadow: var(--shadow);
     animation: sheet-in 0.15s ease-out;
   }
@@ -679,11 +682,11 @@ button.ghost {
 }
 
 .map-canvas.has-card {
-  height: clamp(420px, 64vh, 640px);
+  height: clamp(460px, 72vh, 820px);
 }
 
 .poi-ul li.active .poi-row {
-  background: rgba(212, 163, 115, 0.14);
+  background: rgba(245, 196, 107, 0.14);
   border-radius: 8px;
 }
 
@@ -721,7 +724,7 @@ button.poi-main:focus-visible {
   max-height: calc(100% - 20px);
   overflow-y: auto;
   border-radius: 14px;
-  background: #14262f;
+  background: #112b27;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
   color: var(--foam);
@@ -738,7 +741,7 @@ button.poi-main:focus-visible {
   padding: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: #14262f;
+  color: #112b27;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
@@ -746,7 +749,7 @@ button.poi-main:focus-visible {
 .pc-photo {
   position: relative;
   height: 150px;
-  background: #0b151b;
+  background: #081a17;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -764,7 +767,7 @@ button.poi-main:focus-visible {
 }
 
 .pc-skeleton {
-  background: linear-gradient(100deg, #0f1c24 30%, #1f3d4f 50%, #0f1c24 70%) 0 0 / 200% 100%;
+  background: linear-gradient(100deg, #0c211f 30%, #1d4a42 50%, #0c211f 70%) 0 0 / 200% 100%;
   animation: pc-shimmer 1.2s linear infinite;
 }
 
@@ -782,7 +785,7 @@ button.poi-main:focus-visible {
   height: 1.9rem;
   padding: 0;
   border-radius: 50%;
-  background: rgba(20, 38, 47, 0.7);
+  background: rgba(17, 43, 39, 0.7);
   color: #fff;
   font-size: 1.3rem;
   line-height: 1;
@@ -864,7 +867,7 @@ button.poi-main:focus-visible {
 }
 
 .pc-stars {
-  color: #f2b84b;
+  color: #f5c46b;
   letter-spacing: 0.06em;
 }
 
@@ -973,5 +976,233 @@ button.poi-main:focus-visible {
 @media (orientation: portrait), (max-width: 640px) {
   .map-canvas.has-card {
     height: clamp(460px, 78vh, 700px);
+  }
+}
+
+
+/* ---- Weather card with 7-day forecast ---------------------------------------------------------- */
+.wx {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem 0.55rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #1d4a42, #123530);
+}
+
+.wx.prefer-indoor {
+  border-color: rgba(245, 196, 107, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(245, 196, 107, 0.25);
+}
+
+.wx-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wx-now {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wx-now .wx-ic {
+  width: 38px;
+  height: 38px;
+}
+
+.wx-now .weather-main strong {
+  font-size: 1.3rem;
+  margin-right: 0.4rem;
+}
+
+.wx-ic {
+  flex: none;
+}
+.wx-ic.sun { color: #faeb95; }
+.wx-ic.sun .cloud { color: var(--foam); stroke: var(--foam); }
+.wx-ic.cloudy { color: #bfe0d8; }
+.wx-ic.rain { color: #90dcca; }
+.wx-ic.snow { color: #dcecf5; }
+.wx-ic.storm { color: #f5c46b; }
+
+.wx-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.wx-day {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.35rem 0.2rem 0.4rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.wx-day:hover {
+  background: rgba(232, 242, 239, 0.1);
+}
+
+.wx-day:focus-visible {
+  outline: 2px solid var(--cedar);
+  outline-offset: 1px;
+}
+
+.wx-day.sel {
+  border-color: var(--cedar);
+  background: rgba(245, 196, 107, 0.16);
+}
+
+.wx-day.indoor .wx-date {
+  color: var(--cedar);
+}
+
+.wx-dow {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.wx-date {
+  font-size: 0.7rem;
+  color: var(--mist);
+}
+
+.wx-hi {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.wx-lo {
+  font-size: 0.8rem;
+  color: var(--mist);
+}
+
+/* temperature range on a weekly scale */
+.wx-range {
+  position: relative;
+  width: 80%;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(232, 242, 239, 0.14);
+  margin: 0.1rem 0 0.2rem;
+}
+
+.wx-range i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #90dcca, #f5c46b);
+}
+
+/* rain chance: bar + number */
+.wx-rain {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  height: 1.5rem;
+}
+
+.wx-rain i {
+  display: block;
+  width: 7px;
+  max-height: 100%;
+  border-radius: 3px 3px 0 0;
+  background: #90dcca;
+}
+
+.wx-rain b {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.wx-tag {
+  margin-top: 0.15rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  color: var(--mist);
+  border: 1px solid var(--line);
+}
+
+.wx-tag.on {
+  background: var(--cedar);
+  border-color: var(--cedar);
+  color: #1b1208;
+  font-weight: 700;
+}
+
+.wx-plan {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ---- Result pager ---------------------------------------------------------------------------- */
+.pager {
+  position: sticky;
+  top: -0.9rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 -1rem 0.4rem;
+  padding: 0.5rem 1rem;
+  background: #112b27;
+  border-bottom: 1px solid var(--line);
+}
+
+.pager button {
+  min-width: 2.1rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.pager button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pager-info {
+  font-size: 0.88rem;
+  padding: 0 0.3rem;
+}
+
+.pager-size {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--mist);
+}
+
+.pager-size select {
+  width: auto;
+  padding: 0.2rem 0.4rem;
+}
+
+@media (orientation: portrait), (max-width: 640px) {
+  .wx-days {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+  .wx-day {
+    flex: 0 0 4.4rem;
   }
 }

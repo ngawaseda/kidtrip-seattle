@@ -95,6 +95,14 @@
 | bitter wind chill | True | True | True |
 | cold but calm | False | False | True |
 
+## A2b 7-day strip (day/night periods merged per date)
+
+| date | expected indoor | got | max rain chance | ok |
+|---|---|---|---|---|
+| 2026-12-04 | True | True | 60 | True |
+| 2026-12-05 | False | False | 30 | True |
+| 2026-12-06 | True | True | 70 | True |
+
 ## A3 ranking
 
 ```
@@ -111,14 +119,14 @@
 ```
 {
  "seattle": {
-  "first_ms": 105.5,
-  "warm_median_ms": 82.3,
+  "first_ms": 94.8,
+  "warm_median_ms": 75.0,
   "payload_mb": 1.64,
   "n": 4648
  },
  "wa": {
-  "first_ms": 688.2,
-  "warm_median_ms": 591.4,
+  "first_ms": 633.9,
+  "warm_median_ms": 538.9,
   "payload_mb": 10.82,
   "n": 32106
  }

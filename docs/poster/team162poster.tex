@@ -280,10 +280,11 @@ Linear SVM & \textbf{.996} & \textbf{.991} & \textbf{.994} & \textbf{.998} & \te
 \begin{bul}
 \item \textbf{Labels:} kid lists $\to$ category rules $\to$ text model $\to$ keywords (macro-F1: indoor/outdoor \hlo{.86}, age .39, season \hlo{.52}).
 \item \textbf{Weather rules} (chance of rain, snow or storm $\ge$ 50\%, heat index $\ge$ 90\,$^\circ$F, wind chill $\le$ 20\,$^\circ$F) put indoor places first: top-10 indoor \hlo{40\% $\to$ 100\%}; 77\,ms in Seattle.
+\item \textbf{7-day forecast:} click a day to plan for it; the same rules re-rank the paged list for that day.
 \end{bul}
 \vspace{1mm}
 \shottrim{430}{explorer.png}
-\figcap{8}{\textbf{Explorer with a simulated rainy forecast} (rain chance 70\% $\ge$ 50\%): the strip says \hlo{prefer indoor}, so indoor places for \emph{preschoolers} and \emph{children} come first.}
+\figcap{8}{\textbf{Explorer with a simulated rainy forecast} (rain chance 70\% $\ge$ 50\%): the 7-day card marks the day \hlo{indoor}, so indoor places for \emph{preschoolers} and \emph{children} come first.}
 \vspace{1mm}
 \begin{minipage}[t]{0.45\linewidth}\raisebox{-\height}{\shot{place_card.png}}\end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}\raisebox{-\height}{\shot{route.png}}\end{minipage}\hfill\null
