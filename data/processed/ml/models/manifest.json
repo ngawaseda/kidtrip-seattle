@@ -1,11 +1,11 @@
 {
   "trainer": "18_classify_all_pois.py",
   "relevant_only": true,
-  "review_features": "available",
+  "review_features": "bow:31601935:w1.0",
   "task_features": {
-    "exposure": "name_category_reviews",
+    "exposure": "name_category",
     "age_group": "name_category",
-    "seasonality": "name_category"
+    "seasonality": "name_category_reviews"
   },
   "tasks": [
     "age_group",

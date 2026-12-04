@@ -43,6 +43,8 @@ rsync -a data/processed/relevant/ "$C/data/processed/relevant/"   # pre-filtered
 rsync -a --exclude 'wa_run*.log' --exclude 'predictions.csv' --exclude 'business_features.parquet' \
       --exclude 'poi_label_predictions.csv.gz' data/processed/ml/ "$C/data/processed/ml/"
 rsync -a data/raw/opendata/ "$C/data/raw/opendata/"
+mkdir -p "$C/project files"
+cp "project files/kid_friendly_dining_wa.csv" "project files/kid-friendly-dining-sources.md" "$C/project files/"   # input of script 27
 
 OUTZIP="$ROOT/team${TEAM}final.zip"
 rm -f "$OUTZIP"

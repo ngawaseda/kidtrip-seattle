@@ -71,15 +71,29 @@ all dining; ~34.9k of 120.6k WA businesses) and writes the result to `data/proce
 (`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered `seed_*.csv`). Only that filtered
 dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read it directly — retraining never
 re-filters. Re-run `23` only if `relevant_categories.tsv` or the full extracts change (the full
-extracts stay local). Pass `--all-categories` to `08` / `18` to use the full local extracts instead.
+extracts stay local). Pass `--all-categories` to `18` to use the full local extracts instead.
 
-**Review text as ML features.** `scripts/24_build_review_text.py` streams the raw review dump once (~40 s)
-and stores up to five 300-character reviews per relevant POI in `data/processed/relevant/review_text.parquet`
-(~14 MB, committed, 34,222 of 34,882 POIs). `18_classify_all_pois.py` appends this digest to the model text
-for a task only if seed-CV macro-F1 improves by ≥ 0.03 (currently **exposure** only: .56 → .60; age and
-seasonality stay on name + categories), and uses review keywords (`label_rules.review_signals`) as a fallback
-for exposure. Use `--no-reviews` for the name + category baseline and `--review-keywords` to change which
-tasks may use review keywords. Labels that came from review keywords have origin `review_keyword`.
+**Review text as ML features (all reviews).** `scripts/24_build_review_text.py` streams the raw review dump
+twice (~4 min): it fits a 6,000-term unigram + bigram vocabulary, then turns **every** text review of every
+relevant POI (4.12M reviews, 34,225 of 34,885 POIs) into term counts summed per business, plus review-keyword
+hit counts (indoor/outdoor, age bands, seasons). Nothing is truncated or sampled for modeling. The output is
+`data/processed/relevant/review_bow.npz` (~32 MB), `review_vocab.json` and `review_stats.parquet`
+(committed); `scripts/review_features.py` exposes it as a TF-IDF block (`ReviewTfidf`) next to the
+name/category TF-IDF. `18_classify_all_pois.py` adds the block to a task's model only if seed-CV macro-F1
+improves by ≥ 0.03 (currently **seasonality** only: .47 → .54; exposure .56 → .56 and age .41 → .40 stay on name +
+categories) and uses the summed review keyword hits (`label_rules.review_signals_from_hits`) as a fallback
+for exposure. `08_family_friendly_models.py` clusters and classifies on the same all-review features.
+Use `--no-reviews` for the name + category baseline and `--review-keywords` to change which tasks may use
+review keywords. Labels that came from review keywords have origin `review_keyword`.
+
+**Kid-friendly dining gold labels.** `project files/kid_friendly_dining_wa.csv` (96 restaurants / cafes /
+family taprooms from ParentMap, Seattle's Child, The Infatuation, Kid Friendly Seattle, ...; sources in
+`project files/kid-friendly-dining-sources.md`) is matched to Google businesses by
+`scripts/27_match_kid_dining.py` (58 rows -> 60 businesses; `data/processed/ml/seed_kid_dining.csv`, unmatched rows in
+`seed_kid_dining_unmatched.csv`). They are **positives** for the family-friendliness models in `08` (override
+category and 21+ negatives, sample weight 10), are kept in the relevant dataset (`23`) and in the catalogue
+(`19`) even when Google lists a bar / brewery category ("kid-friendly, serves alcohol"), and `08` reports the
+held-out recall on them (`metrics.json` -> `kid_dining_holdout`).
 
 **Models.** `18_classify_all_pois.py` owns `ml/models/{exposure,age_group,seasonality}.joblib` (+
 `manifest.json`; a mismatching manifest forces a retrain). `14_train_label_classifiers.py` writes its
@@ -156,9 +170,11 @@ python scripts/10_curate_seattleattractions_labels.py
 python scripts/11_scrape_seed_list_pages.py
 python scripts/12_ingest_play_equipment_ages.py
 python scripts/13_build_category_defaults.py
+python scripts/27_match_kid_dining.py         # kid-friendly dining gold list -> Google businesses (positives)
 python scripts/23_build_relevant_dataset.py   # filter once -> data/processed/relevant/
-python scripts/24_build_review_text.py        # review digest per POI (needs the raw review dump)
+python scripts/24_build_review_text.py        # bag of words of ALL reviews per POI (needs the raw review dump)
 python scripts/25_build_place_details.py      # offline place-card data for the explorer (needs the raw review dump)
+python scripts/26_eda.py                       # exploratory data analysis -> data/processed/ml/eda.json, eda.md
 python scripts/14_train_label_classifiers.py
 python scripts/15_assign_seasonality.py
 python scripts/16_accessibility_from_misc.py

@@ -2,12 +2,12 @@
   "businesses": {
     "Seattle_WA": {
       "in": 15168,
-      "kept": 5375,
+      "kept": 5376,
       "mb": 1.26
     },
     "Outside_Seattle_WA": {
       "in": 106136,
-      "kept": 29608,
+      "kept": 29610,
       "mb": 6.95
     }
   },

@@ -36,10 +36,11 @@ from label_rules import (  # noqa: E402
     age_bands_from_text,
     age_label_from_bands,
     exposure_from_text,
-    review_signals,
+    review_signals_from_hits,
     seasonality_from_text,
 )
 from relevant_filter import BUSINESS_NAMES, business_path  # noqa: E402
+import review_features as rf  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("classify_all", ROOT / "scripts" / "18_classify_all_pois.py")
 c18 = importlib.util.module_from_spec(spec)
@@ -75,19 +76,23 @@ def build_seed_table() -> pd.DataFrame:
             for line in f:
                 r = json.loads(line)
                 meta[r["gmap_id"]] = (r.get("name") or "", r.get("category") or [])
-    reviews = c18.load_review_text()
-    texts, cats, revs = [], [], []
+    stats = rf.load_stats() if rf.available() else None
+    texts, cats, revs, gids = [], [], [], []
     for _, row in seeds.iterrows():
         gid = row.get("gmap_id")
         name, cl = meta.get(gid, ("", [])) if isinstance(gid, str) else ("", [])
         base = f"{row.get('poi_name') or ''} {row.get('blurb') or ''} {c18.poi_text(name, cl)}"
         texts.append(base.strip())
         cats.append(cl)
-        revs.append(reviews.get(gid, "") if isinstance(gid, str) else "")
+        has = stats is not None and isinstance(gid, str) and gid in stats.index
+        revs.append(
+            {k[5:]: int(stats.loc[gid][k]) for k in stats.columns if k.startswith("hits_")} if has else {}
+        )
+        gids.append(gid if isinstance(gid, str) else "")
     seeds["text"] = texts
     seeds["cats"] = cats
-    seeds["review"] = revs
-    seeds["text_rev"] = [c18.model_text(t, r) for t, r in zip(texts, revs)]
+    seeds["review"] = revs  # summed keyword hits over ALL reviews ({} = no review text)
+    seeds["gid"] = gids
     return seeds
 
 
@@ -120,14 +125,16 @@ def exp_L1(seeds: pd.DataFrame) -> dict:
         Y = y[mask].tolist()
         X = [seeds["text"].iloc[i] for i in idx]
         C = [seeds["cats"].iloc[i] for i in idx]
-        X_rev = [seeds["text_rev"].iloc[i] for i in idx]
+        G = [seeds["gid"].iloc[i] for i in idx]
+        X_text = X
+        X = c18.model_frame(X, G)
         R = [seeds["review"].iloc[i] for i in idx]
         res: dict = {"n_seeds": len(Y), "label_counts": dict(Counter(Y))}
 
         maj = Counter(Y).most_common(1)[0][0]
         res["majority"] = score(Y, [maj] * len(Y), labels)
 
-        kw = [keyword_pred(task, t) for t in X]
+        kw = [keyword_pred(task, t) for t in X_text]
         cov = [k is not None for k in kw]
         res["keyword_rule"] = score(Y, [k or "__none__" for k in kw], labels)
         res["keyword_rule"]["coverage"] = round(float(np.mean(cov)), 3)
@@ -148,22 +155,17 @@ def exp_L1(seeds: pd.DataFrame) -> dict:
         n_splits = min(5, min(counts.values()))
         if n_splits >= 2 and len(counts) >= 2:
             cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
-            from sklearn.feature_extraction.text import TfidfVectorizer
-            from sklearn.linear_model import LogisticRegression
-            from sklearn.pipeline import Pipeline
-
-            pipe = Pipeline([
-                ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=12000)),
-                ("clf", LogisticRegression(max_iter=2000, class_weight="balanced")),
-            ])
+            pipe = c18.build_pipeline(False)
+            pipe_r = c18.build_pipeline(True) if rf.available() else None
             classes = sorted(counts)
             proba = cross_val_predict(pipe, X, Y, cv=cv, method="predict_proba")
             mp = [classes[i] for i in proba.argmax(axis=1)]
             res["tfidf_logreg_cv"] = score(Y, mp, labels)
-            proba_r = cross_val_predict(pipe, X_rev, Y, cv=cv, method="predict_proba")
+            proba_r = cross_val_predict(pipe_r, X, Y, cv=cv, method="predict_proba") if pipe_r else proba
             mp_r = [classes[i] for i in proba_r.argmax(axis=1)]
             res["tfidf_logreg_cv_reviews"] = score(Y, mp_r, labels)
             res["n_seeds_with_reviews"] = int(sum(bool(r) for r in R))
+            res["review_weight"] = c18.REVIEW_WEIGHT
 
             # combined cascade as run by script 18: per-task feature set + review keyword fallback
             use_rev = task_features.get(task) == c18.FEATURES_WITH_REVIEWS
@@ -172,7 +174,7 @@ def exp_L1(seeds: pd.DataFrame) -> dict:
             for i in range(len(Y)):
                 k = kw[i]
                 if task in kw_tasks and (k is None or (task == "seasonality" and k == "seasonal_other")):
-                    k = review_signals(R[i]).get(task) or k
+                    k = review_signals_from_hits(R[i]).get(task) or k
                 kw_final.append(k)
             comb = [
                 c18.decide_label(task, None, catp[i], M[i], float(P[i].max()), kw_final[i])[0]
@@ -184,7 +186,7 @@ def exp_L1(seeds: pd.DataFrame) -> dict:
 
         # review-keyword signal alone, on the seeds that have review text
         has = [i for i, r in enumerate(R) if r]
-        sig = [review_signals(R[i]).get(task) for i in has]
+        sig = [review_signals_from_hits(R[i]).get(task) for i in has]
         fired = [(Y[i], s) for i, s in zip(has, sig) if s is not None]
         res["review_keyword_signal"] = {
             "seeds_with_reviews": len(has),

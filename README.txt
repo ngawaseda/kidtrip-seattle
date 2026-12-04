@@ -5,7 +5,7 @@ DESCRIPTION
 -----------
 KidTrip Seattle turns the public Google Local dataset (121K Washington businesses,
 16.5M reviews), Seattle open data and a few curated kid lists into a labelled catalogue
-of 32,082 family-relevant places (4,639 in Seattle). Each place has an exposure
+of 32,106 family-relevant places (4,648 in Seattle). Each place has an exposure
 (indoor / outdoor / mixed), age group, seasonality, accessibility flag and one of nine
 category groups (Restaurant, Cafe & sweets, Nature, Physical activity, Recreation,
 Sightseeing, Shopping, Tours & rentals, Services). Adult-only venues are removed.
@@ -56,9 +56,11 @@ Reproduce the evaluation (needs only the shipped data):
 Rebuild the catalogue from the raw Google Local dump (multi-GB download; see README.md):
   bash scripts/01_download_google_local.sh
   python scripts/02_extract_seattle.py && python scripts/06_split_wa_seattle_distance.py
+  python scripts/27_match_kid_dining.py           # kid-friendly dining gold list -> positives
   python scripts/23_build_relevant_dataset.py     # keep relevant categories once
-  python scripts/24_build_review_text.py          # review-text digest used by the label models
+  python scripts/24_build_review_text.py          # bag of words of ALL reviews per POI (label + family models)
   python scripts/25_build_place_details.py        # offline place-card data (hours, reviews, photos)
+  python scripts/26_eda.py                        # exploratory data analysis (eda.json / eda.md)
   # then scripts/08 ... 20 and finally scripts/19 (order listed in README.md)
 
 DEMO VIDEO

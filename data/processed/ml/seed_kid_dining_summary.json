@@ -1,0 +1,30 @@
+{
+  "list_rows": 96,
+  "list_rows_matched": 58,
+  "list_rows_unmatched": 38,
+  "positive_businesses": 60,
+  "match_methods": {
+    "unique_in_place": 21,
+    "chain_top": 2,
+    "no_name_match": 33,
+    "address": 30,
+    "branch_hint": 3,
+    "fuzzy_name": 2,
+    "no_place_match": 4,
+    "branch_not_found": 1
+  },
+  "by_region": {
+    "Seattle": 24,
+    "Greater Seattle / Puget Sound": 11,
+    "Tacoma": 8,
+    "Bellingham / Whatcom": 2,
+    "Spokane": 6,
+    "Vancouver / Clark County": 7
+  },
+  "unmatched_reasons": {
+    "no_name_match": 33,
+    "no_place_match": 4,
+    "branch_not_found": 1
+  },
+  "brewery_or_bar_listings": 23
+}

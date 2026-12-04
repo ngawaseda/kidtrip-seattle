@@ -1,8 +1,9 @@
 {
-  "n_kept": 32082,
-  "n_seattle": 4639,
-  "n_outside": 27443,
-  "n_excluded_adult": 2733,
+  "n_kept": 32106,
+  "n_seattle": 4648,
+  "n_outside": 27458,
+  "n_excluded_adult": 2712,
+  "n_kept_kid_dining_gold_despite_adult_flag": 24,
   "n_excluded_not_relevant_category": 0,
   "n_relevant_categories": 513,
   "n_skipped_no_coords": 0,

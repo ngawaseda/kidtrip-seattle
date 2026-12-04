@@ -32,22 +32,23 @@
       },
       "tfidf_logreg_cv_reviews": {
         "n": 254,
-        "accuracy": 0.961,
-        "macro_f1": 0.601
+        "accuracy": 0.929,
+        "macro_f1": 0.558
       },
       "n_seeds_with_reviews": 123,
+      "review_weight": 1.0,
       "combined_pipeline": {
         "n": 254,
-        "accuracy": 0.98,
-        "macro_f1": 0.85,
-        "uses_review_model": true,
+        "accuracy": 0.969,
+        "macro_f1": 0.859,
+        "uses_review_model": false,
         "uses_review_keywords": true
       },
       "review_keyword_signal": {
         "seeds_with_reviews": 123,
-        "fired": 42,
-        "accuracy_when_fired": 0.952,
-        "majority_accuracy_on_fired": 0.952
+        "fired": 91,
+        "accuracy_when_fired": 0.89,
+        "majority_accuracy_on_fired": 0.879
       }
     },
     "age_group": {
@@ -84,9 +85,10 @@
       "tfidf_logreg_cv_reviews": {
         "n": 262,
         "accuracy": 0.66,
-        "macro_f1": 0.382
+        "macro_f1": 0.395
       },
       "n_seeds_with_reviews": 118,
+      "review_weight": 1.0,
       "combined_pipeline": {
         "n": 262,
         "accuracy": 0.664,
@@ -96,9 +98,9 @@
       },
       "review_keyword_signal": {
         "seeds_with_reviews": 118,
-        "fired": 3,
-        "accuracy_when_fired": 0.0,
-        "majority_accuracy_on_fired": 1.0
+        "fired": 61,
+        "accuracy_when_fired": 0.164,
+        "majority_accuracy_on_fired": 0.738
       }
     },
     "seasonality": {
@@ -134,32 +136,33 @@
       },
       "tfidf_logreg_cv_reviews": {
         "n": 226,
-        "accuracy": 0.938,
-        "macro_f1": 0.466
+        "accuracy": 0.934,
+        "macro_f1": 0.54
       },
       "n_seeds_with_reviews": 119,
+      "review_weight": 1.0,
       "combined_pipeline": {
         "n": 226,
-        "accuracy": 0.934,
-        "macro_f1": 0.51,
-        "uses_review_model": false,
+        "accuracy": 0.925,
+        "macro_f1": 0.52,
+        "uses_review_model": true,
         "uses_review_keywords": false
       },
       "review_keyword_signal": {
         "seeds_with_reviews": 119,
-        "fired": 16,
-        "accuracy_when_fired": 0.5,
-        "majority_accuracy_on_fired": 0.812
+        "fired": 60,
+        "accuracy_when_fired": 0.217,
+        "majority_accuracy_on_fired": 0.883
       }
     }
   },
   "L2_provenance": {
     "exposure": {
       "category_default": 0.778,
-      "model": 0.217,
+      "model": 0.218,
       "seed": 0.003,
-      "review_keyword": 0.001,
-      "keyword_rule": 0.001
+      "keyword_rule": 0.0,
+      "review_keyword": 0.0
     },
     "age_group": {
       "category_default": 0.778,
@@ -168,12 +171,12 @@
       "keyword_rule": 0.002
     },
     "seasonality": {
-      "category_default": 0.783,
-      "keyword_rule": 0.019,
+      "category_default": 0.782,
+      "model": 0.203,
       "seed": 0.003,
-      "model": 0.195
+      "keyword_rule": 0.012
     },
-    "n_pois": 34983
+    "n_pois": 34986
   },
   "L3_landmarks": [
     {
@@ -307,7 +310,7 @@
     {
       "name": "Seattle Center",
       "found": true,
-      "exposure": "mixed",
+      "exposure": "outdoor",
       "age_group": "mixed_age",
       "seasonality": "yearround",
       "groups": [
@@ -318,7 +321,7 @@
       "name": "Pike Place Market",
       "found": true,
       "exposure": "mixed",
-      "age_group": "youth",
+      "age_group": "mixed_age",
       "seasonality": "yearround",
       "groups": [
         "Sightseeing",
@@ -350,9 +353,9 @@
   ],
   "L4_adult_audit": {
     "seattle": {
-      "n_pois": 4655,
-      "n_name_or_category_flagged": 101,
-      "rate": 0.0217,
+      "n_pois": 4648,
+      "n_name_or_category_flagged": 102,
+      "rate": 0.0219,
       "examples": [
         "Seafood Bar",
         "Chase Lounge",
@@ -369,9 +372,9 @@
       ]
     },
     "wa": {
-      "n_pois": 32250,
-      "n_name_or_category_flagged": 470,
-      "rate": 0.0146,
+      "n_pois": 32106,
+      "n_name_or_category_flagged": 476,
+      "rate": 0.0148,
       "examples": [
         "Seafood Bar",
         "Chase Lounge",

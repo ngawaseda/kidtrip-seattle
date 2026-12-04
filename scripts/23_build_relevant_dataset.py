@@ -9,6 +9,7 @@ data/processed/explorer/relevant_categories.tsv (core attractions + all dining).
 Writes the pre-filtered dataset that IS committed to GitHub:
   data/processed/relevant/Seattle_WA.json.gz
   data/processed/relevant/Outside_Seattle_WA.json.gz
+  (plus the businesses on the curated kid-friendly dining list, see scripts/27_match_kid_dining.py)
   data/processed/relevant/seed_*.csv        (seed rows matched to a non-relevant business dropped)
   data/processed/relevant/summary.json
 
@@ -41,12 +42,23 @@ from relevant_filter import (  # noqa: E402
 )
 
 ML = ROOT / "data" / "processed" / "ml"
+KID_DINING = ML / "seed_kid_dining.csv"  # curated kid-friendly restaurants (scripts/27)
+
+
+def gold_keep_ids() -> set[str]:
+    """Businesses on the curated kid-friendly dining list stay even if their Google category is a
+    bar / brewery / pub (family taprooms), because the list is explicit evidence."""
+    if not KID_DINING.exists():
+        return set()
+    return set(pd.read_csv(KID_DINING)["gmap_id"].dropna().astype(str))
 
 
 def main() -> None:
     RELEVANT_DIR.mkdir(parents=True, exist_ok=True)
     print(f"relevant categories: {len(load_relevant_categories())}")
 
+    keep_ids = gold_keep_ids()
+    print(f"kid-friendly dining gold ids kept regardless of category: {len(keep_ids)}")
     flags: dict[str, bool] = {}
     summary: dict = {"businesses": {}, "seeds": {}}
     for name in BUSINESS_NAMES:
@@ -59,7 +71,7 @@ def main() -> None:
                     continue
                 n_in += 1
                 r = json.loads(line)
-                ok = has_relevant_category(r.get("category") or [])
+                ok = has_relevant_category(r.get("category") or []) or r["gmap_id"] in keep_ids
                 flags[r["gmap_id"]] = ok
                 if ok:
                     n_out += 1

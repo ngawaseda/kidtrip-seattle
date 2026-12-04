@@ -190,6 +190,15 @@ def load_adult_negatives() -> set[str]:
     return {str(x) for x in df["gmap_id"].dropna().astype(str)}
 
 
+def load_kid_dining_ids() -> set[str]:
+    """Curated kid-friendly restaurants / cafes (scripts/27): explicit evidence, so they are kept in the
+    catalogue even when Google lists a bar / brewery / pub category ("kid-friendly, serves alcohol")."""
+    path = ML / "seed_kid_dining.csv"
+    if not path.exists():
+        return set()
+    return {str(x) for x in pd.read_csv(path, usecols=["gmap_id"])["gmap_id"].dropna()}
+
+
 def load_family_scores() -> pd.DataFrame:
     path = ML / "predictions.csv"
     if not path.exists():
@@ -288,6 +297,7 @@ def main() -> None:
     print("loading family scores / adult / access / themes …")
     fam = load_family_scores()
     adult_ids = load_adult_negatives()
+    kid_dining = load_kid_dining_ids()
     access = load_access()
     rules = load_category_theme_rules()
 
@@ -300,6 +310,7 @@ def main() -> None:
 
     rows = []
     n_adult = 0
+    n_gold_kept = 0
     n_nocoord = 0
     n_not_relevant = 0
     for r in df.itertuples(index=False):
@@ -314,6 +325,10 @@ def main() -> None:
         cats = [x for x in cats if x]
 
         adult = gid in adult_ids or is_adult_poi(cats, core_cats, str(r.name or ""))
+        gold = gid in kid_dining
+        if adult and gold:
+            adult = False
+            n_gold_kept += 1
 
         if adult:
             n_adult += 1
@@ -323,7 +338,7 @@ def main() -> None:
 
         # Category relevance (core + dining): keep POIs with >=1 relevant category
         rel_cats = [x for x in cats if x in relevant]
-        if relevant and not rel_cats:
+        if relevant and not rel_cats and not gold:
             n_not_relevant += 1
             continue
 
@@ -331,6 +346,8 @@ def main() -> None:
             {cat_group[x] for x in rel_cats if x in cat_group},
             key=lambda g: GROUP_ORDER.index(g) if g in GROUP_ORDER else 99,
         )
+        if gold and not groups:
+            groups = ["Restaurant"]  # a family brewery / taproom listed only under a bar category
 
         rows.append({
             "gmap_id": gid,
@@ -396,6 +413,7 @@ def main() -> None:
         "n_seattle": len(seattle),
         "n_outside": len(rows) - len(seattle),
         "n_excluded_adult": n_adult,
+        "n_kept_kid_dining_gold_despite_adult_flag": n_gold_kept,
         "n_excluded_not_relevant_category": n_not_relevant,
         "n_relevant_categories": len(relevant),
         "n_skipped_no_coords": n_nocoord,

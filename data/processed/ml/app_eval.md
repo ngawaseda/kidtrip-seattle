@@ -99,7 +99,7 @@
 
 ```
 {
- "n_pois": 4639,
+ "n_pois": 4648,
  "indoor_share_all": 0.732,
  "indoor_share_top10_default": 0.4,
  "indoor_share_top10_unsafe_weather": 1.0
@@ -111,16 +111,16 @@
 ```
 {
  "seattle": {
-  "first_ms": 96.3,
-  "warm_median_ms": 76.8,
+  "first_ms": 95.5,
+  "warm_median_ms": 77.2,
   "payload_mb": 1.64,
-  "n": 4639
+  "n": 4648
  },
  "wa": {
-  "first_ms": 637.6,
-  "warm_median_ms": 550.5,
-  "payload_mb": 10.81,
-  "n": 32082
+  "first_ms": 639.3,
+  "warm_median_ms": 568.5,
+  "payload_mb": 10.82,
+  "n": 32106
  }
 }
 ```

@@ -44,12 +44,12 @@ Today they juggle a map app, kid-activity lists and a weather app.
 **Goal:** a trustworthy list of kid-suitable places that **changes with today's weather**, never lists bars, and plans the route.
 
 ### B. Our approach
-**Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): about 2,700 places, and merged 75 duplicate listings (reviews pooled).
+**Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): about 2,700 places (but kept 24 places that a curated list marks kid-friendly even though Google files them under a bar category), and merged 75 duplicate listings (reviews pooled).
 
 **Step 2. Label every place** with a cascade (first available source wins):
 1. curated kid lists (gold seeds) ->
 2. category rule (library = indoor, playground = outdoor) ->
-3. text model on name + categories (+ review text for indoor/outdoor) ->
+3. text model on name + categories (+ the text of **all** reviews of the place, 4.1 million, used when it helps) ->
 4. keyword rules.
 Labels: indoor / outdoor / mixed, age group, season, wheelchair access.
 
@@ -58,7 +58,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 
 **Why it works.** Lists are too small, categories cover everyone: lists teach the rules, rules label the rest. Filtering first makes every filter useful. Simple weather rules can be explained and checked.
 
-**What is new.** (1) A catalogue of **32,082 family places with age, indoor/outdoor and season labels** built only from public data. (2) **Pediatric weather rules** drive the ranking and explain themselves. (3) Place, weather and route in **one** interface; each place card shows live Google details, with an offline fallback.
+**What is new.** (1) A catalogue of **32,106 family places with age, indoor/outdoor and season labels** built only from public data. (2) **Pediatric weather rules** drive the ranking and explain themselves. (3) Place, weather and route in **one** interface; each place card shows live Google details, with an offline fallback.
 
 *Figure: pipeline diagram (Sources -> relevance filter -> adult filter -> label cascade -> catalogue -> explorer). Redraw Fig. 1 of the report, large.*
 *Figure: screenshot of the explorer with a place card open (capture in a full-size window).*
@@ -68,7 +68,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 |---|---|
 | **Google Local (Washington)** | downloaded (UCSD Google Local 2021): **121,304 places**, 27 MB metadata (gz) and **16.5 M reviews**, 1.3 GB (gz) |
 | **Time span** | static snapshot; reviews 2010-2021 |
-| **After our filters** | 34,882 relevant places -> **32,082 family places** (4,639 in Seattle) |
+| **After our filters** | 34,885 relevant places -> **32,106 family places** (4,648 in Seattle) |
 | **Gold labels** | about 250 places from curated lists, **collected** from 6 sites (seattleattractions, ParentMap, Visit Seattle...) plus Seattle Parks play-equipment ages |
 | **Adult negatives** | 874 venues from city/state 21+ licence **downloads** |
 | **Weather** | National Weather Service hourly forecast, live API (free) |
@@ -82,11 +82,11 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 - App speed: response time on a laptop.
 
 **Results**
-- **Indoor/outdoor: macro-F1 .85** with our cascade (text model alone .56; keywords .67; majority guess .32).
-- **Season: .51**, age group: **.39** (best single model .41). Age is hard: few preschool examples (13) and text says little about age.
+- **Indoor/outdoor: macro-F1 .86** with our cascade (text model alone .56; keywords .67; majority guess .32).
+- **Season: .52**, age group: **.39** (best single model .41). Age is hard: few preschool examples (13) and text says little about age.
 - **Landmarks: 15 of 16** in the catalogue, with sensible labels (e.g. Pacific Science Center: indoor; Gas Works Park: outdoor).
 - **Weather: heat index within 0.9 F, wind chill within 0.4 F** of the NWS charts; all 7 scenarios gave the intended decision. In bad weather the top 10 are **100% indoor** (40% when ranking by rating only).
-- Fast: **79 ms** for Seattle, 555 ms for all of Washington.
+- Fast: **77 ms** for Seattle, 569 ms for all of Washington.
 - Adult filter: a first version removed the Space Needle by mistake; fixing it restored **1,392 family places**.
 - Review text: helps only indoor/outdoor (.56 -> .60), so only that model uses it.
 
@@ -98,7 +98,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 | Keyword rules | .67 | .19 | .22 |
 | Category table | .55 | .09 | .19 |
 | Text model (TF-IDF + logistic regression) | .56 | **.41** | .47 |
-| **Our cascade** | **.85** | .39 | **.51** |
+| **Our cascade** | **.86** | .39 | **.52** |
 
 *Compared with a map app or a kid list:* map apps give a yes/no "good for kids" with no age, season or weather; kid lists cover only hundreds of places. Ours covers 32 K places and reacts to the weather (qualitative; we did not run a user study).
 
@@ -107,7 +107,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 ### E. Takeaways and limits (keep short)
 - Filtering to family-relevant places mattered more than the choice of model.
 - Rules plus a small text model beat either alone for indoor/outdoor and season.
-- Limits: age labels are weak; gold labels are few and mostly Seattle parks (our scores are optimistic elsewhere); reviews end in 2021; about 9% of listed places are marked closed (the card shows a badge).
+- Limits: age labels are weak; gold labels are few and mostly Seattle parks, with only 60 restaurants (held-out recall on them is 40-45%, so our scores are optimistic elsewhere); reviews end in 2021; about 9% of listed places are marked closed (the card shows a badge).
 - Next: more age labels, human check, closed-place filter, best-day view from the 7-day forecast.
 
 ---
@@ -118,8 +118,8 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 **0:20 Why it matters.** "Weather matters for kids. Heat index above 90 or wind chill below 20 is a health risk, and a rainy day can ruin a trip. We want one answer that fits the kids and the weather."
 **0:35 Approach (point at the pipeline).** "We do three things. First, we keep only places families visit: from 3,295 Google categories we kept 513, and removed bars and other adult venues. Second, we label every place indoor or outdoor, age group and season. Curated kid lists teach simple category rules, and a small text model handles the rest. Third, the app reads today's forecast and moves indoor places to the top when it is wet, hot or very cold, and it tells you why."
 **1:20 Why it works / new (point at 'What is new').** "Lists are too small, but categories cover every place, so the lists teach the rules and the rules label the rest. What is new: a catalogue of 32 thousand family places with age, indoor or outdoor and season labels built only from public data; weather rules based on pediatric guidance; and place, weather and route in one screen. Tap a place and you get photos, reviews and hours."
-**1:40 Data (point at the table).** "Our data is the public Google Local dataset: 121 thousand Washington places and 16.5 million reviews, downloaded. About 250 gold labels come from kid lists we scraped, plus Seattle Parks data. Weather comes live from the National Weather Service."
-**2:05 Evaluation and results (point at the bar chart).** "We tested labels with cross-validation on the gold places, and checked the weather formulas against official charts. For indoor or outdoor, our combined method scores 0.85, against 0.56 for the text model alone. Age is hard, 0.39, because we have few preschool examples. In bad weather the top ten are 100 percent indoor, against 60 percent by rating only."
+**1:40 Data (point at the table).** "Our data is the public Google Local dataset: 121 thousand Washington places and 16.5 million reviews, downloaded. About 250 gold labels come from kid lists we scraped plus Seattle Parks data, and 60 kid-friendly restaurants from a teammate-curated list. Weather comes live from the National Weather Service."
+**2:05 Evaluation and results (point at the bar chart).** "We tested labels with cross-validation on the gold places, and checked the weather formulas against official charts. For indoor or outdoor, our combined method scores 0.86, against 0.56 for the text model alone. Age is hard, 0.39, because we have few preschool examples. In bad weather the top ten are 100 percent indoor, against 40 percent by rating only."
 **2:40 Comparison.** "Compared with always guessing the common label, keywords, or the text model alone, the combination is best for indoor or outdoor and for season. Map apps and kid lists cannot adapt to the weather at all."
 **2:55 Close.** "Our limits: age labels are weak and our test set is small. Thank you; the demo is running if you want to try it."
 

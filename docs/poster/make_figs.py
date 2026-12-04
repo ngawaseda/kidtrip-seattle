@@ -15,7 +15,7 @@ series = [
     ("Keyword rules", "#b9c2c9", [0.67, 0.19, 0.22]),
     ("Category default", "#7e8b95", [0.55, 0.09, 0.19]),
     ("Text model (TF-IDF)", "#7fb7d6", [0.56, 0.41, 0.47]),
-    ("Our cascade", "#1b6ca8", [0.85, 0.39, 0.51]),
+    ("Our cascade", "#1b6ca8", [0.86, 0.39, 0.52]),
 ]
 W, H = 1200, 700
 x0, y0, ph = 110, 90, 470  # plot origin (bottom-left y = y0+ph)

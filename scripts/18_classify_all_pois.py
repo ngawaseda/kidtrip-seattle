@@ -4,8 +4,8 @@ Priority per label (highest first):
   1. curated seed override (list / Age Design)
   2. category → default table (when non-empty)
   3. TF-IDF + LogisticRegression model (trained on seeds); its text is name + categories
-     + a short digest of the POI's reviews (data/processed/relevant/review_text.parquet,
-     built by scripts/24_build_review_text.py; disable with --no-reviews)
+     + the TF-IDF of ALL the POI's reviews (bag of words built by scripts/24_build_review_text.py,
+     read through scripts/review_features.py; disable with --no-reviews)
   4. keyword rules on the name/categories, then on review keywords (fallback; seasonality
      always gets a value)
 
@@ -39,6 +39,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, f1_score
@@ -52,9 +53,10 @@ from label_rules import (  # noqa: E402
     age_bands_from_text,
     age_label_from_bands,
     exposure_from_text,
-    review_signals,
+    review_signals_from_hits,
     seasonality_from_text,
 )
+import review_features as rf  # noqa: E402
 
 OUT = ROOT / "data" / "processed" / "ml"
 MODELS = OUT / "models"
@@ -77,8 +79,7 @@ SEED_FILES = [
 MODEL_TRAINER = "18_classify_all_pois.py"
 MANIFEST = MODELS / "manifest.json"
 
-REVIEW_TEXT = ROOT / "data" / "processed" / "relevant" / "review_text.parquet"
-REVIEW_CHARS = 1500  # review characters appended to the model text
+REVIEW_WEIGHT = 1.0  # weight of the review TF-IDF block next to the name/category block
 FEATURES_NAME_CAT = "name_category"
 FEATURES_WITH_REVIEWS = "name_category_reviews"
 
@@ -91,17 +92,21 @@ MIN_REVIEW_GAIN = 0.03
 DEFAULT_REVIEW_KEYWORD_TASKS = ("exposure",)
 
 
-def load_review_text() -> dict[str, str]:
-    """gmap_id -> review digest ({} when the digest has not been built)."""
-    if not REVIEW_TEXT.exists():
-        return {}
-    df = pd.read_parquet(REVIEW_TEXT, columns=["gmap_id", "review_text"])
-    return dict(zip(df["gmap_id"], df["review_text"]))
+def model_frame(texts: list[str], gids: list) -> pd.DataFrame:
+    """Model input: name/category text plus the gmap_id (to look up the review features)."""
+    return pd.DataFrame({"text": texts, "gid": [g if isinstance(g, str) else "" for g in gids]})
 
 
-def model_text(base: str, review: str | None) -> str:
-    """Text fed to the TF-IDF models: name/categories plus (optionally) review text."""
-    return f"{base} {review[:REVIEW_CHARS]}".strip() if review else base
+def build_pipeline(with_reviews: bool) -> Pipeline:
+    blocks = [("text", TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=12000), "text")]
+    weights = {"text": 1.0}
+    if with_reviews:
+        blocks.append(("reviews", rf.ReviewTfidf(), "gid"))
+        weights["reviews"] = REVIEW_WEIGHT
+    return Pipeline([
+        ("features", ColumnTransformer(blocks, transformer_weights=weights)),
+        ("clf", LogisticRegression(max_iter=2000, class_weight="balanced")),
+    ])
 
 
 def load_category_rules() -> list[dict]:
@@ -174,13 +179,11 @@ def poi_text(name: str, cats: list[str]) -> str:
     return f"{name or ''} {' '.join(cats or [])}".strip()
 
 
-def train_model(texts: list[str], labels: list[str], task: str) -> tuple[Pipeline, dict]:
+def train_model(X: pd.DataFrame, labels: list[str], task: str, with_reviews: bool = False) -> tuple[Pipeline, dict]:
+    texts = X
     counts = Counter(labels)
     meta = {"label_counts": dict(counts), "n": len(labels), "task": task}
-    pipe = Pipeline([
-        ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=12000)),
-        ("clf", LogisticRegression(max_iter=2000, class_weight="balanced")),
-    ])
+    pipe = build_pipeline(with_reviews)
     min_c = min(counts.values()) if counts else 0
     if len(counts) < 2 or len(labels) < 12:
         pipe.fit(texts, labels)
@@ -228,13 +231,13 @@ def read_task_features() -> dict[str, str]:
 
 
 def ensure_models(
-    retrain: bool, category_filter: bool = True, reviews: dict[str, str] | None = None
+    retrain: bool, category_filter: bool = True, use_reviews: bool = False
 ) -> tuple[dict[str, Pipeline], dict[str, str]]:
     """Return (models, feature set per task).
 
-    reviews: gmap_id -> review digest; None/empty trains on name + category text only.
+    use_reviews: also try the review TF-IDF features (kept per task only if they raise CV macro-F1).
     """
-    review_flag = "available" if reviews else "none"
+    review_flag = f"bow:{rf.BOW_NPZ.stat().st_size}:w{REVIEW_WEIGHT}" if use_reviews else "none"
     MODELS.mkdir(parents=True, exist_ok=True)
     paths = {
         "exposure": MODELS / "exposure.joblib",
@@ -261,7 +264,7 @@ def ensure_models(
                 r = json.loads(line)
                 gl_index[r["gmap_id"]] = poi_text(r.get("name") or "", r.get("category") or [])
 
-    texts_nc, texts_rev = [], []
+    texts_nc, gids = [], []
     for _, row in seeds.iterrows():
         name = str(row.get("poi_name") or "")
         blurb = str(row.get("blurb") or "")
@@ -269,9 +272,11 @@ def ensure_models(
         extra = gl_index.get(gid, "") if isinstance(gid, str) else ""
         base = f"{name} {blurb} {extra}".strip()
         texts_nc.append(base)
-        texts_rev.append(model_text(base, (reviews or {}).get(gid) if isinstance(gid, str) else None))
-    n_with_reviews = sum(1 for a, b in zip(texts_nc, texts_rev) if a != b)
-    print(f"  seeds with review text: {n_with_reviews}/{len(seeds)}")
+        gids.append(gid)
+    frame = model_frame(texts_nc, gids)
+    if use_reviews:
+        n_with_reviews = sum(rf.has_text(g) for g in frame["gid"] if g)
+        print(f"  seeds with review text: {n_with_reviews}/{len(seeds)}")
     task_features: dict[str, str] = {}
 
     metrics = {}
@@ -288,12 +293,12 @@ def ensure_models(
         print(f"  {task}: {len(labels)} seeds {Counter(labels)}")
         if len(labels) < 8 or len(set(labels)) < 2:
             raise SystemExit(f"Not enough seeds to train {task}")
-        X_nc = [texts_nc[i] for i in idx]
-        pipe, meta = train_model(X_nc, labels, task)
+        X_task = frame.iloc[idx].reset_index(drop=True)
+        pipe, meta = train_model(X_task, labels, task)
         feats = FEATURES_NAME_CAT
-        if reviews:
+        if use_reviews:
             # same seeds and CV folds, with review text; keep it only if it clearly helps
-            pipe_rev, meta_rev = train_model([texts_rev[i] for i in idx], labels, task)
+            pipe_rev, meta_rev = train_model(X_task, labels, task, with_reviews=True)
             f_nc, f_rev = meta.get("macro_f1"), meta_rev.get("macro_f1")
             meta["macro_f1_name_category"] = f_nc
             meta["macro_f1_with_reviews"] = f_rev
@@ -379,11 +384,14 @@ def main() -> None:
     cat_filter = not a.all_categories
 
     t0 = time.time()
-    reviews = {} if a.no_reviews else load_review_text()
-    if not a.no_reviews and not reviews:
-        print("note: no review digest found (run scripts/24_build_review_text.py); using name + categories only")
-    print(f"review text for {len(reviews):,} POIs")
-    models, task_features = ensure_models(a.retrain, cat_filter, reviews)
+    use_reviews = (not a.no_reviews) and rf.available()
+    if not a.no_reviews and not use_reviews:
+        print("note: no review features found (run scripts/24_build_review_text.py); using name + categories only")
+    stats = rf.load_stats() if use_reviews else None
+    if use_reviews:
+        print(f"review features for {rf.n_businesses_with_text():,} POIs "
+              f"({int(stats['n_reviews_text'].sum()):,} reviews)")
+    models, task_features = ensure_models(a.retrain, cat_filter, use_reviews)
     kw_tasks = {t for t in a.review_keywords.split(",") if t}
     print(f"model features per task: {task_features}; review keywords for: {sorted(kw_tasks)}")
     rules = load_category_rules()
@@ -393,7 +401,7 @@ def main() -> None:
     # First pass: collect rows + texts for batch predict
     records = []
     texts = []
-    model_texts = []  # name + categories + reviews
+    gid_list = []
     rev_sig = []
     print(f"loading POIs scope={a.scope} …")
     for r in iter_pois(a.scope, cat_filter):
@@ -407,12 +415,15 @@ def main() -> None:
             "region": r["_region"],
             "avg_rating": r.get("avg_rating"),
             "num_of_reviews": r.get("num_of_reviews"),
-            "has_review_text": r["gmap_id"] in reviews,
+            "has_review_text": bool(use_reviews and rf.has_text(r["gmap_id"])),
+            "n_review_texts": int(stats["n_reviews_text"].get(r["gmap_id"], 0)) if use_reviews else 0,
         })
         texts.append(text)
-        rev = reviews.get(r["gmap_id"])
-        model_texts.append(model_text(text, rev))
-        sigs = review_signals(rev) if rev else {}
+        gid_list.append(r["gmap_id"])
+        sigs = {}
+        if use_reviews and r["gmap_id"] in stats.index:
+            h = stats.loc[r["gmap_id"]]
+            sigs = review_signals_from_hits({k[5:]: int(h[k]) for k in stats.columns if k.startswith("hits_")})
         rev_sig.append({t: v for t, v in sigs.items() if t in kw_tasks})
     print(f"pois: {len(records)} ({time.time() - t0:.1f}s)")
 
@@ -422,9 +433,10 @@ def main() -> None:
     for task, pipe in models.items():
         print(f"predicting {task} …")
         classes = list(pipe.named_steps["clf"].classes_)
-        src = model_texts if task_features.get(task) == FEATURES_WITH_REVIEWS else texts
+        # the same frame for every task: the review block only exists in pipelines trained with it
+        src = model_frame(texts, gid_list)
         for i in range(0, len(src), a.batch_size):
-            batch = src[i : i + a.batch_size]
+            batch = src.iloc[i : i + a.batch_size]
             pred = pipe.predict(batch)
             if hasattr(pipe, "predict_proba"):
                 proba = pipe.predict_proba(batch)

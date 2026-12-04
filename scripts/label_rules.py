@@ -125,14 +125,27 @@ _R_WINTER = re.compile(r"\b(snow|ski(?:ing)?|sled(?:ding)?|snowshoe(?:ing)?|wint
 _R_YEAR = re.compile(r"\b(year[- ]round|all year|rainy days?|indoors?)\b")
 
 
-def review_signals(text: str) -> dict[str, str | None]:
-    """Exposure / age_group / seasonality suggested by review keywords (None = not enough evidence)."""
-    t = (text or "").lower()
-    out: dict[str, str | None] = {"exposure": None, "age_group": None, "seasonality": None}
-    if not t:
-        return out
+REVIEW_PATTERNS = {
+    "indoor": _R_INDOOR, "outdoor": _R_OUTDOOR,
+    "pre": _R_PRE, "child": _R_CHILD, "youth": _R_YOUTH,
+    "summer": _R_SUMMER, "winter": _R_WINTER, "year": _R_YEAR,
+}
 
-    i, o = len(_R_INDOOR.findall(t)), len(_R_OUTDOOR.findall(t))
+
+def count_review_hits(text: str) -> dict[str, int]:
+    """Keyword hits of one review (or of any text) per signal."""
+    t = (text or "").lower()
+    return {k: len(p.findall(t)) for k, p in REVIEW_PATTERNS.items()}
+
+
+def review_signals_from_hits(h: dict[str, int | float]) -> dict[str, str | None]:
+    """Exposure / age_group / seasonality suggested by summed keyword hits (None = no evidence).
+
+    The hits can come from one text or from ALL reviews of a business (script 24 sums them);
+    the rule only compares classes with each other, so it does not depend on the number of reviews.
+    """
+    out: dict[str, str | None] = {"exposure": None, "age_group": None, "seasonality": None}
+    i, o = h.get("indoor", 0), h.get("outdoor", 0)
     if i + o >= MIN_HITS:
         if i >= 2 * o:
             out["exposure"] = "indoor"
@@ -141,17 +154,13 @@ def review_signals(text: str) -> dict[str, str | None]:
         else:
             out["exposure"] = "mixed"
 
-    bands = {
-        "preschoolers": len(_R_PRE.findall(t)),
-        "children": len(_R_CHILD.findall(t)),
-        "youth": len(_R_YOUTH.findall(t)),
-    }
+    bands = {"preschoolers": h.get("pre", 0), "children": h.get("child", 0), "youth": h.get("youth", 0)}
     total = sum(bands.values())
     if total >= MIN_HITS:
         band, n = max(bands.items(), key=lambda kv: kv[1])
         out["age_group"] = band if n / total >= 0.6 else "mixed_age"
 
-    s, w, y = len(_R_SUMMER.findall(t)), len(_R_WINTER.findall(t)), len(_R_YEAR.findall(t))
+    s, w, y = h.get("summer", 0), h.get("winter", 0), h.get("year", 0)
     if s >= MIN_HITS and s >= 2 * w and s > y:
         out["seasonality"] = "summer"
     elif w >= MIN_HITS and w >= 2 * s and w > y:
@@ -159,3 +168,8 @@ def review_signals(text: str) -> dict[str, str | None]:
     elif y >= 1 and s < MIN_HITS and w < MIN_HITS:
         out["seasonality"] = "yearround"
     return out
+
+
+def review_signals(text: str) -> dict[str, str | None]:
+    """Signals from one text (kept for tests / ad-hoc use)."""
+    return review_signals_from_hits(count_review_hits(text))

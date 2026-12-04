@@ -1,36 +1,36 @@
 # Family-friendly classification (unsupervised vs supervised)
 
 - Scope: **wa** · negatives: **both** · category filter: **relevant categories only**
-- Businesses modeled: **34,266** (of 34,882)
-- Seed labels: **5,077** positive / **3,901** negative (Visit Seattle + kid categories; negatives=both)
+- Businesses modeled: **34,225** (of 34,885)
+- Seed labels: **5,248** positive / **2,559** negative (Visit Seattle + kid categories; negatives=both)
 - Cleaned 21+ hard negatives available: **228**
 
 ## Unsupervised vs seed labels
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
-| lexicon_gt0 | 0.973 | 0.963 | 0.990 | 0.976 | 0.989 |
-| lexicon_seedthr | 0.971 | 0.979 | 0.968 | 0.974 | 0.989 |
-| kmeans_k2 | 0.958 | 0.948 | 0.979 | 0.963 | nan |
-| gmm_k2 | 0.799 | 0.741 | 0.991 | 0.848 | 0.889 |
-| nmf_topics | 0.941 | 0.911 | 0.994 | 0.950 | 0.985 |
-| kmeans_k8_mapped | 0.919 | 0.877 | 0.997 | 0.933 | nan |
+| lexicon_gt0 | 0.987 | 0.992 | 0.988 | 0.990 | 0.995 |
+| lexicon_seedthr | 0.986 | 0.995 | 0.984 | 0.989 | 0.995 |
+| kmeans_k2 | 0.920 | 0.902 | 0.989 | 0.944 | nan |
+| gmm_k2 | 0.770 | 0.832 | 0.825 | 0.828 | 0.788 |
+| nmf_topics | 0.906 | 0.986 | 0.872 | 0.926 | 0.981 |
+| kmeans_k8_mapped | 0.937 | 0.926 | 0.986 | 0.955 | nan |
 
 ## Supervised benchmark (5-fold CV on seeds)
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
-| logistic_regression_cv | 0.978 | 0.975 | 0.987 | 0.981 | 0.995 |
-| linear_svc_cv | 0.980 | 0.975 | 0.990 | 0.982 | 0.997 |
+| logistic_regression_cv | 0.991 | 0.996 | 0.990 | 0.993 | 0.998 |
+| linear_svc_cv | 0.992 | 0.996 | 0.991 | 0.994 | 0.998 |
 
 ## Agreement with supervised logistic predictions
 
 | Unsupervised | Agree w/ logit | Agree w/ SVC | F1 vs seed |
 |---|---:|---:|---:|
-| lexicon_gt0 | 0.699 | 0.692 | 0.976 |
-| kmeans_k2 | 0.970 | 0.953 | 0.963 |
-| gmm_k2 | 0.799 | 0.796 | 0.848 |
-| nmf_topics | 0.895 | 0.887 | 0.950 |
-| kmeans_k8_mapped | 0.889 | 0.893 | 0.933 |
+| lexicon_gt0 | 0.581 | 0.585 | 0.990 |
+| kmeans_k2 | 0.807 | 0.783 | 0.944 |
+| gmm_k2 | 0.477 | 0.484 | 0.828 |
+| nmf_topics | 0.747 | 0.729 | 0.926 |
+| kmeans_k8_mapped | 0.792 | 0.774 | 0.955 |
 
-Elapsed: 73s
+Elapsed: 45s

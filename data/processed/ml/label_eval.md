@@ -10,9 +10,9 @@
 | keyword_rule | 0.63 | 0.667 | 0.661 |
 | category_default | 0.457 | 0.554 | 0.469 |
 | tfidf_logreg_cv | 0.933 | 0.562 |  |
-| tfidf_logreg_cv_reviews | 0.961 | 0.601 |  |
-| combined_pipeline | 0.98 | 0.85 |  |
-Review keywords alone: fired on 42 of 123 seeds with reviews; accuracy when fired 0.952 (always predicting the majority of those: 0.952).
+| tfidf_logreg_cv_reviews | 0.929 | 0.558 |  |
+| combined_pipeline | 0.969 | 0.859 |  |
+Review keywords alone: fired on 91 of 123 seeds with reviews; accuracy when fired 0.89 (always predicting the majority of those: 0.879).
 
 
 ### age_group (n=262, {'mixed_age': 158, 'youth': 68, 'children': 23, 'preschoolers': 13})
@@ -23,9 +23,9 @@ Review keywords alone: fired on 42 of 123 seeds with reviews; accuracy when fire
 | keyword_rule | 0.156 | 0.188 | 0.176 |
 | category_default | 0.145 | 0.09 | 0.206 |
 | tfidf_logreg_cv | 0.676 | 0.407 |  |
-| tfidf_logreg_cv_reviews | 0.66 | 0.382 |  |
+| tfidf_logreg_cv_reviews | 0.66 | 0.395 |  |
 | combined_pipeline | 0.664 | 0.394 |  |
-Review keywords alone: fired on 3 of 118 seeds with reviews; accuracy when fired 0.0 (always predicting the majority of those: 1.0).
+Review keywords alone: fired on 61 of 118 seeds with reviews; accuracy when fired 0.164 (always predicting the majority of those: 0.738).
 
 
 ### seasonality (n=226, {'yearround': 176, 'summer': 44, 'winter': 3, 'seasonal_other': 3})
@@ -36,9 +36,9 @@ Review keywords alone: fired on 3 of 118 seeds with reviews; accuracy when fired
 | keyword_rule | 0.093 | 0.221 | 1.0 |
 | category_default | 0.478 | 0.186 | 0.518 |
 | tfidf_logreg_cv | 0.942 | 0.466 |  |
-| tfidf_logreg_cv_reviews | 0.938 | 0.466 |  |
-| combined_pipeline | 0.934 | 0.51 |  |
-Review keywords alone: fired on 16 of 119 seeds with reviews; accuracy when fired 0.5 (always predicting the majority of those: 0.812).
+| tfidf_logreg_cv_reviews | 0.934 | 0.54 |  |
+| combined_pipeline | 0.925 | 0.52 |  |
+Review keywords alone: fired on 60 of 119 seeds with reviews; accuracy when fired 0.217 (always predicting the majority of those: 0.883).
 
 
 ## L2 provenance (share of classified POIs)
@@ -47,10 +47,10 @@ Review keywords alone: fired on 16 of 119 seeds with reviews; accuracy when fire
 {
  "exposure": {
   "category_default": 0.778,
-  "model": 0.217,
+  "model": 0.218,
   "seed": 0.003,
-  "review_keyword": 0.001,
-  "keyword_rule": 0.001
+  "keyword_rule": 0.0,
+  "review_keyword": 0.0
  },
  "age_group": {
   "category_default": 0.778,
@@ -59,12 +59,12 @@ Review keywords alone: fired on 16 of 119 seeds with reviews; accuracy when fire
   "keyword_rule": 0.002
  },
  "seasonality": {
-  "category_default": 0.783,
-  "keyword_rule": 0.019,
+  "category_default": 0.782,
+  "model": 0.203,
   "seed": 0.003,
-  "model": 0.195
+  "keyword_rule": 0.012
  },
- "n_pois": 34983
+ "n_pois": 34986
 }
 ```
 
@@ -84,8 +84,8 @@ Review keywords alone: fired on 16 of 119 seeds with reviews; accuracy when fire
 | Volunteer Park | outdoor | mixed_age | yearround | Physical activity, Sightseeing |
 | Seattle Art Museum | mixed | mixed_age | yearround | Recreation, Sightseeing |
 | Museum of Flight | indoor | mixed_age | yearround | Recreation |
-| Seattle Center | mixed | mixed_age | yearround | Recreation |
-| Pike Place Market | mixed | youth | yearround | Sightseeing, Shopping |
+| Seattle Center | outdoor | mixed_age | yearround | Recreation |
+| Pike Place Market | mixed | mixed_age | yearround | Sightseeing, Shopping |
 | Alki Beach Park | outdoor | mixed_age | yearround | Physical activity, Sightseeing |
 | Kerry Park | outdoor | mixed_age | yearround | Physical activity, Sightseeing |
 
@@ -94,9 +94,9 @@ Review keywords alone: fired on 16 of 119 seeds with reviews; accuracy when fire
 ```
 {
  "seattle": {
-  "n_pois": 4655,
-  "n_name_or_category_flagged": 101,
-  "rate": 0.0217,
+  "n_pois": 4648,
+  "n_name_or_category_flagged": 102,
+  "rate": 0.0219,
   "examples": [
    "Seafood Bar",
    "Chase Lounge",
@@ -113,9 +113,9 @@ Review keywords alone: fired on 16 of 119 seeds with reviews; accuracy when fire
   ]
  },
  "wa": {
-  "n_pois": 32250,
-  "n_name_or_category_flagged": 470,
-  "rate": 0.0146,
+  "n_pois": 32106,
+  "n_name_or_category_flagged": 476,
+  "rate": 0.0148,
   "examples": [
    "Seafood Bar",
    "Chase Lounge",
