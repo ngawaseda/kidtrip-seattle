@@ -6,7 +6,7 @@ Local-first family POI explorer: filters (Seattle / WA-wide, theme, age, seasona
 
 - Python 3.11+ with project `.venv`
 - Node.js 20+ (for Vite/React)
-- Google Maps API key with **Maps JavaScript API** + **Directions API** enabled
+- Google Maps API key with **Maps JavaScript API**, **Routes API** and **Places API (New)** enabled (the legacy Directions API is not available to new projects)
 
 ## Secrets
 
@@ -25,6 +25,22 @@ The React app loads the key only from `GET /api/config` at runtime.
 ```
 
 Writes `data/processed/explorer/pois_seattle.json`, `pois_wa.json`, `pois.parquet`.
+
+## Place card (photos, reviews, info)
+
+Click a list row or a map marker to open one place card on the map (one at a time; **X**, **Esc** or another
+place replaces it). Details are fetched **on demand** when the card opens:
+
+1. **Google Places (live)** - `Place.searchByText` near the place's coordinates; accepted only if the name and
+   location match. Gives photos, recent reviews, opening hours, phone, website. Results are kept in memory for
+   the session only (Google terms: do not store Places content). Each card open is one billable request.
+2. **Offline fallback** - `GET /api/place/{gmap_id}` serves `data/processed/explorer/place_details.json.gz`
+   (built by `python scripts/25_build_place_details.py`): address, hours, amenities, 4 review snippets and
+   reviewer photos from the Google Local dataset (2010-2021). Used when Google has no matching listing, the
+   Places API is not enabled for the key, or the request fails. The card says which source it shows.
+
+The labels under the place name (exposure, age, season, theme, rating, distance) are the same as in the list.
+Duplicate Google listings of one place are merged (script 19): the card shows the pooled reviews, photos and rating. About 9% of the places are flagged permanently/temporarily closed in the dataset; the card shows a badge.
 
 ## Local development
 

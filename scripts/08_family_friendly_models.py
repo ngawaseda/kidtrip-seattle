@@ -1,9 +1,11 @@
 """Unsupervised + supervised family-friendly business classifiers (WA Google Local).
 
-Builds business-level review text, fits several unsupervised models, and compares
+Builds business-level review features from ALL reviews (script 24 bag of words), fits several unsupervised models, and compares
 them to a supervised benchmark trained on seed labels:
 
   Positive seeds
+    - curated kid-friendly restaurants / cafes (scripts/27_match_kid_dining.py; they override
+      category and 21+ negatives, e.g. family-oriented taprooms)
     - Visit Seattle top-10 family list venues (name-matched)
     - Google categories that are child-oriented by definition (park, museum, …)
   Negative seeds
@@ -23,7 +25,7 @@ Supervised benchmark (same TF-IDF features):
 Usage:
   python scripts/08_family_friendly_models.py
   python scripts/08_family_friendly_models.py --scope seattle   # faster (default)
-  python scripts/08_family_friendly_models.py --scope wa        # stream full WA reviews
+  python scripts/08_family_friendly_models.py --scope wa        # all WA businesses (reported results)
 
 Writes under data/processed/ml/:
   business_features.parquet, seed_labels.csv, predictions.csv,
@@ -42,7 +44,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
+import scipy.sparse as sp
 from sklearn.cluster import KMeans
 from sklearn.decomposition import NMF, TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -55,14 +57,15 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 from sklearn.mixture import GaussianMixture
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "processed" / "ml"
 sys.path.insert(0, str(ROOT / "scripts"))
-from relevant_filter import has_relevant_category  # noqa: E402
+from relevant_filter import business_path  # noqa: E402
+import review_features as rf  # noqa: E402
 
 # --- category heuristics (align with docs/labels.md) ----------------------------
 KID_CATEGORY_SUBSTR = (
@@ -109,6 +112,25 @@ def category_hit(categories: list[str] | None, needles: tuple[str, ...]) -> bool
     return any(n in cats for n in needles)
 
 
+# Adult categories are matched on WORD BOUNDARIES (plain substring wrongly hit "Barber shop",
+# "Barbecue restaurant"), and "<food> bar" (Juice bar, Sushi bar, Espresso bar, Snack bar ...)
+# is a food counter, not an adult venue. Keep in sync with scripts/19_build_explorer_pois.py.
+FAMILY_BAR_RE = re.compile(
+    r"\b(juice|sushi|espresso|coffee|snack|salad|poke|salsa|oyster|smoothie|ice cream|yogurt|"
+    r"frozen yogurt|tea|boba|milk tea|milkshake|dessert|candy|chocolate|crepe|waffle|donut|bagel|"
+    r"taco|burrito|sandwich|noodle|ramen|soup|pizza|breakfast|brunch|raw|fruit|health|protein|"
+    r"cereal|cookie|pretzel)\s+bars?\b",
+    re.I,
+)
+ADULT_CATEGORY_RE = re.compile(
+    r"\b(" + "|".join(re.escape(n) for n in ADULT_CATEGORY_SUBSTR) + r")\b", re.I
+)
+
+
+def adult_category_hit(categories: list[str] | None) -> bool:
+    return any(ADULT_CATEGORY_RE.search(FAMILY_BAR_RE.sub(" ", c or "")) for c in (categories or []))
+
+
 def parse_jsonl_gz(path: Path):
     with gzip.open(path, "rt", encoding="utf-8") as f:
         for line in f:
@@ -127,20 +149,16 @@ def load_visit_seattle_venues() -> list[str]:
     ]
 
 
-def load_businesses(scope: str) -> pd.DataFrame:
-    """Load WA meta (Seattle split files) into a DataFrame."""
+def load_businesses(scope: str, relevant: bool = True) -> pd.DataFrame:
+    """Load WA meta (Seattle split files) into a DataFrame.
+
+    relevant=True reads the pre-filtered dataset (data/processed/relevant/, built by
+    scripts/23_build_relevant_dataset.py); False reads the full local extracts.
+    """
     rows = []
-    files = []
-    if scope == "seattle":
-        files = [ROOT / "data" / "processed" / "Seattle_WA.json.gz"]
-    else:
-        files = [
-            ROOT / "data" / "processed" / "Seattle_WA.json.gz",
-            ROOT / "data" / "processed" / "Outside_Seattle_WA.json.gz",
-        ]
+    names = ["Seattle_WA"] if scope == "seattle" else ["Seattle_WA", "Outside_Seattle_WA"]
+    files = [business_path(n, relevant) for n in names]
     for path in files:
-        if not path.exists():
-            raise SystemExit(f"Missing {path}; run scripts/06_split_wa_seattle_distance.py first")
         for rec in parse_jsonl_gz(path):
             rows.append({
                 "gmap_id": rec.get("gmap_id"),
@@ -157,72 +175,16 @@ def load_businesses(scope: str) -> pd.DataFrame:
     return df
 
 
-def aggregate_reviews_seattle_parquet(ids: set[str], max_chars: int = 2500) -> dict[str, str]:
-    """Fast path: use already-extracted Seattle review parquet."""
-    path = ROOT / "data" / "processed" / "seattle_review.parquet"
-    if not path.exists():
-        raise SystemExit(f"Missing {path}; run scripts/02_extract_seattle.py first")
-    table = pq.read_table(path, columns=["gmap_id", "text"])
-    gmap = table.column("gmap_id").to_pylist()
-    text = table.column("text").to_pylist()
-    bags: dict[str, list[str]] = defaultdict(list)
-    sizes: dict[str, int] = defaultdict(int)
-    for gid, t in zip(gmap, text):
-        if gid not in ids or not t:
-            continue
-        if sizes[gid] >= max_chars:
-            continue
-        chunk = t.strip()
-        if not chunk:
-            continue
-        take = max_chars - sizes[gid]
-        bags[gid].append(chunk[:take])
-        sizes[gid] += min(len(chunk), take)
-    return {k: " ".join(v) for k, v in bags.items()}
+def lexicon_rates(gids, n_words: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Kid / adult keyword hits per 100 words, summed over ALL reviews of each business.
 
-
-def aggregate_reviews_wa_stream(ids: set[str], max_chars: int = 2500) -> dict[str, str]:
-    """Stream full WA review dump; keep up to max_chars of text per business."""
-    path = ROOT / "data" / "raw" / "google_local" / "review-Washington.json.gz"
-    bags: dict[str, list[str]] = defaultdict(list)
-    sizes: dict[str, int] = defaultdict(int)
-    t0 = time.time()
-    n = 0
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        for line in f:
-            n += 1
-            if n % 2_000_000 == 0:
-                print(f"  reviews scanned {n:,}; businesses with text {len(bags):,} ({time.time()-t0:.0f}s)")
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            gid = r.get("gmap_id")
-            if gid not in ids:
-                continue
-            if sizes[gid] >= max_chars:
-                continue
-            t = (r.get("text") or "").strip()
-            if not t:
-                continue
-            take = max_chars - sizes[gid]
-            bags[gid].append(t[:take])
-            sizes[gid] += min(len(t), take)
-    print(f"  finished {n:,} review lines → {len(bags):,} businesses with text ({time.time()-t0:.0f}s)")
-    return {k: " ".join(v) for k, v in bags.items()}
-
-
-def lexicon_rates(text: str) -> tuple[float, float]:
-    toks = TOKEN_RE.findall((text or "").lower())
-    if not toks:
-        return 0.0, 0.0
-    s = set(toks)
-    # also count multiword via substring on raw lower text
-    low = " ".join(toks)
-    kid = sum(1 for w in KID_REVIEW_TERMS if w in low or w in s)
-    adult = sum(1 for w in ADULT_REVIEW_TERMS if w in low or w in s)
-    n = max(len(toks), 1)
-    return kid / n * 100.0, adult / n * 100.0  # per-100-tokens-ish density
+    Counts come from the review bag of words (script 24); a lexicon term outside its vocabulary
+    (rare words) is not counted.
+    """
+    denom = np.maximum(n_words.astype(float), 1.0)
+    kid = rf.term_counts(gids, list(KID_REVIEW_TERMS)).sum(axis=1)
+    adult = rf.term_counts(gids, list(ADULT_REVIEW_TERMS)).sum(axis=1)
+    return kid / denom * 100.0, adult / denom * 100.0
 
 
 def visit_name_match(biz_name: str, venue_name: str) -> bool:
@@ -251,11 +213,21 @@ def load_21plus_hard_negatives() -> set[str]:
     return set(neg["gmap_id"].dropna().astype(str))
 
 
+def load_kid_dining_positives() -> set[str]:
+    """gmap_ids of the curated kid-friendly restaurants / cafes (scripts/27_match_kid_dining.py)."""
+    path = OUT / "seed_kid_dining.csv"
+    if not path.exists():
+        return set()
+    d = pd.read_csv(path)
+    return set(d["gmap_id"].dropna().astype(str))
+
+
 def build_seed_labels(
     df: pd.DataFrame,
     visit_names: list[str],
     negatives: str = "both",
     neg_21plus: set[str] | None = None,
+    kid_dining: set[str] | None = None,
 ) -> tuple[pd.Series, pd.Series]:
     """Return (seed_label, seed_source) indexed like df rows via gmap_id.
 
@@ -266,6 +238,7 @@ def build_seed_labels(
     """
     visit_norm = [v for v in visit_names if len(norm_name(v)) >= 8 and norm_name(v) != "museums"]
     neg_21plus = neg_21plus or set()
+    kid_dining = kid_dining or set()
     labels = {}
     sources = {}
     for row in df.itertuples(index=False):
@@ -274,7 +247,7 @@ def build_seed_labels(
         cats = row.category or []
         visit_matched = any(visit_name_match(name_n, vn) for vn in visit_norm)
         cat_pos = category_hit(cats, KID_CATEGORY_SUBSTR)
-        cat_neg = category_hit(cats, ADULT_CATEGORY_SUBSTR)
+        cat_neg = adult_category_hit(cats)
         n21 = gid in neg_21plus
 
         use_cat_neg = negatives in ("category", "both")
@@ -282,7 +255,12 @@ def build_seed_labels(
         neg = (use_cat_neg and cat_neg) or (use_21 and n21)
         pos = visit_matched or cat_pos
 
-        if visit_matched and not (use_21 and n21 and not cat_pos):
+        if gid in kid_dining:
+            # curated kid-friendly restaurant / cafe: explicit evidence beats the category and 21+ negatives
+            # (family-oriented taprooms are "kid-friendly, serves alcohol")
+            labels[gid] = 1
+            sources[gid] = "kid_dining_list"
+        elif visit_matched and not (use_21 and n21 and not cat_pos):
             # Visit Seattle wins unless also a hard 21+ match with no kid category
             labels[gid] = 1
             sources[gid] = "visit_seattle"
@@ -365,33 +343,40 @@ def top_terms_for_clusters(X, terms, labels, n=12) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scope", choices=("seattle", "wa"), default="seattle",
-                    help="seattle=Seattle_WA businesses + seattle_review.parquet (default); wa=all WA meta + stream reviews")
+                    help="seattle=Seattle_WA businesses (default); wa=all Washington businesses (used for the reported results)")
     ap.add_argument("--negatives", choices=("category", "21plus", "both"), default="both",
                     help="negative seed source: category heuristics, cleaned 21plus, or both (default)")
     ap.add_argument("--all-categories", action="store_true",
                     help="disable the relevant-category filter (default: keep only relevant "
                          "categories from data/processed/explorer/relevant_categories.tsv)")
-    ap.add_argument("--max-chars", type=int, default=2500, help="max aggregated review chars per business")
-    ap.add_argument("--min-reviews-chars", type=int, default=40, help="drop businesses with less review text")
+    ap.add_argument("--dining-weight", type=float, default=10.0,
+                    help="sample weight of the curated kid-friendly restaurants in the supervised models")
+    ap.add_argument("--min-reviews", type=int, default=1,
+                    help="drop businesses with fewer text reviews (every review of the others is used)")
     a = ap.parse_args()
 
+    if a.all_categories:
+        raise SystemExit(
+            "--all-categories is no longer supported: review features (script 24) are built for the relevant "
+            "businesses only. The earlier all-business baseline is kept in "
+            "data/processed/ml/comparison_before_after_category_filter.md."
+        )
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    biz = load_businesses(a.scope)
-    if a.all_categories:
-        print("category filter: OFF (all categories)")
-    else:
-        n0 = len(biz)
-        biz = biz[biz["category"].apply(has_relevant_category)].reset_index(drop=True)
-        print(f"category filter: kept {len(biz):,} / {n0:,} businesses with a relevant category")
+    biz = load_businesses(a.scope, relevant=not a.all_categories)
+    print("category filter: OFF (full extracts)" if a.all_categories
+          else "category filter: pre-filtered relevant dataset")
     visit_names = load_visit_seattle_venues()
     neg_21 = load_21plus_hard_negatives()
     if a.negatives in ("21plus", "both") and not neg_21:
         raise SystemExit(
             "No cleaned 21+ negatives found. Run: python scripts/09_clean_21plus_negatives.py"
         )
-    seed, seed_src = build_seed_labels(biz, visit_names, negatives=a.negatives, neg_21plus=neg_21)
+    kid_dining = load_kid_dining_positives()
+    print(f"kid-friendly dining positives available: {len(kid_dining)}")
+    seed, seed_src = build_seed_labels(biz, visit_names, negatives=a.negatives, neg_21plus=neg_21,
+                                       kid_dining=kid_dining)
     biz = biz.merge(seed.rename("seed_label"), left_on="gmap_id", right_index=True, how="left")
     biz = biz.merge(seed_src.rename("seed_source"), left_on="gmap_id", right_index=True, how="left")
     print(
@@ -399,16 +384,15 @@ def main() -> None:
         f"applied={(biz['seed_source']=='21plus_hard').sum():,}"
     )
 
-    print("aggregating reviews …")
-    ids = set(biz["gmap_id"])
-    if a.scope == "seattle":
-        corp = aggregate_reviews_seattle_parquet(ids, a.max_chars)
-    else:
-        corp = aggregate_reviews_wa_stream(ids, a.max_chars)
-
-    biz["review_text"] = biz["gmap_id"].map(corp).fillna("")
+    if not rf.available():
+        raise SystemExit("Missing review features; run scripts/24_build_review_text.py first")
+    print("loading review features (ALL reviews of each business) …")
+    gids = biz["gmap_id"].to_numpy()
+    stats = rf.load_stats().reindex(gids)
+    biz["n_reviews_text"] = stats["n_reviews_text"].fillna(0).astype(int).to_numpy()
+    biz["n_words"] = stats["n_words"].fillna(0).astype(int).to_numpy()
     biz["category_text"] = biz["category"].apply(lambda c: " ".join(c or []))
-    kid_r, adult_r = zip(*(lexicon_rates(t) for t in biz["review_text"]))
+    kid_r, adult_r = lexicon_rates(gids, biz["n_words"].to_numpy())
     biz["kid_lex_rate"] = kid_r
     biz["adult_lex_rate"] = adult_r
     biz["lexicon_score"] = biz["kid_lex_rate"] - biz["adult_lex_rate"]
@@ -419,27 +403,23 @@ def main() -> None:
         biz["lexicon_score"],
     )
     biz["lexicon_score"] = np.where(
-        biz["category"].apply(lambda c: category_hit(c, ADULT_CATEGORY_SUBSTR)),
+        biz["category"].apply(adult_category_hit),
         biz["lexicon_score"] - 0.5,
         biz["lexicon_score"],
     )
 
-    # Document for vectorizer: categories + reviews
-    biz["doc"] = (biz["category_text"].fillna("") + " \n " + biz["review_text"].fillna("")).str.strip()
-    usable = biz["doc"].str.len() >= a.min_reviews_chars
+    # Features: category TF-IDF block + TF-IDF block of the summed review bag of words
+    usable = biz["n_reviews_text"] >= a.min_reviews
     data = biz.loc[usable].copy().reset_index(drop=True)
-    print(f"businesses with enough text: {len(data):,} / {len(biz):,}")
+    print(f"businesses with review text: {len(data):,} / {len(biz):,} "
+          f"({int(data['n_reviews_text'].sum()):,} reviews used, none dropped)")
     print(f"seed labels: pos={(data['seed_label']==1).sum():,} neg={(data['seed_label']==0).sum():,} unlabeled={data['seed_label'].isna().sum():,}")
 
-    vectorizer = TfidfVectorizer(
-        max_features=8000,
-        min_df=5,
-        max_df=0.7,
-        ngram_range=(1, 2),
-        stop_words="english",
-    )
-    X = vectorizer.fit_transform(data["doc"])
-    terms = np.array(vectorizer.get_feature_names_out())
+    cat_vec = TfidfVectorizer(min_df=5, ngram_range=(1, 2), stop_words="english")
+    X_cat = cat_vec.fit_transform(data["category_text"])
+    X_rev = rf.ReviewTfidf().transform(data["gmap_id"].to_numpy())
+    X = sp.hstack([X_cat, X_rev]).tocsr()
+    terms = np.array(list(cat_vec.get_feature_names_out()) + ["rev:" + t for t in rf.vocabulary()])
     seed_arr = data["seed_label"].to_numpy(dtype=float)
 
     predictions = pd.DataFrame({
@@ -464,6 +444,9 @@ def main() -> None:
         "n_21plus_hard_available": int(len(neg_21)),
         "n_21plus_hard_in_modeled": int((data.get("seed_source") == "21plus_hard").sum()) if "seed_source" in data.columns else 0,
         "visit_seattle_venues": len(visit_names),
+        "kid_dining_positives_available": len(kid_dining),
+        "n_reviews_used": int(data["n_reviews_text"].sum()),
+        "review_vocabulary": len(rf.vocabulary()),
         "seed_source_counts": data["seed_source"].value_counts(dropna=True).to_dict() if "seed_source" in data.columns else {},
         "unsupervised": {},
         "supervised": {},
@@ -573,25 +556,52 @@ def main() -> None:
     # ---- Supervised benchmarks (CV on seed labels only) ----
     print("fitting supervised benchmarks (5-fold CV on seeds) …")
     X_lab = X[labeled_mask]
+    src_lab = data.loc[labeled_mask, "seed_source"].to_numpy()
+    is_dining = src_lab == "kid_dining_list"
+    # The curated kid-friendly restaurants are the only positives from the dining domain, and only ~60
+    # against ~5K category-based positives, so they are up-weighted (a.dining_weight) in fitting.
+    weights = np.where(is_dining, a.dining_weight, 1.0)
     if len(y_seed) >= 40 and len(np.unique(y_seed)) == 2:
-        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-        logit = LogisticRegression(max_iter=1000, class_weight="balanced")
-        yhat_l = cross_val_predict(logit, X_lab, y_seed, cv=cv, method="predict")
-        yscr_l = cross_val_predict(logit, X_lab, y_seed, cv=cv, method="predict_proba")[:, 1]
-        metrics["supervised"]["logistic_regression_cv"] = metrics_vs_seed(y_seed, yhat_l, yscr_l)
+        # stratify on label x "is a dining positive" so every fold holds some of them
+        strat = y_seed * 2 + is_dining.astype(int)
+        folds = list(StratifiedKFold(n_splits=5, shuffle=True, random_state=42).split(X_lab, strat))
 
-        svc = LinearSVC(class_weight="balanced", dual="auto")
-        yhat_s = cross_val_predict(svc, X_lab, y_seed, cv=cv, method="predict")
-        # decision function via another pass
-        yscr_s = cross_val_predict(
-            Pipeline([("clf", LinearSVC(class_weight="balanced", dual="auto"))]),
-            X_lab, y_seed, cv=cv, method="decision_function",
-        )
+        def cv_run(make):
+            pred = np.zeros(len(y_seed), dtype=int)
+            score = np.zeros(len(y_seed))
+            for tr, te in folds:
+                clf = make()
+                clf.fit(X_lab[tr], y_seed[tr], sample_weight=weights[tr])
+                pred[te] = clf.predict(X_lab[te])
+                score[te] = clf.predict_proba(X_lab[te])[:, 1] if hasattr(clf, "predict_proba") else clf.decision_function(X_lab[te])
+            return pred, score
+
+        def make_logit():
+            return LogisticRegression(max_iter=1000, class_weight="balanced")
+
+        def make_svc():
+            return LinearSVC(class_weight="balanced", dual="auto")
+
+        yhat_l, yscr_l = cv_run(make_logit)
+        metrics["supervised"]["logistic_regression_cv"] = metrics_vs_seed(y_seed, yhat_l, yscr_l)
+        yhat_s, yscr_s = cv_run(make_svc)
         metrics["supervised"]["linear_svc_cv"] = metrics_vs_seed(y_seed, yhat_s, yscr_s)
+        if is_dining.any():
+            # held-out recall on the curated kid-friendly restaurants (each is predicted by a model that never saw it)
+            metrics["kid_dining_holdout"] = {
+                "n": int(is_dining.sum()),
+                "dining_weight": a.dining_weight,
+                "recall_logistic_regression": float(yhat_l[is_dining].mean()),
+                "recall_linear_svc": float(yhat_s[is_dining].mean()),
+            }
+            for nm, col in (("lexicon_gt0", "unsup_lexicon_gt0"), ("kmeans_k2", "unsup_kmeans_k2"),
+                            ("gmm_k2", "unsup_gmm_k2"), ("nmf_topics", "unsup_nmf"),
+                            ("kmeans_k8_mapped", "unsup_kmeans_k8_mapped")):
+                metrics["kid_dining_holdout"][f"recall_{nm}"] = float(predictions[col].to_numpy()[labeled_mask][is_dining].mean())
 
         # Fit final supervised models on all seeds → score everyone
-        logit.fit(X_lab, y_seed)
-        svc.fit(X_lab, y_seed)
+        logit = make_logit().fit(X_lab, y_seed, sample_weight=weights)
+        svc = make_svc().fit(X_lab, y_seed, sample_weight=weights)
         predictions["sup_logit_pred"] = logit.predict(X)
         predictions["sup_logit_score"] = logit.predict_proba(X)[:, 1]
         predictions["sup_svc_pred"] = svc.predict(X)

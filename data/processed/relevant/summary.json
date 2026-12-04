@@ -1,0 +1,32 @@
+{
+  "businesses": {
+    "Seattle_WA": {
+      "in": 15168,
+      "kept": 5376,
+      "mb": 1.26
+    },
+    "Outside_Seattle_WA": {
+      "in": 106136,
+      "kept": 29610,
+      "mb": 6.95
+    }
+  },
+  "seeds": {
+    "seed_seattleattractions_pois.csv": {
+      "in": 14,
+      "kept": 13
+    },
+    "seed_youth_list_pois.csv": {
+      "in": 87,
+      "kept": 87
+    },
+    "seed_summer_pools_pois.csv": {
+      "in": 45,
+      "kept": 43
+    },
+    "seed_age_play_equipment.csv": {
+      "in": 170,
+      "kept": 170
+    }
+  }
+}

@@ -14,7 +14,8 @@ Outputs:
   data/processed/ml/label_model_metrics.json
   data/processed/ml/label_predictions.csv
   data/processed/ml/label_model_report.md
-  data/processed/ml/models/exposure.joblib (etc. when trainable)
+  data/processed/ml/models/label_seed/{exposure,age_group,theme}.joblib
+  (separate folder: scripts/18 owns data/processed/ml/models/*.joblib and must not be overwritten)
 """
 from __future__ import annotations
 
@@ -35,9 +36,9 @@ from sklearn.pipeline import Pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "processed" / "ml"
-MODELS = OUT / "models"
+MODELS = OUT / "models" / "label_seed"
 sys.path.insert(0, str(ROOT / "scripts"))
-from relevant_filter import filter_seed_frame  # noqa: E402
+from relevant_filter import SEED_FILES, business_path, seed_path  # noqa: E402
 
 TASKS = {
     "exposure": ["indoor", "outdoor", "mixed"],
@@ -48,14 +49,10 @@ TASKS = {
 
 def load_seed_frames() -> pd.DataFrame:
     frames = []
-    files = [
-        ("seed_seattleattractions_pois.csv", "seattleattractions"),
-        ("seed_youth_list_pois.csv", "youth_list"),
-        ("seed_summer_pools_pois.csv", "summer_pools"),
-        ("seed_age_play_equipment.csv", "play_equipment"),
-    ]
-    for name, src in files:
-        path = OUT / name
+    sources = ("seattleattractions", "youth_list", "summer_pools", "play_equipment")
+    # pre-filtered seeds (data/processed/relevant/, built by scripts/23_build_relevant_dataset.py)
+    for name, src in zip(SEED_FILES, sources):
+        path = seed_path(name)
         if not path.exists():
             print(f"skip missing {name}")
             continue
@@ -77,9 +74,7 @@ def load_seed_frames() -> pd.DataFrame:
 def load_gl_text() -> dict[str, str]:
     """gmap_id → name + categories for feature enrichment."""
     out = {}
-    path = ROOT / "data" / "processed" / "Seattle_WA.json.gz"
-    if not path.exists():
-        return out
+    path = business_path("Seattle_WA")
     with gzip.open(path, "rt", encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
@@ -170,9 +165,8 @@ def train_task(df: pd.DataFrame, col: str, allowed: list[str] | None) -> dict:
 
 def main() -> None:
     seeds = load_seed_frames()
-    n_before = len(seeds)
-    seeds = filter_seed_frame(seeds).reset_index(drop=True)
-    print(f"relevant-category filter: {len(seeds)} / {n_before} seed rows kept")
+    seeds = seeds.reset_index(drop=True)
+    print(f"seed rows (pre-filtered relevant dataset): {len(seeds)}")
     gl_text = load_gl_text()
     seeds["text"] = seeds.apply(lambda r: build_text(r, gl_text), axis=1)
 

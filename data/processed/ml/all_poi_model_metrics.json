@@ -10,6 +10,9 @@
     "cv": "stratified_5",
     "macro_f1": 0.5616124599175447,
     "weighted_f1": 0.9322322455913807,
+    "macro_f1_name_category": 0.5616124599175447,
+    "macro_f1_with_reviews": 0.5582424529792951,
+    "features": "name_category",
     "classification_report": {
       "indoor": {
         "precision": 0.5526315789473685,
@@ -56,6 +59,9 @@
     "cv": "stratified_5",
     "macro_f1": 0.407258064516129,
     "weighted_f1": 0.6560576212755479,
+    "macro_f1_name_category": 0.407258064516129,
+    "macro_f1_with_reviews": 0.3947538059939423,
+    "features": "name_category",
     "classification_report": {
       "children": {
         "precision": 0.11764705882352941,
@@ -106,19 +112,22 @@
     "n": 226,
     "task": "seasonality",
     "cv": "stratified_3",
-    "macro_f1": 0.46644187540141296,
-    "weighted_f1": 0.9338130395985018,
+    "macro_f1": 0.5395117649073535,
+    "weighted_f1": 0.932013866135477,
+    "macro_f1_name_category": 0.46644187540141296,
+    "macro_f1_with_reviews": 0.5395117649073535,
+    "features": "name_category_reviews",
     "classification_report": {
       "seasonal_other": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1-score": 0.0,
+        "precision": 0.25,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2857142857142857,
         "support": 3.0
       },
       "summer": {
-        "precision": 0.8,
+        "precision": 0.8301886792452831,
         "recall": 1.0,
-        "f1-score": 0.8888888888888888,
+        "f1-score": 0.9072164948453608,
         "support": 44.0
       },
       "winter": {
@@ -128,22 +137,22 @@
         "support": 3.0
       },
       "yearround": {
-        "precision": 0.9941176470588236,
-        "recall": 0.9602272727272727,
-        "f1-score": 0.976878612716763,
+        "precision": 0.9880952380952381,
+        "recall": 0.9431818181818182,
+        "f1-score": 0.9651162790697675,
         "support": 176.0
       },
-      "accuracy": 0.9424778761061947,
+      "accuracy": 0.9336283185840708,
       "macro avg": {
-        "precision": 0.4485294117647059,
-        "recall": 0.4900568181818182,
-        "f1-score": 0.46644187540141296,
+        "precision": 0.5170709793351302,
+        "recall": 0.5691287878787878,
+        "f1-score": 0.5395117649073535,
         "support": 226.0
       },
       "weighted avg": {
-        "precision": 0.9299323269130662,
-        "recall": 0.9424778761061947,
-        "f1-score": 0.9338130395985018,
+        "precision": 0.9344383353608601,
+        "recall": 0.9336283185840708,
+        "f1-score": 0.932013866135477,
         "support": 226.0
       }
     }

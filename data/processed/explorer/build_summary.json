@@ -1,9 +1,13 @@
 {
-  "n_kept": 31073,
-  "n_seattle": 4429,
-  "n_outside": 26644,
-  "n_excluded_adult": 3910,
+  "n_kept": 32106,
+  "n_seattle": 4648,
+  "n_outside": 27458,
+  "n_excluded_adult": 2712,
+  "n_kept_kid_dining_gold_despite_adult_flag": 24,
   "n_excluded_not_relevant_category": 0,
   "n_relevant_categories": 513,
-  "n_skipped_no_coords": 0
+  "n_skipped_no_coords": 0,
+  "n_removed_repeated_gmap_id": 93,
+  "n_merged_duplicate_listings": 75,
+  "n_places_with_merged_listings": 75
 }

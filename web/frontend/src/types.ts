@@ -2,7 +2,7 @@ export type Scope = "seattle" | "wa";
 
 export type Exposure = "indoor" | "outdoor" | "mixed";
 export type AgeGroup = "preschoolers" | "children" | "youth" | "mixed_age";
-export type Seasonality = "summer" | "winter" | "yearround" | "seasonal_other";
+export type Seasonality = "summer" | "winter" | "yearround";
 export type TransportMode = "WALKING" | "DRIVING" | "TRANSIT" | "BICYCLING";
 
 export interface Poi {
@@ -43,8 +43,18 @@ export interface WeatherPayload {
   }>;
 }
 
+export type SortBy =
+  | "weather"
+  | "name"
+  | "name_desc"
+  | "rating"
+  | "distance"
+  | "indoor"
+  | "outdoor";
+
 export interface Filters {
   scope: Scope;
+  sortBy: SortBy;
   groups: string[];
   themes: string[];
   ageGroups: string[];
@@ -52,4 +62,50 @@ export interface Filters {
   exposures: string[];
   accessibility: string[];
   query: string;
+}
+
+/** Offline details from the Google Local dataset (GET /api/place/{gmap_id}). */
+export interface DatasetPlace {
+  address: string | null;
+  price: string | null;
+  description: string | null;
+  hours: [string, string][] | null;
+  features: string[];
+  status: "permanently_closed" | "temporarily_closed" | null;
+  rating: number | null;
+  n_reviews: number | null;
+  reviews: { author: string; rating: number; text: string; date: string | null }[];
+  /** Reviewer photo URLs without a size suffix; append "=w640". */
+  photos: string[];
+}
+
+export interface PlaceReview {
+  author: string;
+  authorUrl?: string;
+  rating: number | null;
+  text: string;
+  when?: string;
+}
+
+export interface PlacePhoto {
+  url: string;
+  credit?: string;
+}
+
+/** One normalised source (Google Places live, or the offline dataset) rendered by the card. */
+export interface PlaceInfo {
+  source: "google" | "dataset";
+  address?: string;
+  phone?: string;
+  website?: string;
+  mapsUrl?: string;
+  rating?: number | null;
+  ratingCount?: number | null;
+  summary?: string;
+  price?: string;
+  status?: "permanently_closed" | "temporarily_closed" | null;
+  hours?: string[];
+  features?: string[];
+  photos: PlacePhoto[];
+  reviews: PlaceReview[];
 }

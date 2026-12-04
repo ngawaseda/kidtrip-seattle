@@ -1,4 +1,5 @@
-import type { Filters, Scope } from "../types";
+import type { Filters, Scope, SortBy } from "../types";
+import type { LocState } from "../lib/useUserLocation";
 import { MultiSelect } from "./MultiSelect";
 
 interface Props {
@@ -6,23 +7,33 @@ interface Props {
   onChange: (next: Filters) => void;
   groupOptions: { value: string; label: string }[];
   themeOptions: string[];
+  loc: LocState;
+  onLocate: () => void;
 }
 
-const AGE = ["preschoolers", "children", "youth", "mixed_age"];
-const SEASON = ["summer", "winter", "yearround", "seasonal_other"];
-const EXPOSURE = ["indoor", "outdoor", "mixed"];
-const ACCESS = [
-  { value: "wheelchair_friendly", label: "wheelchair friendly" },
-  { value: "stroller_friendly", label: "stroller friendly" },
-  { value: "transit_accessible", label: "transit accessible" },
-  { value: "parking_available", label: "parking available" },
+const SORTS: { value: SortBy; label: string }[] = [
+  { value: "weather", label: "Weather-aware (default)" },
+  { value: "name", label: "Name, A to Z" },
+  { value: "name_desc", label: "Name, Z to A" },
+  { value: "rating", label: "Rating, high to low" },
+  { value: "distance", label: "Distance from my location" },
+  { value: "indoor", label: "Indoor first" },
+  { value: "outdoor", label: "Outdoor first" },
 ];
+
+const AGE = ["preschoolers", "children", "youth", "mixed_age"];
+const SEASON = ["summer", "winter", "yearround"];
+const EXPOSURE = ["indoor", "outdoor", "mixed"];
+// Only the wheelchair flag has data (Seattle POIs); the other flags matched nothing.
+const ACCESS = [{ value: "wheelchair_friendly", label: "wheelchair friendly" }];
 
 export function FilterPanel({
   filters,
   onChange,
   groupOptions,
   themeOptions,
+  loc,
+  onLocate,
 }: Props) {
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
   const activeCount =
@@ -48,6 +59,32 @@ export function FilterPanel({
 
   return (
     <aside className="panel filters">
+      <h2 className="section-title">Sort</h2>
+      <label className="field">
+        <span>Sort results by</span>
+        <select value={filters.sortBy} onChange={(e) => set({ sortBy: e.target.value as SortBy })}>
+          {SORTS.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      {filters.sortBy === "distance" && (
+        <p className="muted sort-note">
+          {loc.status === "ok" && "Nearest first, measured from your current location."}
+          {(loc.status === "loading" || loc.status === "idle") && "Finding your location…"}
+          {loc.status === "unavailable" && (
+            <>
+              {loc.message} Showing the default order.{" "}
+              <button type="button" className="link" onClick={onLocate}>
+                Try again
+              </button>
+            </>
+          )}
+        </p>
+      )}
+
       <div className="filters-head">
         <h2>Filters</h2>
         {activeCount > 0 && (

@@ -2,112 +2,127 @@
   "scope": "wa",
   "negatives": "both",
   "category_filter": "relevant_categories",
-  "n_businesses_total": 34882,
-  "n_businesses_modeled": 34266,
-  "n_seed_pos": 5077,
-  "n_seed_neg": 3901,
+  "n_businesses_total": 34885,
+  "n_businesses_modeled": 34225,
+  "n_seed_pos": 5248,
+  "n_seed_neg": 2559,
   "n_21plus_hard_available": 228,
   "n_21plus_hard_in_modeled": 64,
   "visit_seattle_venues": 43,
+  "kid_dining_positives_available": 60,
+  "n_reviews_used": 4118549,
+  "review_vocabulary": 6000,
   "seed_source_counts": {
-    "category_kid": 5003,
-    "category_adult": 3699,
-    "conflict_adult": 138,
+    "category_kid": 5114,
+    "category_adult": 2470,
     "visit_seattle": 74,
-    "21plus_hard": 64
+    "21plus_hard": 64,
+    "kid_dining_list": 60,
+    "conflict_adult": 25
   },
   "unsupervised": {
     "lexicon_gt0": {
-      "n": 8978,
-      "accuracy": 0.97293383827133,
-      "precision": 0.9630268199233717,
-      "recall": 0.9901516643687217,
-      "f1": 0.9764008934641157,
-      "roc_auc": 0.9891964439757951
+      "n": 7807,
+      "accuracy": 0.9865505315742282,
+      "precision": 0.9917766303308472,
+      "recall": 0.9881859756097561,
+      "f1": 0.989978047150902,
+      "roc_auc": 0.994758009750379
     },
     "lexicon_seedthr": {
-      "n": 8978,
-      "accuracy": 0.9707061706393406,
-      "precision": 0.9794820717131474,
-      "recall": 0.9684853259799094,
-      "f1": 0.9739526592057046,
-      "roc_auc": 0.9891964439757951,
-      "threshold": 0.36063648674165755
+      "n": 7807,
+      "accuracy": 0.9856539003458434,
+      "precision": 0.9947976878612717,
+      "recall": 0.9838033536585366,
+      "f1": 0.9892699750910136,
+      "roc_auc": 0.994758009750379,
+      "threshold": 0.1877585297334151
     },
     "kmeans_k2": {
-      "n": 8978,
-      "accuracy": 0.9576743149922031,
-      "precision": 0.9475890985324947,
-      "recall": 0.9793184951743156,
-      "f1": 0.9631925610228593
+      "n": 7807,
+      "accuracy": 0.9204560010247214,
+      "precision": 0.9018586069133229,
+      "recall": 0.989329268292683,
+      "f1": 0.9435711040436165
     },
     "gmm_k2": {
-      "n": 8978,
-      "accuracy": 0.7992871463577634,
-      "precision": 0.7411279634810779,
-      "recall": 0.9913334646444751,
-      "f1": 0.8481631277384564,
-      "roc_auc": 0.889117485620193
+      "n": 7807,
+      "accuracy": 0.7700781350070449,
+      "precision": 0.8315728826579605,
+      "recall": 0.8250762195121951,
+      "f1": 0.8283118125298901,
+      "roc_auc": 0.7882411074257284
     },
     "nmf_topics": {
-      "n": 8978,
-      "accuracy": 0.9414123412786812,
-      "precision": 0.9109626151345493,
-      "recall": 0.9935000984833563,
-      "f1": 0.9504428113811947,
-      "roc_auc": 0.9852665768493071
+      "n": 7807,
+      "accuracy": 0.9059818111950814,
+      "precision": 0.986212839293408,
+      "recall": 0.8723323170731707,
+      "f1": 0.925783619817998,
+      "roc_auc": 0.9805540464548842
     },
     "kmeans_k8_mapped": {
-      "n": 8978,
-      "accuracy": 0.9191356649587882,
-      "precision": 0.8767099567099567,
-      "recall": 0.9972424660232421,
-      "f1": 0.9330998894213048
+      "n": 7807,
+      "accuracy": 0.9374919943640323,
+      "precision": 0.9257602862254025,
+      "recall": 0.9860899390243902,
+      "f1": 0.9549732422956265
     }
   },
   "supervised": {
     "logistic_regression_cv": {
-      "n": 8978,
-      "accuracy": 0.9780574738249054,
-      "precision": 0.9748929544569872,
-      "recall": 0.9866062635414615,
-      "f1": 0.980714635340186,
-      "roc_auc": 0.9954009459148392
+      "n": 7807,
+      "accuracy": 0.9910336877161522,
+      "precision": 0.9961671138367191,
+      "recall": 0.9904725609756098,
+      "f1": 0.9933116759029238,
+      "roc_auc": 0.9979705326251679
     },
     "linear_svc_cv": {
-      "n": 8978,
-      "accuracy": 0.9797282245488973,
-      "precision": 0.9747817652764307,
-      "recall": 0.9897577309434705,
-      "f1": 0.9822126661454261,
-      "roc_auc": 0.997097202441539
+      "n": 7807,
+      "accuracy": 0.9916741385935699,
+      "precision": 0.9961707830748612,
+      "recall": 0.9914253048780488,
+      "f1": 0.9937923789513895,
+      "roc_auc": 0.9978274162687405
     }
   },
   "comparison": {
     "lexicon_gt0": {
-      "agree_with_logit": 0.6994396778147435,
-      "agree_with_svc": 0.6918227981089127,
-      "f1_vs_seed": 0.9764008934641157
+      "agree_with_logit": 0.5805113221329438,
+      "agree_with_svc": 0.5845142439737034,
+      "f1_vs_seed": 0.989978047150902
     },
     "kmeans_k2": {
-      "agree_with_logit": 0.9701745170139496,
-      "agree_with_svc": 0.9532773011148077,
-      "f1_vs_seed": 0.9631925610228593
+      "agree_with_logit": 0.8067494521548576,
+      "agree_with_svc": 0.7825858290723156,
+      "f1_vs_seed": 0.9435711040436165
     },
     "gmm_k2": {
-      "agree_with_logit": 0.7990719663806689,
-      "agree_with_svc": 0.795657503064262,
-      "f1_vs_seed": 0.8481631277384564
+      "agree_with_logit": 0.4766398831263696,
+      "agree_with_svc": 0.4843243243243243,
+      "f1_vs_seed": 0.8283118125298901
     },
     "nmf_topics": {
-      "agree_with_logit": 0.8949104068172532,
-      "agree_with_svc": 0.8872351602171249,
-      "f1_vs_seed": 0.9504428113811947
+      "agree_with_logit": 0.7466471877282688,
+      "agree_with_svc": 0.7294375456537618,
+      "f1_vs_seed": 0.925783619817998
     },
     "kmeans_k8_mapped": {
-      "agree_with_logit": 0.8890153504932002,
-      "agree_with_svc": 0.8929551158582851,
-      "f1_vs_seed": 0.9330998894213048
+      "agree_with_logit": 0.7919649379108838,
+      "agree_with_svc": 0.7737618699780862,
+      "f1_vs_seed": 0.9549732422956265
     }
+  },
+  "kid_dining_holdout": {
+    "n": 60,
+    "dining_weight": 10.0,
+    "recall_logistic_regression": 0.4,
+    "recall_linear_svc": 0.45,
+    "recall_lexicon_gt0": 0.4,
+    "recall_kmeans_k2": 0.3333333333333333,
+    "recall_gmm_k2": 0.3333333333333333,
+    "recall_nmf_topics": 0.0,
+    "recall_kmeans_k8_mapped": 0.11666666666666667
   }
 }

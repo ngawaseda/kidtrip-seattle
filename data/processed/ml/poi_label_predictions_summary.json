@@ -1,86 +1,87 @@
 {
-  "n": 34983,
+  "n": 34986,
   "scope": "all",
   "category_filter": "relevant_categories",
-  "seconds": 5.3,
+  "seconds": 6.2,
   "label_counts": {
     "exposure": {
-      "indoor": 21643,
-      "outdoor": 12170,
-      "mixed": 1170
+      "indoor": 21636,
+      "outdoor": 12177,
+      "mixed": 1173
     },
     "age_group": {
-      "mixed_age": 33403,
-      "youth": 1024,
+      "mixed_age": 33405,
+      "youth": 1025,
       "children": 406,
       "preschoolers": 150
     },
     "seasonality": {
-      "yearround": 32933,
-      "seasonal_other": 1846,
-      "summer": 152,
-      "winter": 52
+      "yearround": 32947,
+      "summer": 365,
+      "seasonal_other": 1618,
+      "winter": 56
     }
   },
   "origin_counts": {
     "exposure": {
       "category_default": 27226,
-      "model": 7643,
+      "model": 7634,
       "seed": 107,
-      "keyword_rule": 7
+      "keyword_rule": 7,
+      "review_keyword": 12
     },
     "age_group": {
       "category_default": 27205,
-      "model": 7591,
+      "model": 7594,
       "seed": 102,
       "keyword_rule": 85
     },
     "seasonality": {
       "category_default": 27375,
-      "keyword_rule": 663,
+      "model": 7088,
       "seed": 106,
-      "model": 6839
+      "keyword_rule": 417
     }
   },
   "by_region": {
     "seattle": {
-      "n": 5375,
+      "n": 5376,
       "exposure": {
         "indoor": 4077,
         "outdoor": 1183,
-        "mixed": 115
+        "mixed": 116
       },
       "age_group": {
-        "mixed_age": 5152,
+        "mixed_age": 5153,
         "youth": 166,
         "children": 44,
         "preschoolers": 13
       },
       "seasonality": {
-        "yearround": 5125,
-        "seasonal_other": 225,
-        "summer": 23,
+        "yearround": 5126,
+        "summer": 54,
+        "seasonal_other": 194,
         "winter": 2
       }
     },
     "outside": {
-      "n": 29608,
+      "n": 29610,
       "exposure": {
-        "outdoor": 10987,
-        "indoor": 17566,
-        "mixed": 1055
+        "outdoor": 10994,
+        "indoor": 17559,
+        "mixed": 1057
       },
       "age_group": {
-        "mixed_age": 28251,
-        "youth": 858,
+        "mixed_age": 28252,
+        "youth": 859,
         "children": 362,
         "preschoolers": 137
       },
       "seasonality": {
-        "yearround": 27808,
-        "seasonal_other": 1621,
-        "summer": 129,
-        "winter": 50
+        "yearround": 27821,
+        "seasonal_other": 1424,
+        "summer": 311,
+        "winter": 54
       }
     }
   },

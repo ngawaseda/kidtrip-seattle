@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---- Course format: 11pt, letter, >= 1-inch margins, <= 6 pages excluding references ----
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.02}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries KidTrip Seattle: A Weather-Aware Family Outing Explorer with Learned POI Labels}\\[2pt]
+Final Report --- Team 162\\
+Thi Linh Nga Nguyen, Caroline Louisa Bell, Jacob Riedl\\
+\small Code: \url{https://github.com/ngawaseda/kidtrip-seattle} (branch \texttt{feat/poi-labels-explorer})
+\end{center}
+\vspace{-8pt}
+
+% =====================================================================
+\section{Introduction}
+Families in Seattle repeatedly ask: \emph{where can we go today that suits our kids and the weather?} Answering takes several tools: a map app, parenting sites with kid-approved lists, the parks site and a weather app. Kid lists are trustworthy but short and static; map apps rank places for adults, and ``good for kids'' cannot separate a toddler from a teenager, an indoor museum from an open playground, or a summer-only spray park from a year-round library. On a rainy, hot or cold day parents need \emph{indoor} options; pediatric guidance commonly cited by parenting sources is to keep children indoors at a heat index $\ge 90^\circ$F (32\,$^\circ$C) or a wind chill $\le 20^\circ$F ($-6.5^\circ$C).
+
+\textbf{KidTrip Seattle} turns the public Google Local dataset (121K Washington businesses, 16.5M reviews)~\cite{googlelocal}, Seattle open data and a handful of curated kid lists into a \emph{labelled catalogue of 32{,}106 family-relevant places} (4{,}648 in Seattle). Each place carries an exposure (indoor/outdoor/mixed), age group, seasonality, accessibility flag and category group, and adult-only venues are removed. A web explorer filters the catalogue by these labels, lets parents tick a shortlist, draws it on Google Maps with walking/driving/transit/bicycling directions, and re-ranks results from the live National Weather Service (NWS) forecast so that indoor places rise to the top when it is unsafe or wet outside.
+
+% =====================================================================
+\section{Problem Definition}
+\textbf{Jargon-free version (Heilmeier \#1).} Given where a family is and what the weather is doing, show a trustworthy list of places suitable for their children, push the dry and comfortable ones to the top when the weather is bad, and never list bars or other adult-only venues.
+
+\textbf{Formal version.} Let $V$ be the Washington POIs, each with a name, coordinates, Google categories and reviews, and let $V_s\subset V$ ($|V_s|\approx 300$) carry gold labels from curated lists. We learn $f(v)=(a_v,e_v,g_v,s_v,\mathcal{A}_v,\kappa_v)$: adult-only flag, exposure (indoor/outdoor/mixed), age group (preschool/children/youth/mixed), seasonality (summer/winter/year-round), accessibility flags and one of nine category groups, maximizing agreement with held-out gold labels, with no adult-only place labelled family and only public data. Given filters $\Phi$, weather $w$ and travel mode $m$, the system returns the places satisfying $\Phi$ ordered by $\big(\rho(w)\,r(e_v),\ \pi(s_v,\text{month}),\ -\text{rating}_v\big)$, where $\rho(w)=\mathbb 1[\,p\ge 50\ \lor\ \text{rain text}\ \lor\ \text{HI}\ge 90\ \lor\ \text{WC}\le 20\,]$ ($p$ is rain probability), $r$ ranks indoor $<$ mixed $<$ outdoor and $\pi$ is a soft season penalty; it then routes the user's selection in mode $m$.
+
+% =====================================================================
+\section{Literature Survey}
+\textbf{Itinerary planning.} Aurigo~\cite{aurigo} pairs recommendation with an interactive map and was preferred to Google Maps by most participants; PersTour~\cite{perstour} and the orienteering survey~\cite{gunawan} frame tours as time-budgeted routing. All model adult travelers and ignore weather and children's ages.
+\textbf{Weather-aware recommendation.} STS~\cite{braunhofer}, Rank-GeoFM with weather~\cite{trattner} and gTravel~\cite{gtravel} show that weather improves POI suggestions, but they rank for adults or generic groups from a learned weather response; we use explicit, explainable pediatric thresholds.
+\textbf{Families and children.} INTRIGUE~\cite{intrigue} and Tseng et al.~\cite{tseng} show that family needs and children's ages shape trips; Tucker and Gilliland~\cite{tucker}, Goodman et al.~\cite{goodman}, Aylen et al.~\cite{aylen} and the Holiday Climate Index~\cite{hci} link weather to children's activity, zoo visits and comfort. None provides a labelled catalogue of kid-suitable places.
+\textbf{Labeling with little supervision.} Distant supervision~\cite{mintz}, Snorkel~\cite{snorkel} and positive--unlabeled learning~\cite{elkan} train from lists and heuristics. Our label cascade follows that spirit but is simpler, because our gold set is too small to fit a probabilistic label model (Sec.~\ref{sec:concl}).
+\textbf{Visualization.} Verbert et al.~\cite{verbert} show that visual exploration improves recommendation effectiveness, so we favor controllable filters and a map shortlist. \textbf{Gap:} no system combines child-age suitability learned from public data, live pediatric weather rules and travel-mode directions in one explainable interface.
+
+% =====================================================================
+\section{Data: Collection, Wrangling and Cleaning}\label{sec:data}
+Figure 1 shows the pipeline; this section covers its first three stages, and Table~1 lists every source.
+\begin{center}
+\begin{tikzpicture}[node distance=3.5mm and 7mm, font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7.5mm, text width=3.5cm, fill=gray!8},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (a) {\textbf{Sources}\\Google Local WA (121K),\\Seattle open data, kid lists, 21+ lists};
+\node[box, right=of a] (b) {\textbf{Relevance filter}\\3{,}295 $\to$ 513 categories\\(34.9K businesses)};
+\node[box, right=of b] (c) {\textbf{Adult filter}\\word-boundary categories,\\name cues, 21+ negatives};
+\node[box, below=of a] (d) {\textbf{Label cascade}\\seed $\to$ category default\\$\to$ TF-IDF+LR $\to$ keyword};
+\node[box, right=of d] (e) {\textbf{Catalogue}\\32{,}106 POIs: exposure, age,\\season, access., 9 groups};
+\node[box, right=of e] (f) {\textbf{Explorer}\\FastAPI + React + Maps\\+ live NWS weather rules};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c.south) |- ++(0,-2.5mm) -| (d.north);
+\draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}\\[-1pt]
+{\footnotesize Figure 1: End-to-end pipeline (scripts \texttt{01}--\texttt{27} in the repository).}
+\end{center}
+\vspace{-2pt}
+{\footnotesize Table 1: Data sources, how each was collected, and what it is used for.}\\[1pt]
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.3cm} L@{}}
+\toprule
+Source & Collection & Size, time span and role\\
+\midrule
+Google Local WA~\cite{googlelocal} & download (2 gz files) & 121{,}304 places (27 MB) and 16.5M reviews (1.3 GB), 1999--2021; places, categories, reviews, wheelchair flags\\
+Seattle Parks open data (data.gov) & manual CSV/GeoJSON download & play equipment 753 rows at 205 play areas, 158 play-area polygons, 1{,}044 park-feature rows (10 spray features), 27 libraries; age and summer seeds\\
+Seattle Business Licenses (data.gov) and WA Liquor and Cannabis Board lists & manual download & 5{,}937 city and 796 state-only rows; adult-only negatives\\
+Six curated family lists (ParentMap, Visit Seattle, \dots) & web scrape, HTML kept & about 300 places; gold labels\\
+Kid-friendly dining list (ParentMap, Seattle's Child, Infatuation, \dots) & curated CSV from teammates, 10 sources & 96 restaurants, cafes and taprooms in WA; 58 rows $\to$ 60 positives\\
+NWS hourly forecast; Google Maps, Routes, Places & live APIs & queried at run time, not stored\\
+\bottomrule
+\end{tabularx}}\par
+\vspace{2pt}
+\textbf{Ingest and split.} Both Google files are parsed line by line (no malformed line among 121{,}304 and 16.5M) and the metadata is split by address into 15{,}168 Seattle and 106{,}136 other records; the 2.6M Seattle reviews go to Parquet and everything is loaded into a shared Postgres database. Open data and scraped pages stay unmodified in \texttt{data/raw}.
+
+\textbf{Validate and de-duplicate.} Missing values stay missing instead of being imputed, 18 coordinates outside Washington are discarded, and each \texttt{gmap\_id} is kept once (the dump repeats 662 records). The catalogue build drops 93 repeated rows and merges 75 duplicate listings (same name within 60\,m) into the more-reviewed one, adding review counts, weighting the rating and pooling reviews for the place card.
+
+\textbf{Relevance filter.} We read all 3{,}414 category strings (3{,}295 once adult-only ones are removed) and kept the 513 that suit a child or family outing: 254 \emph{core} (parks, trails, museums, playgrounds, sports, farms, tours, \dots) and 259 \emph{dining}. Dentists, doctors, repair shops and similar are dropped, leaving 34{,}882 businesses (29\%; 34{,}885 with three gold taprooms, see below). Rules then group the 513 categories into nine groups (Restaurant 221 categories, Nature 74, Physical activity 65, Recreation 64, Cafe \& sweets 37, Sightseeing 21, Tours \& rentals 17, Services 9, Shopping 5).
+
+\textbf{Adult-only places.} Seattle business licences (with NAICS codes) and the WA Liquor and Cannabis Board lists were downloaded by hand. Licences are joined to the state liquor, cannabis and tobacco/vapor records by normalised address and trade name, filtered by NAICS codes for bars, breweries, wineries, distilleries, tobacco and liquor retail (barbers and snack bars excluded), and merged with state-only rows whose names sound adult (bar, tavern, lounge, dispensary). A city row must have a street number plus name similarity $\ge 90$, or a reliable NAICS code; restaurants that merely serve alcohol are only flagged. This gives 874 hard adult-only negatives (709 city, 165 state), of which 228 match a Google business by normalised name and address tokens. The final adult filter adds word-boundary category rules (bar or pub as \emph{primary} category, or an adult secondary category with no core category) and name cues (winery, taproom, cannabis), and removes 2{,}712 places.
+
+\textbf{Gold labels and accessibility.} List pages are scraped (raw HTML kept), parsed and matched to Google places by normalised name and address. Seattle Parks equipment rows still in use (741 of 753) are aggregated per play area: design age 2--5 $\to$ preschool, 5--12 $\to$ children, 12--18 $\to$ youth, and two or more bands $\to$ mixed; areas are matched to Google by name tokens and distance (170 areas, 102 matched). Seeds are limited to relevant categories, leaving 254, 262 and 226 gold labels; the wheelchair flag comes from Google \texttt{MISC}.
+
+\textbf{Kid-friendly dining list.} A teammate-curated CSV of 96 restaurants, cafes and family taprooms in Seattle and other WA cities (play space, kids menu or kids-eat deals) is matched to Google by normalised name plus street, city or branch (near-identical spellings only inside the city): 58 rows match 60 businesses, the rest are absent from the 2021 dump. As explicit evidence these businesses are family-friendliness positives and override bar, brewery and 21+ labels: 24 stay in the catalogue despite the adult filter and 3 stay in the relevant set with a Bar, Brewery or Beer-store category.
+
+% =====================================================================
+\section{Exploratory Data Analysis}\label{sec:eda}
+Before modeling we profiled every input (script \texttt{26}); each finding below changed a design choice.
+
+\textbf{Most of the dump is not leisure.} The 121{,}304 records use 3{,}414 categories (2.25 per place) with a heavy tail: the top 20 categories hold only 18\% of assignments and 13\% of categories occur once. Restaurant is the most common (6.0\%), then tourist attraction and park (2.7\% each), then coffee shops, gas stations and auto repair; only 28.8\% of records have a relevant category. $\Rightarrow$ Filter before modeling.
+
+\textbf{Missing, stale and uninformative fields.} Price and description are missing for 82\% of places, hours for 23\% and attributes for 19\%; 6.7\% of places are flagged closed; ratings average 4.30 and 80\% of places score $\ge 4$. $\Rightarrow$ Price and description are not features, hours are display-only, closed places get a badge and rating is only a tie-breaker.
+
+\textbf{Reviews are plentiful, skewed and old.} Of 16.5M reviews, 58\% have text (median 15 words), 3\% a photo and 13\% an owner reply; 98\% date from 2016--2021 (Fig.~2a). The median place has 34 reviews (mean 136), 12\% have fewer than five and the top 1\% hold 19\% of all reviews. $\Rightarrow$ Review text is a secondary feature, but we use every text review (4.1M for the 34.9K relevant places), and the data end in 2021.
+
+\textbf{Gold labels are few and imbalanced} (Fig.~2b). Of 254 exposure seeds 90\% are outdoor (21 indoor, 5 mixed); of 262 age seeds 60\% are mixed-age (68 youth, 23 children, 13 preschool); of 226 season seeds 78\% are year-round (44 summer, 3 winter). Always guessing the majority class scores 0.90, 0.60 and 0.78 accuracy. Of the 5{,}248 family-friendliness positives 97\% are category-based and only 60 are kid-friendly restaurants. $\Rightarrow$ We report macro-F1 and up-weight the 60 restaurants.
+
+\textbf{Open data covers parks and Seattle only.} Play-equipment design ages are 2--5 (239 rows), 5--12 (255) and 2--12 (259), none 12--18, so youth labels come only from lists; all 228 matched adult negatives are in Seattle. $\Rightarrow$ Elsewhere, adult detection relies on categories and names.
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=1cm]
+  % (a) reviews per year, millions
+  \foreach \i/\yr/\v in {0/2015/0.19, 1/2016/0.76, 2/2017/2.30, 3/2018/4.09, 4/2019/4.84, 5/2020/2.91, 6/2021/1.27} {
+    \fill[blue!55] (\i*0.62,0) rectangle ++(0.46,\v*0.5);
+    \node[below, rotate=45, anchor=north east, inner sep=1pt] at (\i*0.62+0.3,0) {\yr};
+  }
+  \draw (-0.1,0)--(4.5,0); \draw (-0.1,0)--(-0.1,2.5);
+  \node[above] at (2.2,2.55) {(a) Reviews per year (millions)};
+  \node[left] at (-0.1,2.42) {4.8}; \node[left] at (-0.1,0) {0};
+  % (b) gold-label shares
+  \def\bx{6.4}
+  \foreach \row/\name/\a/\b/\c/\d in {2/Exposure/89.8/8.3/2.0/0, 1.1/Age group/60.3/26.0/8.8/5.0, 0.2/Season/77.9/19.5/1.3/1.3} {
+    \node[left] at (\bx-0.05,\row+0.3) {\name};
+    \fill[blue!70] (\bx,\row) rectangle ++(\a*0.045,0.6);
+    \fill[blue!40] (\bx+\a*0.045,\row) rectangle ++(\b*0.045,0.6);
+    \fill[gray!45] (\bx+\a*0.045+\b*0.045,\row) rectangle ++(\c*0.045,0.6);
+    \fill[gray!25] (\bx+\a*0.045+\b*0.045+\c*0.045,\row) rectangle ++(\d*0.045,0.6);
+  }
+  \node[above] at (\bx+2.25,2.7) {(b) Gold-label class shares};
+  \node[right, text=white] at (\bx+0.05,2.3) {outdoor 90\%}; \node[right, text=white] at (\bx+0.05,1.4) {mixed-age 60\%}; \node[right, text=white] at (\bx+0.05,0.5) {year-round 78\%};
+\end{tikzpicture}\\[-1pt]
+{\footnotesize Figure 2: (a) 98\% of reviews are from 2016--2021. (b) Largest class per task (dark), then the next classes in order (lighter).}
+\end{center}
+
+% =====================================================================
+\section{Proposed Method}
+\subsection{Intuition: why this should be better}
+(1) \emph{Lists do not scale, categories do:} curated lists cover hundreds of venues, so they become gold seeds while category rules plus a text classifier label the other $\sim$35K places. (2) \emph{Relevance before modeling:} about 70\% of a statewide business dump is non-leisure, so filtering first makes every model and UI filter work on what parents browse. (3) \emph{Transparent weather rules} grounded in pediatric thresholds are easier to trust than a learned weather response and can explain themselves (``heat index 93$^\circ$F $\ge$ 90$^\circ$F'').
+
+\subsection{Label models and family score}
+\textbf{(1) Label cascade} (exposure, age group, seasonality). For each POI the first available source wins: (a) \emph{seed override} from curated lists / play-equipment age design; (b) \emph{category default}, a hand-written table (e.g., \emph{Library}$\to$indoor, year-round; \emph{Playground}$\to$outdoor); (c) a \emph{TF-IDF (1--2-gram) + logistic-regression} model on name and categories, trained on the seeds with class balancing and accepted when confidence $\ge 0.40$ (0.45 for seasonality); (d) \emph{keyword rules} on the name text. Reviews enter in two ways, always using \emph{all} reviews: script~24 turns every text review of every business (4.1M reviews, 34{,}225 businesses) into term counts over a 6{,}000-term uni/bigram vocabulary, and their TF-IDF is appended to a task's model features only if it raises seed-CV macro-F1 by $\ge .03$; summed review keywords (indoor/outdoor mentions) fill in exposure where the name gives no cue. \textbf{(2) Family-friendliness score.} In parallel we compare five unsupervised models (review-lexicon score, $k$-means $k{=}2,8$, Gaussian mixture on SVD, NMF topics) with supervised logistic regression and linear SVM on category plus all-review TF-IDF; positives are the Visit Seattle list, kid categories and the 60 kid-friendly restaurants (sample weight 10), negatives are adult categories and 21+ lists. The supervised score is attached to each POI as a secondary signal.
+
+\subsection{Weather rules and ranking}
+The backend (FastAPI) fetches the NWS hourly forecast for the viewer's location and computes the \emph{heat index} (Rothfusz regression on temperature $T$ in $^\circ$F and relative humidity RH, for $T\ge 80^\circ$F) and the \emph{wind chill} (NWS formula $35.74+0.6215\,T-35.75\,u^{0.16}+0.4275\,T\,u^{0.16}$, for $T\le 50^\circ$F and wind speed $u\ge 3$\,mph). \texttt{recommend\_indoor} is true if rain probability $\ge 50\%$, the forecast text mentions rain/shower/snow/storm, HI $\ge 90^\circ$F or WC $\le 20^\circ$F, and the reasons appear in a weather strip. The front end then sorts indoor $\to$ mixed $\to$ outdoor, softly penalizes out-of-season places, breaks ties by rating and dims outdoor places.
+
+\subsection{Interface}
+A React (Vite, TypeScript) app on a FastAPI backend with three columns: sort and filters (scope, search, category group, theme, age, season, indoor/outdoor, wheelchair), results, and the map with the route panel. Clicking a result or marker opens one \emph{place card} with photos, reviews, hours and contact links fetched on demand from Google Places, falling back to dataset fields (address, hours, amenities, review snippets labelled 2010--2021). Ticked places form a reorderable route in four travel modes that starts at the user's location (Google Routes API) or at the first place. The Maps key stays in a git-ignored \texttt{.env}.
+
+\subsection{Implementation and reproducibility}
+Numbered Python scripts (\texttt{01}--\texttt{27}) share one relevance module: \texttt{23} writes the compact \texttt{relevant/} folder, \texttt{18} trains and applies the label models, \texttt{19} builds the explorer files, and \texttt{21}, \texttt{22} and \texttt{26} regenerate every number in Sec.~\ref{sec:eda} and~\ref{sec:eval}. Curated lists and per-business review counts are checked in, the multi-GB raw reviews are not. Every label records its source.
+
+% =====================================================================
+\section{Evaluation}\label{sec:eval}
+\subsection{Testbed and questions}
+\textbf{Testbed.} The catalogue and gold seeds of Sec.~\ref{sec:data} (254, 262 and 226 labels), 8{,}978 weakly labelled businesses for the family-friendliness benchmark, the NWS heat-index and wind-chill charts, and the FastAPI app run in-process on a laptop; scripts \texttt{08--22} reproduce all numbers. \textbf{Questions.} Q1: which label source is most accurate, and does the cascade help? Q2: does filtering to relevant categories change the family-friendliness models? Q3: how much of the catalogue is labelled by strong evidence? Q4: do well-known venues get sensible labels? Q5: does the adult filter leak, and is it over-aggressive? Q6: is the catalogue's composition sensible, and which filters are informative? Q7: are the weather formulas and rules correct, do they change the ranking, and is the app fast enough?
+
+\subsection{Experiments and observations}
+\textbf{Q1 Label sources (5-fold CV on seeds; macro-F1, accuracy in parentheses).}\par
+\vspace{-3pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}l *{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+ & Majority & Keyword & Category default & TF-IDF+LR & Cascade\\
+\midrule
+Exposure (254) & .32 (.90) & .67 (.63) & .55 (.46) & .56 (.93) & \textbf{.86} (.97)\\
+Age group (262) & .19 (.60) & .19 (.16) & .09 (.15) & \textbf{.41} (.68) & .39 (.66)\\
+Seasonality (226) & .22 (.78) & .22 (.09) & .19 (.48) & .47 (.94) & \textbf{.52} (.93)\\
+\bottomrule
+\end{tabularx}}\par
+Keyword and category rules abstain on many POIs (coverage 66\%/47\% for exposure), which counts as errors above; when the category rule \emph{fires} it is accurate (exposure 97.5\%, seasonality 92.3\%, age 70.4\%). \emph{Observations.} (a) Exposure is easy once categories are used: the cascade lifts macro-F1 from .56 (model alone) to .86; the model alone never recovers the 5 \emph{mixed} seeds. (b) Age group is the weak link: preschoolers get F1 0 and children .10, with only 13 and 23 seeds. (c) Seasonality is dominated by year-round (F1 .98) and summer (.89). (d) \emph{All-review TF-IDF} (about half of the seeds have reviews) lifts seasonality from .47 to .54, but leaves exposure at .56 and age at .40, so only the seasonality model uses it; summed review keywords fire on 91 of 123 exposure seeds with 89\% accuracy, no better than always guessing the majority (88\%), so they only fill gaps.
+
+\textbf{Q2 Family-friendliness models (F1 vs.\ seeds; all reviews of 34{,}225 businesses).} On the relevant universe the lexicon score reaches .990, $k$-means (2) .944, the Gaussian mixture .828, NMF .926 and logistic regression / linear SVM (5-fold CV) .993/.994, against .950, .736, .615, .802 and .971 in our first run on all 117K businesses (text capped at 2{,}500 characters). \emph{Observations.} (a) Unsupervised models gain most from the filter, but seeds are defined by categories, so F1 mostly measures agreement with category heuristics. (b) The 60 kid-friendly restaurants are a harder test: held out, logistic regression recalls 40\% with sample weight 10 (5\% unweighted in a trial), the SVM 45\%, the lexicon 40\%, $k$-means 33\% and NMF 0\%, with no loss in overall F1.
+
+\textbf{Q3 Provenance.} Of the 34{,}986 classified POIs, 77.8\% receive exposure and age from a category default, 21.8\% from the model and 0.3\% from seeds; for seasonality the shares are 78.2\%/20.3\%/0.3\% plus 1.2\% from keyword rules.
+
+\textbf{Q4 Landmark check.} Of 16 well-known Seattle venues, 15 appear with sensible exposure and season labels (e.g., Pacific Science Center indoor, Alki outdoor, Pike Place mixed). Errors: the Aquarium is \emph{youth}, the Space Needle \emph{winter}, and Woodland Park Zoo is absent.
+
+\textbf{Q5 Adult filter.} Plain substring matching wrongly matched ``Barbecue'' and removed the Space Needle (a secondary \emph{Wine bar} category); word-boundary matching with a primary-category rule and name cues restored 1{,}392 family POIs and removed 213 wineries, cellars and public houses. A regex audit still flags 2.2\% of Seattle POIs, almost all restaurants that serve alcohol, which we keep.
+
+\textbf{Q6 Catalogue composition.} Seattle's 4{,}648 places are 2{,}663 Restaurant, 1{,}163 Cafe \& sweets, 636 Physical activity, 416 Sightseeing, 222 Recreation, 177 Nature, 94 Services, 83 Tours \& rentals and 22 Shopping (17\% belong to several groups). Exposure fits group semantics (Restaurant 96\% indoor, Nature 96\% and Physical activity 92\% outdoor). \emph{Observations.} (a) The \emph{age} filter is nearly uninformative: 95\% are \emph{mixed age} and only 156 are \emph{youth}, 44 \emph{children} and 13 \emph{preschool}. (b) 98.8\% are year-round (53 summer-only, 2 winter-only), so the season filter mainly serves outdoor pools and beaches. (c) The wheelchair flag exists for 75\% of Seattle POIs (3{,}464/4{,}648) but for none outside Seattle.
+
+\textbf{Q7 Weather rules and app.} \emph{Formulas.} Our implementation matches ten NWS chart points within 0.9$^\circ$F for heat index (e.g., 90$^\circ$F/70\% RH: chart 105, ours 105.9) and 0.4$^\circ$F for wind chill (20$^\circ$F, 10\,mph: chart 9, ours 8.9). \emph{Rules.} All seven scenarios give the intended decision: mild, hot but dry (HI 85) and cold but calm (WC 30) stay as they are; rain probability $\ge 50\%$, a showers-only forecast, HI 105 and WC 7 recommend indoor. \emph{Ranking and speed.} Indoor places are 73\% of the Seattle catalogue; the default top-10 by rating is 40\% indoor, whereas under an ``unsafe'' weather state it is 100\% indoor. In-process responses take 77\,ms (Seattle) and 569\,ms (WA-wide), so the default scope is Seattle.
+
+\textbf{Threats to validity.} (i) \emph{Circularity:} seeds and category rules both derive from lists and Google categories, so Q1--Q2 reward agreement with those heuristics; we report macro-F1 and per-class F1 because of class imbalance. (ii) \emph{Coverage:} seeds are mostly Seattle parks, and only 60 restaurants are validated. (iii) Reviews end in 2021 and latency is one laptop run. The numbers show sensible behavior, not true accuracy.
+
+% =====================================================================
+\section{Conclusions and Discussion}\label{sec:concl}
+\textbf{Summary.} We built a pipeline from the public Google Local dump to a labelled, adult-free catalogue of 32{,}106 family-relevant POIs and an explorer that filters by exposure, age, season, accessibility and category group, maps shortlists with four travel modes, and re-ranks by live NWS weather with pediatric thresholds. Three findings stand out: restricting to relevant categories is a precondition for modeling and usability; rules plus a small text model beat either alone for exposure and seasonality; and a naive adult filter silently removes family attractions, so it must use word boundaries, the primary category and explicit kid-friendly evidence.
+
+\textbf{Limitations.} (1) Age-group labels are weak (macro-F1 $\approx$ .4): preschool and children have $\le$ 23 seeds, and 78\% of POIs inherit a category default. (2) Gold data are small and partly circular with category rules, and we ran no human audit or user study. (3) Only the wheelchair flag has data, in Seattle only. (4) Reviews end in 2021, some venues are absent, and about 9\% of places are flagged closed (shown as a badge). (5) We did \emph{not} implement itinerary optimization, Sentence-BERT features, Snorkel/PU calibration or the 7-day best-day view from our proposal.
+
+\textbf{Lessons, responsible use and future work.} Relevance filtering changed results more than any model choice, and checking well-known venues exposed the adult-filter bug that metrics did not. The interface shows its rules because labels are guesses: it is a planning aid, not a safety system. Next: 100+ preschool/children labels, a human-audited sample, an alcohol flag and a usability study.
+
+\textbf{Effort distribution.} All team members have contributed a similar amount of effort.
+
+% =====================================================================
+\clearpage
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{20}
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{aurigo} Yahi, A., Chassang, A., Raynaud, L., Duthil, H., \& Chau, D. H. (2015). Aurigo: An interactive tour planner for personalized itineraries. In \emph{Proceedings of the 20th International Conference on Intelligent User Interfaces} (pp. 275--285). ACM. \url{https://doi.org/10.1145/2678025.2701366}
+
+\bibitem{perstour} Lim, K. H., Chan, J., Leckie, C., \& Karunasekera, S. (2015). Personalized tour recommendation based on user interests and points of interest visit durations. In \emph{Proceedings of IJCAI 2015} (pp. 1778--1784). \url{https://www.ijcai.org/Abstract/15/253}
+
+\bibitem{gunawan} Gunawan, A., Lau, H. C., \& Vansteenwegen, P. (2016). Orienteering problem: A survey of recent variants, solution approaches and applications. \emph{European Journal of Operational Research, 255}(2), 315--332. \url{https://doi.org/10.1016/j.ejor.2016.04.059}
+
+\bibitem{braunhofer} Braunhofer, M., Elahi, M., Ricci, F., \& Schievenin, T. (2013). Context-aware points of interest suggestion with dynamic weather data management. In \emph{Information and communication technologies in tourism 2014} (pp. 87--100). Springer. \url{https://doi.org/10.1007/978-3-319-03973-2_7}
+
+\bibitem{trattner} Trattner, C., Oberegger, A., Marinho, L., \& Parra, D. (2018). Investigating the utility of the weather context for point of interest recommendations. \emph{Information Technology \& Tourism, 19}(1--4), 117--150. \url{https://doi.org/10.1007/s40558-017-0100-9}
+
+\bibitem{gtravel} Trivedi, R., Pati, B., \& Rath, S. K. (2023). gTravel: Weather-aware POI recommendation engine for a group of tourists. \emph{Computaci\'on y Sistemas, 27}(3), 667--674. \url{https://doi.org/10.13053/cys-27-3-4550}
+
+\bibitem{intrigue} Ardissono, L., Goy, A., Petrone, G., Segnan, M., \& Torasso, P. (2003). Intrigue: Personalized recommendation of tourist attractions for desktop and hand held devices. \emph{Applied Artificial Intelligence, 17}(8--9), 687--714. \url{https://doi.org/10.1080/713827254}
+
+\bibitem{tseng} Tseng, T. A., Chien, H.-W., \& Shen, C.-C. (2023). Exploring family travel motivation, preference, and decision-making with children of different ages. \emph{Tourism \& Management Studies, 19}(4), 35--45. \url{https://doi.org/10.18089/tms.2023.190403}
+
+\bibitem{tucker} Tucker, P., \& Gilliland, J. (2007). The effect of season and weather on physical activity: A systematic review. \emph{Public Health, 121}(12), 909--922. \url{https://doi.org/10.1016/j.puhe.2007.04.009}
+
+\bibitem{goodman} Goodman, A., Paskins, J., \& Mackett, R. (2012). Day length and weather effects on children's physical activity and participation in play, sports, and active travel. \emph{Journal of Physical Activity \& Health, 9}(8), 1105--1116. \url{https://doi.org/10.1123/jpah.9.8.1105}
+
+\bibitem{aylen} Aylen, J., Albertson, K., \& Cavan, G. (2014). The impact of weather and climate on tourist demand: The case of Chester Zoo. \emph{Climatic Change, 127}(2), 183--197. \url{https://doi.org/10.1007/s10584-014-1261-6}
+
+\bibitem{hci} Scott, D., Rutty, M., Amelung, B., \& Tang, M. (2016). An inter-comparison of the Holiday Climate Index (HCI) and the Tourism Climate Index (TCI) in Europe. \emph{Atmosphere, 7}(6), 80. \url{https://doi.org/10.3390/atmos7060080}
+
+\bibitem{mintz} Mintz, M., Bills, S., Snow, R., \& Jurafsky, D. (2009). Distant supervision for relation extraction without labeled data. In \emph{Proceedings of ACL-IJCNLP 2009} (pp. 1003--1011). \url{https://aclanthology.org/P09-1113/}
+
+\bibitem{snorkel} Ratner, A., Bach, S. H., Ehrenberg, H., Fries, J., Wu, S., \& R\'e, C. (2017). Snorkel: Rapid training data creation with weak supervision. \emph{Proceedings of the VLDB Endowment, 11}(3), 269--282. \url{https://doi.org/10.14778/3157794.3157797}
+
+\bibitem{elkan} Elkan, C., \& Noto, K. (2008). Learning classifiers from only positive and unlabeled data. In \emph{Proceedings of KDD 2008} (pp. 213--220). ACM. \url{https://doi.org/10.1145/1401890.1401920}
+
+\bibitem{verbert} Verbert, K., Parra, D., Brusilovsky, P., \& Duval, E. (2013). Visualizing recommendations to support exploration, transparency and controllability. In \emph{Proceedings of IUI 2013} (pp. 351--362). ACM. \url{https://doi.org/10.1145/2449396.2449442}
+
+\bibitem{googlelocal} Li, J., Shang, J., \& McAuley, J. (2022). UCTopic: Unsupervised contrastive learning for phrase representations and topic mining. In \emph{Proceedings of ACL 2022 (Volume 1: Long Papers)} (pp. 6159--6169). \url{https://doi.org/10.18653/v1/2022.acl-long.426} (Google Local Data, 2021.)
+
+\end{thebibliography}
+\end{document}

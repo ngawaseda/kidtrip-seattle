@@ -1,6 +1,7 @@
 """FastAPI backend for the KidTrip Seattle POI explorer."""
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
@@ -11,7 +12,7 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPLORER = ROOT / "data" / "processed" / "explorer"
@@ -135,6 +136,40 @@ def pois(scope: str = Query("seattle", pattern="^(seattle|wa)$")):
     return {"scope": scope, "n": len(data), "pois": data}
 
 
+_details: dict | None = None
+
+
+def load_details() -> dict:
+    """Offline place-card data (scripts/25_build_place_details.py), loaded on first use."""
+    global _details
+    if _details is None:
+        path = EXPLORER / "place_details.json.gz"
+        if not path.exists():
+            _details = {}
+        else:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                _details = json.load(f)
+    return _details
+
+
+@app.get("/api/place/{gmap_id}")
+def place(gmap_id: str):
+    """Fallback details (address, hours, review snippets, reviewer photos) for the place card."""
+    d = load_details().get(gmap_id)
+    if d is None:
+        raise HTTPException(404, "No offline details for this place")
+    return JSONResponse(d, headers={"Cache-Control": "public, max-age=3600"})
+
+
+def to_fahrenheit(value, unit):
+    """NWS periods report temperature in `temperatureUnit` ("F" or "C"); the UI expects °F."""
+    if value is None:
+        return None
+    if str(unit or "F").upper() == "C":
+        return round(value * 9 / 5 + 32, 1)
+    return value
+
+
 @app.get("/api/weather")
 async def weather(
     lat: float = Query(SEATTLE_LAT),
@@ -157,9 +192,7 @@ async def weather(
         raise HTTPException(502, "NWS returned no hourly periods")
 
     cur = periods[0]
-    temp_f = cur.get("temperature")
-    if cur.get("temperatureUnit") == "C" and temp_f is not None:
-        temp_f = temp_f * 9 / 5 + 32
+    temp_f = to_fahrenheit(cur.get("temperature"), cur.get("temperatureUnit"))
     precip = cur.get("probabilityOfPrecipitation", {}) or {}
     precip_prob = precip.get("value")
     wind_raw = cur.get("windSpeed") or ""
@@ -177,7 +210,7 @@ async def weather(
     for p in periods[:12]:
         upcoming.append({
             "startTime": p.get("startTime"),
-            "temperature_f": p.get("temperature"),
+            "temperature_f": to_fahrenheit(p.get("temperature"), p.get("temperatureUnit")),
             "precip_prob": (p.get("probabilityOfPrecipitation") or {}).get("value"),
             "short_forecast": p.get("shortForecast"),
         })
@@ -205,7 +238,7 @@ def spa_root():
             503,
             "Frontend not built. Run: cd web/frontend && npm install && npm run build",
         )
-    return FileResponse(index)
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/{full_path:path}")
@@ -222,7 +255,7 @@ def spa(full_path: str):
         return FileResponse(candidate)
     index = DIST / "index.html"
     if index.exists():
-        return FileResponse(index)
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
     raise HTTPException(
         503,
         "Frontend not built. Run: cd web/frontend && npm install && npm run build",
