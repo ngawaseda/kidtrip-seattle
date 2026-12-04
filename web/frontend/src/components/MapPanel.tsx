@@ -23,7 +23,9 @@ interface Origin {
 }
 
 interface Props {
-  apiKey: string;
+  apiKey: string | null; // null while the config is loading
+  configFailed: boolean;
+  onRetryConfig: () => void;
   selectedPois: Poi[];
   transport: TransportMode;
   onTransportChange: (m: TransportMode) => void;
@@ -454,6 +456,8 @@ function RoutePanel({
 
 export function MapPanel({
   apiKey,
+  configFailed,
+  onRetryConfig,
   selectedPois,
   transport,
   onTransportChange,
@@ -497,6 +501,23 @@ export function MapPanel({
         : browsePois,
     [browsePois, activePoi],
   );
+
+  if (apiKey === null) {
+    return (
+      <section className="panel map-panel">
+        {configFailed ? (
+          <p className="warn">
+            Could not load the map settings from the server.{" "}
+            <button type="button" className="ghost" onClick={onRetryConfig}>
+              Try again
+            </button>
+          </p>
+        ) : (
+          <p className="muted">Loading map…</p>
+        )}
+      </section>
+    );
+  }
 
   if (!apiKey) {
     return (
