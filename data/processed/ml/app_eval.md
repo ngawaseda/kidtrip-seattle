@@ -89,7 +89,7 @@
 |---|---|---|---|
 | clear mild | False | False | True |
 | rain likely | True | True | True |
-| showers keyword only | True | True | True |
+| light-rain chance 37% (below 50%) | False | False | True |
 | hot humid (HI>=90) | True | True | True |
 | hot dry (HI<90) | False | False | True |
 | bitter wind chill | True | True | True |
@@ -111,14 +111,14 @@
 ```
 {
  "seattle": {
-  "first_ms": 95.5,
-  "warm_median_ms": 77.2,
+  "first_ms": 105.5,
+  "warm_median_ms": 82.3,
   "payload_mb": 1.64,
   "n": 4648
  },
  "wa": {
-  "first_ms": 639.3,
-  "warm_median_ms": 568.5,
+  "first_ms": 688.2,
+  "warm_median_ms": 591.4,
   "payload_mb": 10.82,
   "n": 32106
  }

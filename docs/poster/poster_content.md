@@ -1,6 +1,6 @@
 # KidTrip Seattle: poster content (Team 162)
 
-Everything below is final wording you can paste into the poster. Numbers match `docs/report/team162report.tex`.
+The built poster is `team162poster.tex` (portrait, 30 x 40 in, 3 columns, flat borderless section bars, theme colour = OMS Analytics logo gold; `pdflatex` twice). Everything below is the wording and speaker script behind it. Numbers match `docs/report/team162report.tex`.
 Assumes a **3-minute** talk (the rubric example); the script in section 3 is about 400 words, which is 3 min at
 a calm pace. Cut the "if time" lines if you are running over: content you have not said by the end is not graded.
 
@@ -31,7 +31,7 @@ a calm pace. Cut the "if time" lines if you are running over: content you have n
 ### Header
 **KidTrip Seattle: Where can we take the kids today, given the weather?**
 Thi Linh Nga Nguyen, Caroline Louisa Bell, Jacob Riedl, Team 162
-Code and demo: github.com/ngawaseda/kidtrip-seattle (QR code, bottom right)
+Code and demo: github.com/ngawaseda/kidtrip-seattle (no QR codes on the poster, per instructions)
 
 ### A. The problem (no jargon)
 Parents ask: **"Where can we go today that suits our kids and the weather?"**
@@ -88,7 +88,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 - **Weather: heat index within 0.9 F, wind chill within 0.4 F** of the NWS charts; all 7 scenarios gave the intended decision. In bad weather the top 10 are **100% indoor** (40% when ranking by rating only).
 - Fast: **77 ms** for Seattle, 569 ms for all of Washington.
 - Adult filter: a first version removed the Space Needle by mistake; fixing it restored **1,392 family places**.
-- Review text: helps only indoor/outdoor (.56 -> .60), so only that model uses it.
+- Review text (all 4.1M reviews): helps only season (.47 -> .54), so only that model uses it.
 
 **Comparison with other methods** (macro-F1, 5-fold CV)
 
@@ -130,9 +130,9 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 
 ## 4. Design checklist (25 points)
 
-- **Layout:** landscape, 3 columns, reading order left to right: A Problem + C Data | B Approach (pipeline, screenshot) | D Results + E Takeaways. Numbered section headings.
+- **Layout:** portrait, 30 x 40 in, 3 columns. Column 1: Introduction, Overview, Data, EDA. Column 2 (core): ML task and seeds, features and the 7 models, how they are judged, Results 1 (metrics table). Column 3: Results 2 (easy vs hard test, chosen model), from classifier to explorer (labels, weather, screenshots), conclusions. Header bar in the logo gold with the OMS Analytics logo at upper left; section titles are flat gold bars, boxes have no borders.
 - **Text:** at most about 15 words per bullet; no paragraphs; the text above is already the shortened version, trim further if the poster looks full. Aim for under 400 words of body text.
-- **Legibility (for a 36 x 48 in poster):** title 90+ pt, section headings 48 pt, body 28-32 pt, figure labels at least 24 pt. Dark text on white; use one accent blue (#1b6ca8) and grey.
+- **Legibility (30 x 40 in poster):** title 88 pt, section headings 25 pt bold white on gold, body and chart labels 20 pt (nothing below 18 pt), introduction 25 pt. Dark text on white; theme gold (#9B8B51, mean colour of the logo tile) plus navy and grey for charts.
 - **Graphics (4):** pipeline diagram, explorer screenshot with open place card, F1 bar chart, weather effect chart. Everything else is text or the two small tables.
 - **Grammar:** spell out "heat index" and "macro-F1 (higher is better)" once; use the same names everywhere (indoor / outdoor / mixed; age group; season).
 - **No jargon on the left side:** save "TF-IDF" and "macro-F1" for the results block, with a plain-language label ("text model", "score").

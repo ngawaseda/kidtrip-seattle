@@ -28,7 +28,7 @@ CHILL_REF = [(30, 15, 19), (20, 10, 9), (40, 10, 34), (10, 20, -9), (0, 15, -19)
 SCENARIOS = [
     ("clear mild", dict(temp_f=65, precip_prob=5, short_forecast="Sunny", wind_mph=5, humidity=50), False),
     ("rain likely", dict(temp_f=50, precip_prob=80, short_forecast="Rain", wind_mph=8, humidity=90), True),
-    ("showers keyword only", dict(temp_f=55, precip_prob=20, short_forecast="Chance Showers", wind_mph=5, humidity=80), True),
+    ("light-rain chance 37% (below 50%)", dict(temp_f=46, precip_prob=37, short_forecast="Chance Light Rain", wind_mph=5, humidity=80), False),
     ("hot humid (HI>=90)", dict(temp_f=92, precip_prob=0, short_forecast="Sunny", wind_mph=3, humidity=60), True),
     ("hot dry (HI<90)", dict(temp_f=88, precip_prob=0, short_forecast="Sunny", wind_mph=5, humidity=20), False),
     ("bitter wind chill", dict(temp_f=22, precip_prob=0, short_forecast="Clear", wind_mph=20, humidity=60), True),

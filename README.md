@@ -259,7 +259,8 @@ Reproduce the numbers with `python scripts/21_evaluate_labels.py`, `python scrip
 `bash scripts/package_final.sh` builds the archive required by the course (needs `web/frontend/dist`
 built and `docs/report/team162report.pdf`): `README.txt` (user guide: description, installation,
 execution, optional demo-video URL), `DOC/` (report PDF; add `team162poster.pdf` at
-`docs/report/team162poster.pdf` first) and `CODE/` (scripts, web app with prebuilt frontend, DB
+`docs/report/team162poster.pdf` first; the poster source is `docs/poster/team162poster.tex`, build it with
+`pdflatex` twice, and `docs/poster/shots/capture.py` re-takes its explorer screenshots) and `CODE/` (scripts, web app with prebuilt frontend, DB
 schema, and only the data needed to run the demo and the evaluation). `README.txt` is the concise
 user guide; this file is the full project description.
 

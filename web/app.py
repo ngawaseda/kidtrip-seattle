@@ -92,12 +92,18 @@ def weather_rules(
     reasons: list[str] = []
     is_rainy = False
     sf = (short_forecast or "").lower()
-    if precip_prob is not None and precip_prob >= 50:
+    # Wet or severe weather counts only when the chance is 50% or more. The forecast words name the
+    # event for the message; they never trigger the rule alone (e.g. "Chance Light Rain" at 37%).
+    # Only if the service gives no probability at all do we fall back to the words.
+    event_m = re.search(r"tornado|hurricane|blizzard|thunderstorm|storm|hail|sleet|freezing|snow|shower|rain", sf)
+    event = event_m.group(0) if event_m else "precipitation"
+    if precip_prob is not None:
+        if precip_prob >= 50:
+            is_rainy = True
+            reasons.append(f"Chance of {event} {precip_prob:.0f}% ≥ 50%")
+    elif event_m:
         is_rainy = True
-        reasons.append(f"Precipitation probability {precip_prob:.0f}% ≥ 50%")
-    if re.search(r"rain|storm|shower|snow|sleet|thunder", sf):
-        is_rainy = True
-        reasons.append(f"Forecast mentions wet/cold precip: {short_forecast}")
+        reasons.append(f"No probability given; forecast says: {short_forecast}")
 
     hi = heat_index_f(temp_f, humidity) if temp_f is not None else None
     wc = wind_chill_f(temp_f, wind_mph) if temp_f is not None else None

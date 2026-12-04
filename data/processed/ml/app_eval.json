@@ -95,12 +95,12 @@
       "wind_chill": 46.8
     },
     {
-      "scenario": "showers keyword only",
-      "expected_indoor": true,
-      "got_indoor": true,
+      "scenario": "light-rain chance 37% (below 50%)",
+      "expected_indoor": false,
+      "got_indoor": false,
       "ok": true,
-      "heat_index": 55,
-      "wind_chill": 55
+      "heat_index": 46,
+      "wind_chill": 43.5
     },
     {
       "scenario": "hot humid (HI>=90)",
@@ -143,14 +143,14 @@
   },
   "A4_api": {
     "seattle": {
-      "first_ms": 95.5,
-      "warm_median_ms": 77.2,
+      "first_ms": 105.5,
+      "warm_median_ms": 82.3,
       "payload_mb": 1.64,
       "n": 4648
     },
     "wa": {
-      "first_ms": 639.3,
-      "warm_median_ms": 568.5,
+      "first_ms": 688.2,
+      "warm_median_ms": 591.4,
       "payload_mb": 10.82,
       "n": 32106
     }

@@ -1,0 +1,307 @@
+% KidTrip Seattle: Team 162 poster (CSE 6242). Build: cd docs/poster && pdflatex team162poster.tex (twice)
+% Portrait, 30 x 40 in (762 x 1016 mm). Body text 20 pt; nothing smaller than 20 pt.
+% Flat, borderless section bars (no frames). Theme colour = background colour of the OMS Analytics logo.
+% Numbers match docs/report/team162report.tex. Screenshots: shots/*.png (made by shots/capture.py).
+\documentclass[20pt]{extarticle}
+\usepackage[paperwidth=762mm, paperheight=1016mm, margin=0mm, nohead, nofoot]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs, array, tabularx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\pgfplotsset{compat=1.17}
+\pgfkeys{/pgf/number format/assume math mode=true}
+\graphicspath{{shots/}{figs/}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\raggedbottom
+
+% ---------- colours: theme = logo background (mean of the gold tile) ----------
+\definecolor{kgold}{HTML}{9B8B51}     % theme colour (sampled from OMSA logo)
+\definecolor{kdgold}{HTML}{6F6128}    % darker shade for emphasis text
+\definecolor{klgold}{HTML}{EFEBDD}    % pale tint
+\definecolor{knavy}{HTML}{003057}     % contrast colour for charts
+\definecolor{kgreen}{HTML}{2E7D5B}
+\definecolor{kgrey}{HTML}{7C858C}
+\definecolor{klgrey}{HTML}{C9D1D7}
+
+% ---------- sizes ----------
+\newlength{\colw}  \setlength{\colw}{236mm}     % column width
+\newlength{\colgap}\setlength{\colgap}{13mm}    % gap between columns
+\newlength{\colh}  \setlength{\colh}{826mm}     % column height
+\newlength{\ux}                                  % chart unit = column width / 26
+
+% ---------- helpers ----------
+\newcommand{\hl}[1]{\textcolor{kdgold}{\textbf{#1}}}
+\newcommand{\hlo}[1]{\textcolor{knavy}{\textbf{#1}}}
+% flat section bar, no frame; body is plain white
+\newcommand{\kblock}[2]{%
+  \noindent\colorbox{kgold}{\parbox[c][13mm][c]{\dimexpr\linewidth-2\fboxsep\relax}{\hspace{4mm}\color{white}\Large\bfseries #1}}\par
+  \vspace{3.5mm}#2\par}
+\newcommand{\kgap}{\par\vspace{7mm plus 1fill}}
+\newenvironment{bul}{\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\topsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\leftmargin}{1.3em}}{\end{itemize}}
+% tinted call-out, no border
+\newcommand{\callout}[2]{\noindent\colorbox{klgold}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\vspace{1mm}\textbf{\textcolor{kdgold}{#1}}\\[0.5mm]#2\vspace{1mm}}}\par}
+\newcommand{\figcap}[2]{\par\vspace{1.5mm}\textbf{Figure #1.} #2\par}
+\newcommand{\shottrim}[3][\linewidth]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1.5pt}\textcolor{klgrey}{\fbox{\includegraphics[width=\dimexpr#1-3pt\relax, trim=0 #2 0 0, clip]{#3}}}}}
+\newcommand{\shot}[2][\linewidth]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1.5pt}\textcolor{klgrey}{\fbox{\includegraphics[width=\dimexpr#1-3pt\relax]{#2}}}}}
+
+% shared look for every chart
+\pgfplotsset{
+  kt/.style={
+    tick label style={font=\normalsize}, label style={font=\normalsize},
+    legend style={font=\normalsize, draw=none, fill=none},
+    axis line style={black!60}, tick style={black!60},
+    major grid style={black!15}, width=\linewidth, clip=false, axis x line=bottom, axis y line=left
+  }
+}
+
+\begin{document}
+\color{black}
+% ---------------- header and footer, full bleed ----------------
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[kgold] (current page.north west) rectangle ([yshift=-135mm]current page.north east);
+  \node[anchor=west, inner sep=0] at ([xshift=13mm, yshift=-67.5mm]current page.north west)
+    {\includegraphics[height=112mm]{omsa_logo.jpeg}};
+  \node[anchor=center, text=white, align=center, text width=585mm, inner sep=0]
+    at ([xshift=455mm, yshift=-67.5mm]current page.north west)
+    {{\fontsize{88}{92}\selectfont\bfseries KidTrip Seattle}\\[2mm]
+     {\fontsize{46}{50}\selectfont\bfseries Where can we take the kids today, given the weather?}\\[5mm]
+     {\LARGE\bfseries Thi Linh Nga Nguyen \;\textperiodcentered\; Caroline Louisa Bell \;\textperiodcentered\; Jacob Riedl}\\[1mm]
+     {\Large Georgia Tech Online MS in Analytics \;\textperiodcentered\; CSE 6242 \;\textperiodcentered\; Team 162}};
+  \fill[kgold] ([yshift=22mm]current page.south west) rectangle (current page.south east);
+  \node[anchor=center, text=white, inner sep=0] at ([yshift=11mm]current page.south)
+    {\large Data: Google Local (UCSD), Seattle open data, National Weather Service, Google Maps};
+\end{tikzpicture}
+
+\vspace*{147mm}
+\hspace*{13mm}%
+% =====================================================================
+% COLUMN 1: introduction, overview, data, EDA
+% =====================================================================
+\begin{minipage}[t][\colh][t]{\colw}
+\setlength{\ux}{\dimexpr\linewidth/26\relax}\raggedright
+
+\kblock{Introduction}{
+\large\textbf{Parents ask: ``Where can we go today that suits our kids \hlo{and} the weather?''}
+\vspace{1mm}
+\begin{bul}
+\item Map apps rank places for adults; ``good for kids'' is a yes/no with no age, indoor/outdoor or season. Kid lists are trusted but short.
+\item Rain, heat and cold ruin trips and are \hl{health risks for children}.
+\end{bul}
+\vspace{1.5mm}
+\callout{Our goal}{Decide \textbf{which places are family-friendly} with machine learning, then show them in an explorer that \textbf{changes with today's weather} and plans the route.}
+\vspace{3mm}
+\callout{Questions}{(1) \textbf{Which of 7 ML models} best tells family-friendly places from the rest? (2) Does \textbf{filtering to relevant places first} help? (3) Can \textbf{live weather} re-rank the list?}
+}
+
+\kgap
+\kblock{Overview}{
+\begin{tikzpicture}[node distance=10mm and 7mm, font=\normalsize,
+  box/.style={fill=klgold, align=center, minimum height=32mm, text width=0.285\linewidth},
+  arr/.style={-{Stealth[length=4.5mm,width=4mm]}, line width=2.2pt, kgold}]
+\node[box] (a) {\textbf{1 Sources}\\Google Local, Seattle data, lists};
+\node[box, right=of a] (b) {\textbf{2 Filters}\\relevant, adult-free};
+\node[box, right=of b, fill=kgold!55, text=black] (c) {\textbf{3 Family classifier}\\7 ML models};
+\node[box, below=of a, fill=kgold!20] (d) {\textbf{4 Labels}\\indoor/outdoor, age, season};
+\node[box, right=of d] (e) {\textbf{5 Weather rules}\\NWS forecast};
+\node[box, right=of e, fill=kgreen!18] (f) {\textbf{6 Explorer}\\map, route};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\draw[arr] (c.south) -- ++(0,-5mm) -| ([yshift=0mm]d.north);
+\draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}
+\figcap{1}{Pipeline. Step 3, the family classifier, is the core of the project.}
+}
+
+\kgap
+\kblock{Data: how we got it, what it looks like}{
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}p{0.21\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Source} & \textbf{How} & \textbf{Size}\\
+\midrule
+Google Local, WA & \hl{download} & \textbf{121,304 places}, \textbf{16.5M reviews}, 1.3\,GB, 1999--2021\\
+Seattle Parks data & \hl{download} & 753 play-equipment rows, 27 libraries\\
+Kid lists, dining list & \hl{scrape}, team CSV & $\sim$300 places, 96 restaurants\\
+21+ license lists & \hl{download} & 874 adult-only venues\\
+\bottomrule
+\end{tabularx}
+\vspace{2mm}
+
+\textbf{Cleaning}
+\begin{bul}
+\item Kept \hl{513 of 3,295 categories} (parks, museums, pools, dining).
+\item Removed \hl{2,712 adult-only} places (kept 24 that kid lists endorse); merged 75 duplicates, dropped 662 repeats.
+\end{bul}
+}
+
+\kgap
+\kblock{Exploring the data first (EDA)}{
+\textbf{(a) Most of the dump is not leisure}\\[1mm]
+\begin{tikzpicture}[x=\ux,y=\ux]
+\foreach \fy/\fw/\flx/\flab/\fcol in {2.8/26/0.3/{121,304 WA places}/klgrey, 1.4/7.4/7.9/{34,885 family-relevant (29\%)}/kgold!60, 0/6.8/7.3/{32,106 in the catalogue}/kgold} {
+  \fill[\fcol] (0,\fy) rectangle ++(\fw,1.3);
+  \node[anchor=west, font=\normalsize\bfseries, text=black, inner sep=0pt] at (\flx,\fy+0.65) {\flab};
+}
+\end{tikzpicture}
+\figcap{2}{Funnel from raw places to the catalogue.}
+
+\vspace{3mm}
+\textbf{(b) Reviews stop in 2021} (millions per year)\\[-3mm]
+\begin{tikzpicture}
+\begin{axis}[kt, height=5.6cm, ybar, bar width=22pt, symbolic x coords={2015,2016,2017,2018,2019,2020,2021}, xtick=data, ymin=0, ymax=5.6, ytick={0,2,4}, enlarge x limits=0.08, ymajorgrids=true]
+\addplot[fill=kgold, draw=none] coordinates {(2015,0.19) (2016,0.76) (2017,2.30) (2018,4.09) (2019,4.84) (2020,2.91) (2021,1.27)};
+\end{axis}
+\end{tikzpicture}
+\figcap{3}{Reviews per year, 2015--2021 (millions).}
+
+\vspace{1mm}
+\textbf{So what?} Filter \emph{before} modeling: about 70\% of the dump is not leisure. The 4.1M reviews of the kept places become the features of the classifier.
+}
+\end{minipage}%
+\hspace{\colgap}%
+% =====================================================================
+% COLUMN 2: ML methodology
+% =====================================================================
+\begin{minipage}[t][\colh][t]{\colw}
+\setlength{\ux}{\dimexpr\linewidth/26\relax}\raggedright
+
+\kblock{ML task: family-friendly or not?}{
+\textbf{Goal:} give every place a \hl{yes/no}, so the explorer shows only places that suit children. We compare \hlo{7 models}, then choose the best.
+\vspace{2.5mm}
+
+\textbf{Training labels (seeds): 7,807 places}\\[1.5mm]
+\begin{minipage}[t]{0.485\linewidth}
+\colorbox{kgold!25}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{Positives 5,248}\\[0.5mm]
+Kid categories (parks, museums, pools): 5,114\\
+Visit Seattle family list: 74\\
+Kid-friendly restaurants: \textbf{60}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\colorbox{klgrey!60}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\textbf{Negatives 2,559}\\[0.5mm]
+Adult categories (bars, clubs, liquor): 2,470\\
+21+ license lists: 64\\
+Conflicts, set to adult: 25}}
+\end{minipage}
+\figcap{4}{Seeds come from categories, curated lists and a hand-checked restaurant list.}
+\vspace{2mm}
+\callout{Why it should work}{Categories label most seeds cheaply, but parents' own words (``stroller'', ``kids menu'', ``splash pad'') appear in reviews of places no category names. A word model can learn them.}
+}
+
+\kgap
+\kblock{Methodology: features and models}{
+\textbf{Features.} For each of 34,225 places: counts of \hl{6,000 words and word pairs} from \textbf{all 4.1M reviews} plus its category words, weighted by TF-IDF (rare, telling words count more).
+\vspace{2.5mm}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model} & \textbf{Idea}\\
+\midrule
+\multicolumn{2}{@{}l}{\textcolor{kdgold}{\textbf{Without labels (5)}}}\\
+Lexicon score & share of kid words (``kids'', ``playground'') in reviews\\
+$k$-means, $k$=2, 8 & cluster places by their words; $k$=8 clusters named by seed majority\\
+Gaussian mixture & two soft clusters on compressed (SVD) features\\
+NMF topics & find word topics; kid topics vs.\ adult topics\\
+\midrule
+\multicolumn{2}{@{}l}{\textcolor{kdgold}{\textbf{Learn from seeds (2)}}}\\
+Logistic regression & weighted word evidence $\to$ probability\\
+Linear SVM & widest-margin line between the two classes\\
+\bottomrule
+\end{tabularx}
+\figcap{5}{The seven models. All use the same features.}
+}
+
+\kgap
+\kblock{Methodology: how we judge them}{
+\begin{bul}
+\item \textbf{Easy test:} agreement with the 7,807 seeds: precision, recall, \hl{F1} and AUC (1 is perfect). Supervised models use 5-fold cross-validation.
+\item \textbf{Hard test:} hide the \hlo{60 kid-friendly restaurants}, which the category rules miss, and count how many each model finds (\hlo{recall}). Training counts them 10$\times$.
+\item \textbf{Does filtering help?} Re-run on all 117K businesses with capped text.
+\end{bul}
+}
+
+\kgap
+\kblock{Results 1: seven models compared}{
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth} *{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Model} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{AUC} & \textbf{Hard}\\
+\midrule
+Lexicon & .992 & .988 & .990 & .995 & 40\%\\
+$k$-means (2) & .902 & .989 & .944 & -- & 33\%\\
+$k$-means (8) & .926 & .986 & .955 & -- & 12\%\\
+Gauss.\ mixture & .832 & .825 & .828 & .788 & 33\%\\
+NMF topics & .986 & .872 & .926 & .981 & 0\%\\
+\midrule
+Logistic reg. & \textbf{.996} & .990 & .993 & \textbf{.998} & 40\%\\
+Linear SVM & \textbf{.996} & \textbf{.991} & \textbf{.994} & \textbf{.998} & \textbf{45\%}\\
+\bottomrule
+\end{tabularx}
+\figcap{6}{Easy test (precision, recall, F1, AUC) and hard-test recall of the 60 restaurants.}
+}
+\end{minipage}%
+\hspace{\colgap}%
+% =====================================================================
+% COLUMN 3: results, selection, explorer, discussion
+% =====================================================================
+\begin{minipage}[t][\colh][t]{\colw}
+\setlength{\ux}{\dimexpr\linewidth/26\relax}\raggedright
+
+\kblock{Results 2: easy test vs.\ hard test}{
+\begin{tikzpicture}
+\begin{axis}[kt, xbar, height=9.4cm, width=0.9\linewidth, bar width=10pt, ytick=data, symbolic y coords={Linear SVM, Logistic reg., Lexicon, k-means 8, k-means 2, NMF topics, Gauss. mixture}, y dir=reverse, xmin=0, xmax=1.25, xtick={0,0.5,1}, xmajorgrids=true, enlarge y limits=0.09, yticklabel style={font=\normalsize},
+  nodes near coords, point meta=x, every node near coord/.append style={/pgf/number format/fixed,/pgf/number format/zerofill,/pgf/number format/precision=2, font=\normalsize\bfseries}]
+\addplot[fill=knavy!45, draw=none, every node near coord/.append style={/pgf/number format/precision=3}] coordinates {(0.994,Linear SVM) (0.993,Logistic reg.) (0.990,Lexicon) (0.955,k-means 8) (0.944,k-means 2) (0.926,NMF topics) (0.828,Gauss. mixture)};
+\addplot[fill=kgold, draw=none] coordinates {(0.45,Linear SVM) (0.40,Logistic reg.) (0.40,Lexicon) (0.12,k-means 8) (0.33,k-means 2) (0,NMF topics) (0.33,Gauss. mixture)};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\textcolor{knavy!55}{\rule{4mm}{3.5mm}} easy test: F1 vs.\ 7,807 seeds\\ \textcolor{kgold}{\rule{4mm}{3.5mm}} hard test: restaurants found (of 60)
+\figcap{7}{Every model looks good on the easy test; none finds more than 45\% of the hard ones.}
+\begin{bul}
+\item \textbf{Supervised models win:} F1 .993--.994, AUC .998.
+\item \textbf{Lexicon} is a strong baseline without labels (F1 .990).
+\item \textbf{Easy test is partly circular:} seeds come from categories. The hard test is the honest one: \hlo{only 0--45\%} are found.
+\item \textbf{Filtering first helps} (F1, all 117K $\to$ 34K relevant): $k$-means .736 $\to$ .944, mixture .615 $\to$ .828, NMF .802 $\to$ .926, logistic .971 $\to$ .993.
+\end{bul}
+\vspace{2mm}
+\callout{Chosen model: logistic regression}{F1 .993 (SVM .994), AUC .998, hard test 40\% (SVM 45\%), and it gives a probability to rank places. Its family-friendly prediction goes with every place into the explorer.}
+}
+
+\kgap
+\kblock{From classifier to explorer}{
+\begin{bul}
+\item \textbf{Labels:} kid lists $\to$ category rules $\to$ text model $\to$ keywords (macro-F1: indoor/outdoor \hlo{.86}, age .39, season \hlo{.52}).
+\item \textbf{Weather rules} (chance of rain, snow or storm $\ge$ 50\%, heat index $\ge$ 90\,$^\circ$F, wind chill $\le$ 20\,$^\circ$F) put indoor places first: top-10 indoor \hlo{40\% $\to$ 100\%}; 77\,ms in Seattle.
+\end{bul}
+\vspace{1mm}
+\shottrim{430}{explorer.png}
+\figcap{8}{\textbf{Explorer with a simulated rainy forecast} (rain chance 70\% $\ge$ 50\%): the strip says \hlo{prefer indoor}, so indoor places for \emph{preschoolers} and \emph{children} come first.}
+\vspace{1mm}
+\begin{minipage}[t]{0.45\linewidth}\raisebox{-\height}{\shot{place_card.png}}\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\raisebox{-\height}{\shot{route.png}}\end{minipage}\hfill\null
+\figcap{9}{Place card and 4-mode route (transit shown).}
+}
+
+\kgap
+\kblock{Conclusions and limits}{
+\callout{What is new}{(1) \textbf{Seven family-friendliness models compared} on review text of 34K places, with a hard test the category rules cannot pass. (2) \textbf{32K family places} with age, indoor/outdoor and season labels. (3) \textbf{Pediatric weather rules} in one view with place and route.}
+\vspace{2mm}
+\begin{bul}
+\item \textbf{Supervised word models classify family-friendliness best;} filtering to relevant places first mattered as much as the model.
+\item \hlo{Limits:} the hard test is only 60 places; age labels are weak; reviews end in 2021; no user study yet.
+\end{bul}
+\vspace{1mm}
+{\bfseries References}\\
+Li, Shang, McAuley (2022). UCTopic. \emph{ACL} (Google Local data). Trattner et al.\ (2018). Weather context for POIs. \emph{Inf.\ Technol.\ \& Tourism}.
+}
+\end{minipage}
+
+\end{document}
