@@ -44,7 +44,7 @@ Today they juggle a map app, kid-activity lists and a weather app.
 **Goal:** a trustworthy list of kid-suitable places that **changes with today's weather**, never lists bars, and plans the route.
 
 ### B. Our approach
-**Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): about 2,700 places, and 168 duplicate listings.
+**Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): about 2,700 places, and merged 75 duplicate listings (reviews pooled).
 
 **Step 2. Label every place** with a cascade (first available source wins):
 1. curated kid lists (gold seeds) ->

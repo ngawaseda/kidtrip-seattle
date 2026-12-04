@@ -40,7 +40,7 @@ place replaces it). Details are fetched **on demand** when the card opens:
    Places API is not enabled for the key, or the request fails. The card says which source it shows.
 
 The labels under the place name (exposure, age, season, theme, rating, distance) are the same as in the list.
-About 9% of the places are flagged permanently/temporarily closed in the dataset; the card shows a badge.
+Duplicate Google listings of one place are merged (script 19): the card shows the pooled reviews, photos and rating. About 9% of the places are flagged permanently/temporarily closed in the dataset; the card shows a badge.
 
 ## Local development
 

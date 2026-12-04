@@ -216,12 +216,19 @@ def _meters(a: dict, b: dict) -> float:
     return 2 * r * math.asin(math.sqrt(h))
 
 
-def dedupe_rows(rows: list[dict]) -> tuple[list[dict], int, int]:
-    """Drop repeated records so each place is listed once.
+def dedupe_rows(rows: list[dict]) -> tuple[list[dict], int, int, dict[str, dict]]:
+    """Make every place appear once, without losing any reviews.
 
-    1. The business dump repeats some records verbatim: keep one row per gmap_id.
+    1. The business dump repeats some records verbatim: keep one row per gmap_id (the copies are
+       the same listing, so nothing is added up).
     2. Google sometimes has two listings (different gmap_id) for one place: same name within
-       DUP_LISTING_METERS. Keep the listing with the most reviews (ties: lowest gmap_id).
+       DUP_LISTING_METERS. They are MERGED into the listing with the most reviews (the primary,
+       which supplies name, labels and coordinates): review counts are added and the rating is the
+       review-weighted mean. The ids of the merged listings are returned so that script 25 can pool
+       their review text and photos for the place card.
+
+    Returns (rows, n_repeated_rows, n_merged_listings, merges) where
+    merges = {primary_gmap_id: {"aliases": [...], "num_of_reviews": n, "avg_rating": r}}.
     Order of the remaining rows is unchanged.
     """
     best: dict[str, dict] = {}
@@ -235,18 +242,38 @@ def dedupe_rows(rows: list[dict]) -> tuple[list[dict], int, int]:
     by_name: dict[str, list[dict]] = {}
     for r in unique:
         by_name.setdefault(_norm_name(r["name"]), []).append(r)
-    drop: set[str] = set()
+    merges: dict[str, dict] = {}
+    absorbed: set[str] = set()
     for same in by_name.values():
         if len(same) < 2:
             continue
         kept: list[dict] = []
         for r in sorted(same, key=lambda x: (-x["num_of_reviews"], x["gmap_id"])):
-            if any(_meters(r, k) <= DUP_LISTING_METERS for k in kept):
-                drop.add(r["gmap_id"])
-            else:
+            primary = next((k for k in kept if _meters(r, k) <= DUP_LISTING_METERS), None)
+            if primary is None:
                 kept.append(r)
-    out = [r for r in unique if r["gmap_id"] not in drop]
-    return out, n_dup_id, len(drop)
+                continue
+            absorbed.add(r["gmap_id"])
+            m = merges.setdefault(
+                primary["gmap_id"],
+                {"aliases": [], "num_of_reviews": primary["num_of_reviews"], "avg_rating": primary["avg_rating"]},
+            )
+            m["aliases"].append(r["gmap_id"])
+            n_old, n_new = m["num_of_reviews"], r["num_of_reviews"]
+            ratings = [(m["avg_rating"], n_old), (r["avg_rating"], n_new)]
+            rated = [(x, n) for x, n in ratings if x is not None and n > 0]
+            if rated:
+                m["avg_rating"] = round(sum(x * n for x, n in rated) / sum(n for _, n in rated), 2)
+            elif m["avg_rating"] is None:
+                m["avg_rating"] = r["avg_rating"]
+            m["num_of_reviews"] = n_old + n_new
+    for r in unique:
+        m = merges.get(r["gmap_id"])
+        if m:
+            r["num_of_reviews"] = m["num_of_reviews"]
+            r["avg_rating"] = m["avg_rating"]
+    out = [r for r in unique if r["gmap_id"] not in absorbed]
+    return out, n_dup_id, len(absorbed), merges
 
 
 def main() -> None:
@@ -325,8 +352,8 @@ def main() -> None:
             "num_of_reviews": int(r.num_of_reviews) if r.num_of_reviews is not None and not pd.isna(r.num_of_reviews) else 0,
         })
 
-    rows, n_dup_id, n_dup_listing = dedupe_rows(rows)
-    print(f"removed {n_dup_id} repeated gmap_id rows and {n_dup_listing} duplicate listings")
+    rows, n_dup_id, n_dup_listing, merges = dedupe_rows(rows)
+    print(f"removed {n_dup_id} repeated gmap_id rows; merged {n_dup_listing} duplicate listings into {len(merges)} places")
 
     out_df = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -362,6 +389,7 @@ def main() -> None:
     seattle = [r for r in rows if r["region"] == "seattle"]
     (OUT / "pois_seattle.json").write_text(json.dumps(slim(seattle)), encoding="utf-8")
     (OUT / "pois_wa.json").write_text(json.dumps(slim(rows)), encoding="utf-8")
+    (OUT / "merged_listings.json").write_text(json.dumps(merges, indent=1), encoding="utf-8")
 
     summary = {
         "n_kept": len(rows),
@@ -372,7 +400,8 @@ def main() -> None:
         "n_relevant_categories": len(relevant),
         "n_skipped_no_coords": n_nocoord,
         "n_removed_repeated_gmap_id": n_dup_id,
-        "n_removed_duplicate_listings": n_dup_listing,
+        "n_merged_duplicate_listings": n_dup_listing,
+        "n_places_with_merged_listings": len(merges),
     }
     (OUT / "build_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))

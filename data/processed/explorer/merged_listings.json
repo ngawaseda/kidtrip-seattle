@@ -1,0 +1,527 @@
+{
+ "0x54900e43d3fd381f:0xd2c3f977bc29ca2": {
+  "aliases": [
+   "0x54900e43d3fd381f:0x3d8274f5bf7419d8"
+  ],
+  "num_of_reviews": 123,
+  "avg_rating": 4.26
+ },
+ "0x54906db09187033b:0x1e61b29774e375bc": {
+  "aliases": [
+   "0x54906df6575ffd6d:0x61281a2bb4a2f3b8"
+  ],
+  "num_of_reviews": 252,
+  "avg_rating": 4.14
+ },
+ "0x549aab7c8868610d:0x1420a50221396ac0": {
+  "aliases": [
+   "0x549aab553f6eceab:0x6da72a81f5c138f"
+  ],
+  "num_of_reviews": 423,
+  "avg_rating": 4.17
+ },
+ "0x5490605d5b5d4e4f:0x1aac635be8300123": {
+  "aliases": [
+   "0x549061e68d838dd7:0x871a85bc0cdee02f"
+  ],
+  "num_of_reviews": 179,
+  "avg_rating": 4.35
+ },
+ "0x54905b56148154b3:0x310dd17716c5f637": {
+  "aliases": [
+   "0x54905ca861027ce3:0x6a3baee0aa811c6d"
+  ],
+  "num_of_reviews": 166,
+  "avg_rating": 3.56
+ },
+ "0x54900d87867207cb:0x30f37832bdcb55d3": {
+  "aliases": [
+   "0x54900dcc11f7c7d9:0x52102cd2536def1"
+  ],
+  "num_of_reviews": 362,
+  "avg_rating": 4.21
+ },
+ "0x549015b060ee0ecb:0x922e63cd9041c0dc": {
+  "aliases": [
+   "0x5490158c8452e477:0xc5ccefd9d9608a38"
+  ],
+  "num_of_reviews": 67,
+  "avg_rating": 4.08
+ },
+ "0x5490151d338715d9:0xd102854ed4c4b0bd": {
+  "aliases": [
+   "0x5490151d3380ae09:0x8bb2677beae5bdc1"
+  ],
+  "num_of_reviews": 100,
+  "avg_rating": 4.79
+ },
+ "0x549014f0a11effad:0xd07a322df27c862c": {
+  "aliases": [
+   "0x549014f0a121dcc9:0xbc91307a766f4871"
+  ],
+  "num_of_reviews": 7,
+  "avg_rating": 4.87
+ },
+ "0x549015b5f075d2a5:0xadc4cde8bcecdaed": {
+  "aliases": [
+   "0x549015b5e52916ef:0xa8c4e35402266515"
+  ],
+  "num_of_reviews": 250,
+  "avg_rating": 4.19
+ },
+ "0x54901439e6698893:0xf1c816bd5e6a1243": {
+  "aliases": [
+   "0x54901439e92e9f0d:0x3f7dd5fe0cf0e76"
+  ],
+  "num_of_reviews": 226,
+  "avg_rating": 4.68
+ },
+ "0x548e9baf40fc5751:0xd35c4e4046bd8112": {
+  "aliases": [
+   "0x548e9baf46ccfebf:0xd2b3cd153173821b"
+  ],
+  "num_of_reviews": 12,
+  "avg_rating": 5.0
+ },
+ "0x5490150e7c690c01:0x6c15688b21ea13b1": {
+  "aliases": [
+   "0x549015debd1aa429:0x86096b2e0e00817e"
+  ],
+  "num_of_reviews": 16,
+  "avg_rating": 4.15
+ },
+ "0x54906805d623ad61:0x3082c8f65f090b1a": {
+  "aliases": [
+   "0x549069f3a0d1400f:0xa3a7fa56a438b213"
+  ],
+  "num_of_reviews": 93,
+  "avg_rating": 4.65
+ },
+ "0x549870a7c7afd371:0xd12dc3fdc541217": {
+  "aliases": [
+   "0x549870a7c79f449d:0x2eb27208fc601fc2"
+  ],
+  "num_of_reviews": 125,
+  "avg_rating": 4.44
+ },
+ "0x5490154b3d9e6533:0xc171ef8e59a37674": {
+  "aliases": [
+   "0x54901519b0ee887d:0x58d802ebafa0cddd"
+  ],
+  "num_of_reviews": 9,
+  "avg_rating": 3.09
+ },
+ "0x549014ed44cb910d:0x5f7e1a3d97a7a024": {
+  "aliases": [
+   "0x549014ed44ca41d7:0xe87a97c13f9718da"
+  ],
+  "num_of_reviews": 425,
+  "avg_rating": 4.7
+ },
+ "0x54900f5c175c0001:0x881eb605d7820e02": {
+  "aliases": [
+   "0x54900f5c10592f75:0x4ac2d2977004d164"
+  ],
+  "num_of_reviews": 112,
+  "avg_rating": 3.9
+ },
+ "0x5491b1fcaf6106eb:0xf9ba7e572846be54": {
+  "aliases": [
+   "0x5491b1fcaf6106eb:0xa4e324bb192d140d"
+  ],
+  "num_of_reviews": 84,
+  "avg_rating": 4.46
+ },
+ "0x54906da5d27d9793:0x8d7c147a0fc0b197": {
+  "aliases": [
+   "0x54906d4ce3dee165:0x855869c6201fc61f"
+  ],
+  "num_of_reviews": 44,
+  "avg_rating": 2.82
+ },
+ "0x54906bb2f3f5ca3d:0x93f18f02f14e0a2c": {
+  "aliases": [
+   "0x54906ab2eaf4a2fd:0xf9bd4dd59b7a6d3"
+  ],
+  "num_of_reviews": 10521,
+  "avg_rating": 4.6
+ },
+ "0x5485772dcce43da5:0x306af0c9c750309f": {
+  "aliases": [
+   "0x5485772dcb842d0f:0x624135a6c7de8bc1"
+  ],
+  "num_of_reviews": 8,
+  "avg_rating": 4.23
+ },
+ "0x5490c70556301fb9:0xe6a016c6548df7a5": {
+  "aliases": [
+   "0x5490c705562347bd:0x8909897911179fad"
+  ],
+  "num_of_reviews": 22,
+  "avg_rating": 4.44
+ },
+ "0x5490b9193b69508f:0xddebdb2cdd219a28": {
+  "aliases": [
+   "0x5490b922dee87239:0xd58318c84e88dbd3"
+  ],
+  "num_of_reviews": 24,
+  "avg_rating": 4.77
+ },
+ "0x54906d6494ccb2fd:0x6ae45e8ea9a1f057": {
+  "aliases": [
+   "0x54906d37ba72de9f:0x983f0c01f16a4cc1"
+  ],
+  "num_of_reviews": 27,
+  "avg_rating": 3.29
+ },
+ "0x54977dbe1f1091cf:0xb7a0b45ee66d6255": {
+  "aliases": [
+   "0x5499d61ead293a67:0x5236238c204f5cd2"
+  ],
+  "num_of_reviews": 222,
+  "avg_rating": 4.12
+ },
+ "0x5498709f3b520659:0xbd1b8a866d4e0001": {
+  "aliases": [
+   "0x5498709000000001:0x6b8d0bcbb14ca0e"
+  ],
+  "num_of_reviews": 240,
+  "avg_rating": 4.7
+ },
+ "0x54906fa2a19b58bd:0x3f07046a43b6c436": {
+  "aliases": [
+   "0x54906fd84936fe97:0xc5d11584f10300e6"
+  ],
+  "num_of_reviews": 496,
+  "avg_rating": 4.61
+ },
+ "0x54906d2b8e02da85:0x53f4e25c12873c76": {
+  "aliases": [
+   "0x54906d361f039b37:0xeb13d2fd86e6ce28"
+  ],
+  "num_of_reviews": 76,
+  "avg_rating": 4.3
+ },
+ "0x54904649539a0da1:0x6c0d6de86b6de880": {
+  "aliases": [
+   "0x5490464eaa55eb65:0xa9bd7f0e29b4420b"
+  ],
+  "num_of_reviews": 56,
+  "avg_rating": 4.39
+ },
+ "0x5491740b7cbeade9:0xcb7fdb20707c0f52": {
+  "aliases": [
+   "0x54917508d8e3785d:0x61ce97990fa3cb"
+  ],
+  "num_of_reviews": 854,
+  "avg_rating": 3.98
+ },
+ "0x548febe108c93be9:0xc2ccf0ecd78cd112": {
+  "aliases": [
+   "0x548fec465bc0f2a5:0xc787a12181714caa"
+  ],
+  "num_of_reviews": 86,
+  "avg_rating": 4.68
+ },
+ "0x54a1cabc6b000001:0x1eb869296d5806cd": {
+  "aliases": [
+   "0x54a1cabc5d391d71:0xe7c817a9068a9087"
+  ],
+  "num_of_reviews": 506,
+  "avg_rating": 4.35
+ },
+ "0x5495af26a5c95159:0x7c0d02093f406fa4": {
+  "aliases": [
+   "0x5495af26a69878ed:0x391d5ca0999f30a4"
+  ],
+  "num_of_reviews": 110,
+  "avg_rating": 4.3
+ },
+ "0x54987be6532a8f61:0x67e0a6398580a628": {
+  "aliases": [
+   "0x54987b4fd8c580af:0x8f9bcbc8bf025877"
+  ],
+  "num_of_reviews": 183,
+  "avg_rating": 4.62
+ },
+ "0x549909acb405878d:0xf4fef61ec19b3dde": {
+  "aliases": [
+   "0x549909acb405878d:0x2adf3914064f3b50"
+  ],
+  "num_of_reviews": 80,
+  "avg_rating": 4.6
+ },
+ "0x54900d9027b37067:0x6aaaabe7af4dcef6": {
+  "aliases": [
+   "0x54900daaffc7b6cb:0xccbb13aebfb2a17c"
+  ],
+  "num_of_reviews": 10,
+  "avg_rating": 4.26
+ },
+ "0x549ab649c46ea7ab:0xa3431fa90312cbdc": {
+  "aliases": [
+   "0x549ab649bfd34f87:0xe9a310eac024d885"
+  ],
+  "num_of_reviews": 9,
+  "avg_rating": 4.46
+ },
+ "0x54a7a16c1f25a9eb:0xdfc6ee510d9aa474": {
+  "aliases": [
+   "0x5491c4d8c537a245:0x2336d86faf2f8219"
+  ],
+  "num_of_reviews": 55,
+  "avg_rating": 4.4
+ },
+ "0x5495c6017b443f27:0xed61383bbd13d3e7": {
+  "aliases": [
+   "0x5495cf48eee767b3:0x6ed4bafc94f05d03"
+  ],
+  "num_of_reviews": 72,
+  "avg_rating": 4.77
+ },
+ "0x54900d50ac5fd667:0xd841d980e401fb8f": {
+  "aliases": [
+   "0x54900d11a9ab0185:0x8081ed0e14fd0682"
+  ],
+  "num_of_reviews": 589,
+  "avg_rating": 4.61
+ },
+ "0x54917333d21052d9:0x7604e07dd036d1d1": {
+  "aliases": [
+   "0x54910b86f2bbcf4f:0x1021d5d29140c4cc"
+  ],
+  "num_of_reviews": 189,
+  "avg_rating": 4.34
+ },
+ "0x5496f005f0ca6bbf:0xa52a8e4b5b4959f6": {
+  "aliases": [
+   "0x5496f008b2284e93:0xc0e15acb64483ed4"
+  ],
+  "num_of_reviews": 67,
+  "avg_rating": 4.8
+ },
+ "0x54857915ae0e835f:0xa76fbb96b3cf0fdb": {
+  "aliases": [
+   "0x548579e1379c9895:0xe3ceafd92f5bae5a"
+  ],
+  "num_of_reviews": 2181,
+  "avg_rating": 4.7
+ },
+ "0x5485a3c416b89889:0x55f7496084ffff58": {
+  "aliases": [
+   "0x5485a3ce360dfbd5:0x740b5b4ef333e947"
+  ],
+  "num_of_reviews": 3059,
+  "avg_rating": 4.4
+ },
+ "0x549e1eacc805de4f:0xeb388cc4cb2c43dd": {
+  "aliases": [
+   "0x549e1eacb033d53b:0xaf6a322c08106355"
+  ],
+  "num_of_reviews": 490,
+  "avg_rating": 3.66
+ },
+ "0x549308e6c9495555:0x81f0491c406e38c8": {
+  "aliases": [
+   "0x549309fe96ec300f:0x59fc644ccc9f6a1e"
+  ],
+  "num_of_reviews": 124,
+  "avg_rating": 4.8
+ },
+ "0x5491db1a50a852eb:0x7e830901ca74c431": {
+  "aliases": [
+   "0x5491db1a558e1825:0xbd68cd98e2805753"
+  ],
+  "num_of_reviews": 71,
+  "avg_rating": 4.85
+ },
+ "0x549072b1cb82e095:0x618c9238bdc55c5b": {
+  "aliases": [
+   "0x5490738bf81fe52f:0x292c7eeadbcfafc7"
+  ],
+  "num_of_reviews": 144,
+  "avg_rating": 4.33
+ },
+ "0x54906569c15eb6a1:0xb6323274a9aa7e81": {
+  "aliases": [
+   "0x54906568eed92ee5:0xa62fa3df1e9583e9"
+  ],
+  "num_of_reviews": 116,
+  "avg_rating": 4.39
+ },
+ "0x5490d35d32a6e083:0x309133b0d64b7012": {
+  "aliases": [
+   "0x5490d35d302ff9a1:0x2c05582cf1979598"
+  ],
+  "num_of_reviews": 468,
+  "avg_rating": 4.82
+ },
+ "0x5485a391a8f0f885:0x8757455c87973f7c": {
+  "aliases": [
+   "0x5485a3d01590bced:0xb7fd32646d9fb6df"
+  ],
+  "num_of_reviews": 213,
+  "avg_rating": 4.47
+ },
+ "0x549ab5dcde67f4b9:0x9b31716b1ca707ad": {
+  "aliases": [
+   "0x549ab5e97b82723d:0x8a2c3acde66c63c1"
+  ],
+  "num_of_reviews": 53,
+  "avg_rating": 4.75
+ },
+ "0x549073ca82823b39:0x915bfde16c2301b7": {
+  "aliases": [
+   "0x549071f448d312d1:0x135371f4b9f06302"
+  ],
+  "num_of_reviews": 241,
+  "avg_rating": 4.56
+ },
+ "0x549072be3088cff5:0xb46cb24c228340ab": {
+  "aliases": [
+   "0x5490731dd65efdf9:0x92251508d313de19"
+  ],
+  "num_of_reviews": 405,
+  "avg_rating": 4.6
+ },
+ "0x5490b61c9459cad7:0xb41349b7f3405b45": {
+  "aliases": [
+   "0x5490b61c9459cad7:0x57e5f6931a3b4cfd"
+  ],
+  "num_of_reviews": 284,
+  "avg_rating": 4.51
+ },
+ "0x5485bc14569e0a39:0xb6dadd92bd9e4bbc": {
+  "aliases": [
+   "0x5485bc1450f0c9c3:0x18c7ce08249de5cb"
+  ],
+  "num_of_reviews": 77,
+  "avg_rating": 4.42
+ },
+ "0x5490bec9f9488049:0x46729622b2c6afb": {
+  "aliases": [
+   "0x5490beb8ee68b0ab:0xbd3f62928eef6f69"
+  ],
+  "num_of_reviews": 51,
+  "avg_rating": 4.44
+ },
+ "0x41091292f03a3c59:0x2eecd9db876ffadc": {
+  "aliases": [
+   "0x548ec0a99216ca79:0x790e86465ce73a7a"
+  ],
+  "num_of_reviews": 308,
+  "avg_rating": 4.71
+ },
+ "0x54987a36f712ef9f:0xa249b40a92923b19": {
+  "aliases": [
+   "0x54987a3659420019:0x7b12d246ee2eea1c"
+  ],
+  "num_of_reviews": 157,
+  "avg_rating": 4.5
+ },
+ "0x5496bdbce1059dff:0xdb9be47aeda408f2": {
+  "aliases": [
+   "0x5496a3b2d90223f9:0xf4839cfd868626af"
+  ],
+  "num_of_reviews": 122,
+  "avg_rating": 4.8
+ },
+ "0x54901af8039ae045:0xebf75c62d36d44b3": {
+  "aliases": [
+   "0x54901a57e289776d:0x79812911a03d1a3"
+  ],
+  "num_of_reviews": 150,
+  "avg_rating": 4.27
+ },
+ "0x5495c15d5615fb91:0x2acfd6be4cff3780": {
+  "aliases": [
+   "0x5495c167f91541fb:0x7657bffcaea00b58"
+  ],
+  "num_of_reviews": 154,
+  "avg_rating": 4.64
+ },
+ "0x54859f93b0fb76d7:0xbd51902f7ab53790": {
+  "aliases": [
+   "0x54859fec85be1d37:0xada9dc46465d2782"
+  ],
+  "num_of_reviews": 209,
+  "avg_rating": 4.79
+ },
+ "0x549000c2d5ef5c3d:0x986578aa90a40745": {
+  "aliases": [
+   "0x54900124667bca23:0xb51a04f19872ade5"
+  ],
+  "num_of_reviews": 1026,
+  "avg_rating": 4.62
+ },
+ "0x5490878218fa41d5:0x7a62bcd0406bd565": {
+  "aliases": [
+   "0x549087874ca2196d:0x8b57149677b989fd"
+  ],
+  "num_of_reviews": 1865,
+  "avg_rating": 4.8
+ },
+ "0x5361de8d1a0ae9af:0x8c5be0153819c04a": {
+  "aliases": [
+   "0x5361de8d1a0ae9af:0xeab8b0eca8963d24"
+  ],
+  "num_of_reviews": 604,
+  "avg_rating": 4.49
+ },
+ "0x549058ff3f83d489:0xa77045edf5cdb8f3": {
+  "aliases": [
+   "0x549058f93ac1092b:0x44e7a661bd3baace"
+  ],
+  "num_of_reviews": 242,
+  "avg_rating": 4.6
+ },
+ "0x54908784573761f5:0xa8296b62fad304d1": {
+  "aliases": [
+   "0x5490879ab88776c9:0xf14cb7d350a40562"
+  ],
+  "num_of_reviews": 322,
+  "avg_rating": 4.8
+ },
+ "0x54907baef64111a5:0x99c6ee694741772f": {
+  "aliases": [
+   "0x54907bac2c32233d:0x8ca2ad338b483975"
+  ],
+  "num_of_reviews": 191,
+  "avg_rating": 4.28
+ },
+ "0x54907a12d5ce6389:0x3e0ca0324091705": {
+  "aliases": [
+   "0x54907a14186e94a1:0x2e45e64836503404"
+  ],
+  "num_of_reviews": 116,
+  "avg_rating": 3.91
+ },
+ "0x549aaa81bc235efb:0x369c319357ba4bb2": {
+  "aliases": [
+   "0x549aabc3ca02cdcd:0xee9f7ed592ce5432"
+  ],
+  "num_of_reviews": 649,
+  "avg_rating": 4.5
+ },
+ "0x54905f9e455714ab:0xa367d64d11f06ea0": {
+  "aliases": [
+   "0x54905fa5c2fc8b75:0xab75a8b2284a3132"
+  ],
+  "num_of_reviews": 265,
+  "avg_rating": 4.4
+ },
+ "0x54969d382249a5af:0x44648837f87f7cf2": {
+  "aliases": [
+   "0x54969d3823537baf:0xc9325f46a30596ca"
+  ],
+  "num_of_reviews": 1007,
+  "avg_rating": 4.77
+ },
+ "0x549e1fcb3765b245:0xd51a3a8ce591372a": {
+  "aliases": [
+   "0x549e1f1ac5205159:0xcf068c186c0faa90"
+  ],
+  "num_of_reviews": 46,
+  "avg_rating": 4.82
+ }
+}

@@ -5,6 +5,8 @@ no match (or no API key), the card falls back to this dataset, which comes from 
 dump used for the ML work (reviews are 2010-2021, so they are labelled as such in the UI).
 
 Inputs : data/processed/explorer/pois_wa.json   (POIs shown in the explorer)
+         data/processed/explorer/merged_listings.json  (duplicate Google listings merged by script 19:
+                 their reviews, photos and amenities are pooled into the surviving place)
          data/processed/relevant/{Seattle_WA,Outside_Seattle_WA}.json.gz  (business metadata)
          data/raw/google_local/review-Washington.json.gz                   (streamed once, ~1 min)
 Output : data/processed/explorer/place_details.json.gz   {gmap_id: details}
@@ -114,13 +116,34 @@ def main() -> None:
     ids = {p["gmap_id"] for p in json.loads((EXPLORER / "pois_wa.json").read_text(encoding="utf-8"))}
     print(f"explorer POIs: {len(ids):,}")
 
-    details: dict[str, dict] = {}
+    merged_path = EXPLORER / "merged_listings.json"
+    merges: dict[str, dict] = json.loads(merged_path.read_text(encoding="utf-8")) if merged_path.exists() else {}
+    alias_to_primary = {a: pid for pid, m in merges.items() if pid in ids for a in m["aliases"]}
+    print(f"merged duplicate listings: {len(alias_to_primary):,} into {len(merges):,} places")
+
+    meta_ids = ids | set(alias_to_primary)
+    meta: dict[str, dict] = {}
     for name in BUSINESS_NAMES:
         with gzip.open(business_path(name, True), "rt", encoding="utf-8") as f:
             for line in f:
                 b = json.loads(line)
-                if b["gmap_id"] in ids:
-                    details[b["gmap_id"]] = meta_record(b)
+                if b["gmap_id"] in meta_ids:
+                    meta[b["gmap_id"]] = meta_record(b)
+    details: dict[str, dict] = {gid: meta[gid] for gid in ids if gid in meta}
+    for alias, primary in alias_to_primary.items():
+        d, extra = details.get(primary), meta.get(alias)
+        if d is None or extra is None:
+            continue
+        for field in ("address", "price", "description", "hours"):
+            d[field] = d[field] or extra[field]
+        d["features"] = list(dict.fromkeys(d["features"] + extra["features"]))[:12]
+        # a place is closed only if every listing for it says so
+        if d["status"] and not extra["status"]:
+            d["status"] = None
+    for pid, m in merges.items():
+        if pid in details:
+            details[pid]["rating"] = m["avg_rating"]
+            details[pid]["n_reviews"] = m["num_of_reviews"]
     print(f"with metadata: {len(details):,}")
 
     # (time, rating, author, text) kept sorted newest-first, bounded.
@@ -140,6 +163,7 @@ def main() -> None:
             except json.JSONDecodeError:
                 continue
             gid = r.get("gmap_id")
+            gid = alias_to_primary.get(gid, gid)  # reviews of merged listings go to the surviving place
             if gid not in details:
                 continue
             ts = int(r.get("time") or 0)

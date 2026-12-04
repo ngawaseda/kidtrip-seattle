@@ -7,5 +7,6 @@
   "n_relevant_categories": 513,
   "n_skipped_no_coords": 0,
   "n_removed_repeated_gmap_id": 93,
-  "n_removed_duplicate_listings": 75
+  "n_merged_duplicate_listings": 75,
+  "n_places_with_merged_listings": 75
 }

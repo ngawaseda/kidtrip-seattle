@@ -143,14 +143,14 @@
   },
   "A4_api": {
     "seattle": {
-      "first_ms": 97.3,
-      "warm_median_ms": 76.2,
+      "first_ms": 96.3,
+      "warm_median_ms": 76.8,
       "payload_mb": 1.64,
       "n": 4639
     },
     "wa": {
-      "first_ms": 646.8,
-      "warm_median_ms": 569.4,
+      "first_ms": 637.6,
+      "warm_median_ms": 550.5,
       "payload_mb": 10.81,
       "n": 32082
     }
