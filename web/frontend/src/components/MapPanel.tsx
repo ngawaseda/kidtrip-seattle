@@ -221,9 +221,9 @@ function BrowseMarkers({
   const icon = (active: boolean): google.maps.Symbol => ({
     path: google.maps.SymbolPath.CIRCLE,
     scale: active ? 11 : 6,
-    fillColor: active ? "#e07a5f" : "#3d8b74",
+    fillColor: active ? "#e65747" : "#90dcca",
     fillOpacity: 1,
-    strokeColor: "#ffffff",
+    strokeColor: active ? "#ffffff" : "#1d4a42",
     strokeWeight: active ? 3 : 1.5,
   });
   return (

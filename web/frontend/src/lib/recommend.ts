@@ -56,7 +56,8 @@ export function filterPois(pois: Poi[], f: Filters): Poi[] {
 }
 
 export function sortForWeather(pois: Poi[], weather: WeatherPayload | null): Poi[] {
-  const month = new Date().getMonth() + 1;
+  // Rank for the planned day when one is chosen (season penalty follows that day's month).
+  const month = (weather?.date ? new Date(`${weather.date}T12:00:00`) : new Date()).getMonth() + 1;
   const preferIndoor = Boolean(weather?.recommend_indoor);
   return [...pois].sort((a, b) => {
     if (preferIndoor) {

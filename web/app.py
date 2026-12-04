@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import time
 from pathlib import Path
 
 import httpx
@@ -92,12 +93,18 @@ def weather_rules(
     reasons: list[str] = []
     is_rainy = False
     sf = (short_forecast or "").lower()
-    if precip_prob is not None and precip_prob >= 50:
+    # Wet or severe weather counts only when the chance is 50% or more. The forecast words name the
+    # event for the message; they never trigger the rule alone (e.g. "Chance Light Rain" at 37%).
+    # Only if the service gives no probability at all do we fall back to the words.
+    event_m = re.search(r"tornado|hurricane|blizzard|thunderstorm|storm|hail|sleet|freezing|snow|shower|rain", sf)
+    event = event_m.group(0) if event_m else "precipitation"
+    if precip_prob is not None:
+        if precip_prob >= 50:
+            is_rainy = True
+            reasons.append(f"Chance of {event} {precip_prob:.0f}% ≥ 50%")
+    elif event_m:
         is_rainy = True
-        reasons.append(f"Precipitation probability {precip_prob:.0f}% ≥ 50%")
-    if re.search(r"rain|storm|shower|snow|sleet|thunder", sf):
-        is_rainy = True
-        reasons.append(f"Forecast mentions wet/cold precip: {short_forecast}")
+        reasons.append(f"No probability given; forecast says: {short_forecast}")
 
     hi = heat_index_f(temp_f, humidity) if temp_f is not None else None
     wc = wind_chill_f(temp_f, wind_mph) if temp_f is not None else None
@@ -170,23 +177,138 @@ def to_fahrenheit(value, unit):
     return value
 
 
+def icon_kind(short_forecast: str) -> str:
+    """Coarse icon category for a forecast text: storm, snow, rain, fog, partly, cloudy or sun."""
+    t = (short_forecast or "").lower()
+    if re.search(r"thunder|storm|tornado", t):
+        return "storm"
+    if re.search(r"snow|sleet|ice|flurr|blizzard", t):
+        return "snow"
+    if re.search(r"rain|shower|drizzle", t):
+        return "rain"
+    if re.search(r"fog|haze|smoke|mist", t):
+        return "fog"
+    if re.search(r"partly|mostly sunny|mostly clear|few clouds|scattered clouds", t):
+        return "partly"
+    if re.search(r"cloud|overcast", t):
+        return "cloudy"
+    return "sun"
+
+
+def _max_wind_mph(text) -> float | None:
+    nums = [float(n) for n in re.findall(r"\d+", str(text or ""))]
+    return max(nums) if nums else None
+
+
+def build_daily(daily_periods: list[dict], hourly_periods: list[dict], days: int = 7) -> list[dict]:
+    """One entry per calendar day from the NWS 12-hour forecast periods (up to 7 days).
+
+    High/low come from the day/night periods; the rain chance is the larger of the two. Rules use the
+    daytime high as the temperature (a child outing happens in the daytime) with the wind of that
+    period and the relative humidity of the warmest midday hour from the hourly feed when the hourly
+    feed reaches that day (the 12-hour forecast has no humidity, so otherwise heat index = temperature).
+    """
+    by_date: dict[str, dict] = {}
+    for p in daily_periods:
+        st = str(p.get("startTime") or "")
+        if len(st) < 10:
+            continue
+        d = by_date.setdefault(st[:10], {"day": None, "night": None})
+        d["day" if p.get("isDaytime") else "night"] = p
+
+    # hourly feed -> {date: [(hour, temp_f, rh)]}
+    hours: dict[str, list[tuple[int, float, float | None]]] = {}
+    for h in hourly_periods:
+        st = str(h.get("startTime") or "")
+        t = to_fahrenheit(h.get("temperature"), h.get("temperatureUnit"))
+        if len(st) < 13 or t is None:
+            continue
+        rh = (h.get("relativeHumidity") or {}).get("value")
+        hours.setdefault(st[:10], []).append((int(st[11:13]), t, None if rh is None else float(rh)))
+
+    out = []
+    for date in sorted(by_date)[:days]:
+        day, night = by_date[date]["day"], by_date[date]["night"]
+        temps = [to_fahrenheit(x.get("temperature"), x.get("temperatureUnit")) for x in (day, night) if x]
+        temps = [t for t in temps if t is not None]
+        day_t = to_fahrenheit(day.get("temperature"), day.get("temperatureUnit")) if day else None
+        night_t = to_fahrenheit(night.get("temperature"), night.get("temperatureUnit")) if night else None
+        mid = [x for x in hours.get(date, []) if 9 <= x[0] <= 18]
+        if day_t is None and mid:  # today after sunset: no daytime period left
+            day_t = max(x[1] for x in mid)
+        high = day_t if day_t is not None else (max(temps) if temps else None)
+        low = night_t  # None when the forecast has no night period for that date (last day)
+        probs = [
+            (x.get("probabilityOfPrecipitation") or {}).get("value")
+            for x in (day, night)
+            if x
+        ]
+        probs = [v for v in probs if v is not None]
+        precip = max(probs) if probs else None
+        main = day or night or {}
+        short = main.get("shortForecast") or ""
+        wind = max(
+            [w for w in (_max_wind_mph(x.get("windSpeed")) for x in (day, night) if x) if w is not None],
+            default=None,
+        )
+        rh = None
+        if mid:
+            warmest = max(mid, key=lambda x: x[1])
+            rh = warmest[2]
+        rules = weather_rules(high, precip, short, wind, rh)
+        out.append({
+            "date": date,
+            "name": (day or night or {}).get("name"),
+            "high_f": None if high is None else round(high),
+            "low_f": None if low is None else round(low),
+            "precip_prob": precip,
+            "short_forecast": short,
+            "icon": icon_kind(short),
+            "wind_mph": wind,
+            "heat_index_f": rules["heat_index_f"],
+            "wind_chill_f": rules["wind_chill_f"],
+            "is_rainy": rules["is_rainy"],
+            "recommend_indoor": rules["recommend_indoor"],
+            "reasons": rules["reasons"],
+        })
+    return out
+
+
+_weather_cache: dict[tuple[float, float], tuple[float, dict]] = {}
+WEATHER_TTL_S = 300
+
+
 @app.get("/api/weather")
 async def weather(
     lat: float = Query(SEATTLE_LAT),
     lon: float = Query(SEATTLE_LON),
 ):
+    key = (round(lat, 2), round(lon, 2))
+    hit = _weather_cache.get(key)
+    if hit and time.time() - hit[0] < WEATHER_TTL_S:
+        return hit[1]
+
     headers = {"User-Agent": NWS_UA, "Accept": "application/geo+json"}
     async with httpx.AsyncClient(timeout=20.0, headers=headers) as client:
         try:
             pts = await client.get(f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}")
             pts.raise_for_status()
             props = pts.json()["properties"]
-            forecast_url = props["forecastHourly"]
-            hourly = await client.get(forecast_url)
+            hourly_req = client.get(props["forecastHourly"])
+            daily_req = client.get(props["forecast"]) if props.get("forecast") else None
+            hourly = await hourly_req
             hourly.raise_for_status()
             periods = hourly.json()["properties"]["periods"]
         except Exception as e:
             raise HTTPException(502, f"NWS weather fetch failed: {e}") from e
+        daily: list[dict] = []
+        if daily_req is not None:
+            try:
+                dr = await daily_req
+                dr.raise_for_status()
+                daily = build_daily(dr.json()["properties"]["periods"], periods)
+            except Exception:
+                daily = []  # the 7-day strip is optional; current weather still works
 
     if not periods:
         raise HTTPException(502, "NWS returned no hourly periods")
@@ -215,7 +337,7 @@ async def weather(
             "short_forecast": p.get("shortForecast"),
         })
 
-    return {
+    payload = {
         "lat": lat,
         "lon": lon,
         "fetched_for": "nws_hourly",
@@ -225,9 +347,13 @@ async def weather(
         "wind_mph": wind_mph,
         "humidity": humidity,
         "short_forecast": short,
+        "icon": icon_kind(short),
         "upcoming": upcoming,
+        "daily": daily,
         **rules,
     }
+    _weather_cache[key] = (time.time(), payload)
+    return payload
 
 
 @app.get("/")

@@ -2,13 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { fetchConfig, fetchPois, fetchWeather } from "./api";
 import { FilterPanel } from "./components/FilterPanel";
 import { MapPanel } from "./components/MapPanel";
-import { PoiList } from "./components/PoiList";
-import { WeatherStrip } from "./components/WeatherStrip";
+import { PAGE_SIZES, PoiList } from "./components/PoiList";
+import { WeatherCard } from "./components/WeatherCard";
 import { distanceMiles, filterPois, sortPois } from "./lib/recommend";
 import { useUserLocation } from "./lib/useUserLocation";
 import type { Filters, Poi, TransportMode, WeatherPayload } from "./types";
 
-const LIST_CAP = 250;
+const PAGE_SIZE_KEY = "kidtrip.pageSize";
+const initialPageSize = (): number => {
+  const v = Number(localStorage.getItem(PAGE_SIZE_KEY));
+  return (PAGE_SIZES as readonly number[]).includes(v) ? v : 20;
+};
 // Google Directions allows 25 stops (origin + destination + 23 waypoints); keep a safe cap.
 const MAX_SELECTED = 20;
 
@@ -34,6 +38,9 @@ export default function App() {
   const [weather, setWeather] = useState<WeatherPayload | null>(null);
   const [weatherError, setWeatherError] = useState<string | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(true);
+  const [plannedDate, setPlannedDate] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(initialPageSize);
   const [panelOpen, setPanelOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [transport, setTransport] = useState<TransportMode>("WALKING");
@@ -102,12 +109,45 @@ export default function App() {
     return [...t].sort();
   }, [pois]);
 
+  // The weather the list is ranked for: now, or the day picked in the 7-day card.
+  const planned = plannedDate ? (weather?.daily?.find((d) => d.date === plannedDate) ?? null) : null;
+  const effectiveWeather = useMemo<WeatherPayload | null>(() => {
+    if (!weather || !planned) return weather;
+    return {
+      ...weather,
+      date: planned.date,
+      temp_f: planned.high_f,
+      precip_prob: planned.precip_prob,
+      short_forecast: planned.short_forecast,
+      heat_index_f: planned.heat_index_f,
+      wind_chill_f: planned.wind_chill_f,
+      is_rainy: planned.is_rainy,
+      recommend_indoor: planned.recommend_indoor,
+      reasons: planned.reasons,
+    };
+  }, [weather, planned]);
+
   const filtered = useMemo(() => {
     const f = filterPois(pois, filters);
-    return sortPois(f, filters.sortBy, weather, here);
-  }, [pois, filters, weather, here?.lat, here?.lng]);
+    return sortPois(f, filters.sortBy, effectiveWeather, here);
+  }, [pois, filters, effectiveWeather, here?.lat, here?.lng]);
 
-  const visible = filtered.slice(0, LIST_CAP);
+  // Paging: back to page 1 whenever the list itself changes; keep the page in range.
+  useEffect(() => setPage(1), [filters, plannedDate, pageSize]);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, pageCount);
+  const visible = useMemo(
+    () => filtered.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [filtered, safePage, pageSize],
+  );
+  const goToPage = (n: number) => {
+    setPage(Math.min(Math.max(1, n), pageCount));
+    document.querySelector(".col-mid")?.scrollTo({ top: 0 });
+  };
+  const changePageSize = (n: number) => {
+    localStorage.setItem(PAGE_SIZE_KEY, String(n));
+    setPageSize(n);
+  };
 
   const distances = useMemo(() => {
     const m = new Map<string, number>();
@@ -174,13 +214,19 @@ export default function App() {
       <header className="hero">
         <div>
           <p className="brand">KidTrip Seattle</p>
-          <h1>Family POI explorer</h1>
+          <h1>Rain or shine, find the right stop for little explorers.</h1>
           <p className="lede">
             Filter kid-friendly places, pick a shortlist, route on the map, and let live
             weather nudge indoor options when outdoors are unsafe for children.
           </p>
         </div>
-        <WeatherStrip weather={weather} error={weatherError} loading={weatherLoading} />
+        <WeatherCard
+          weather={weather}
+          error={weatherError}
+          loading={weatherLoading}
+          plannedDate={plannedDate}
+          onPlan={setPlannedDate}
+        />
       </header>
 
       <div className="layout">
@@ -202,8 +248,12 @@ export default function App() {
             <PoiList
               pois={visible}
               totalFiltered={filtered.length}
+              page={safePage}
+              pageSize={pageSize}
+              onPage={goToPage}
+              onPageSize={changePageSize}
               selected={selected}
-              weather={weather}
+              weather={effectiveWeather}
               distances={distances}
               activeId={activeId}
               onOpen={openPoi}

@@ -28,7 +28,7 @@ CHILL_REF = [(30, 15, 19), (20, 10, 9), (40, 10, 34), (10, 20, -9), (0, 15, -19)
 SCENARIOS = [
     ("clear mild", dict(temp_f=65, precip_prob=5, short_forecast="Sunny", wind_mph=5, humidity=50), False),
     ("rain likely", dict(temp_f=50, precip_prob=80, short_forecast="Rain", wind_mph=8, humidity=90), True),
-    ("showers keyword only", dict(temp_f=55, precip_prob=20, short_forecast="Chance Showers", wind_mph=5, humidity=80), True),
+    ("light-rain chance 37% (below 50%)", dict(temp_f=46, precip_prob=37, short_forecast="Chance Light Rain", wind_mph=5, humidity=80), False),
     ("hot humid (HI>=90)", dict(temp_f=92, precip_prob=0, short_forecast="Sunny", wind_mph=3, humidity=60), True),
     ("hot dry (HI<90)", dict(temp_f=88, precip_prob=0, short_forecast="Sunny", wind_mph=5, humidity=20), False),
     ("bitter wind chill", dict(temp_f=22, precip_prob=0, short_forecast="Clear", wind_mph=20, humidity=60), True),
@@ -56,6 +56,24 @@ def a2() -> list[dict]:
             "ok": r["recommend_indoor"] == expect, "heat_index": r["heat_index_f"], "wind_chill": r["wind_chill_f"],
         })
     return rows
+
+
+def a2b() -> list[dict]:
+    """7-day strip: day/night periods -> one entry per date, with that day's indoor rule."""
+    def per(name, start, day, t, prob, wind, text):
+        return {"name": name, "startTime": start, "isDaytime": day, "temperature": t, "temperatureUnit": "F",
+                "probabilityOfPrecipitation": {"value": prob}, "windSpeed": wind, "shortForecast": text}
+    periods = [
+        per("Tonight", "2026-12-04T18:00:00-08:00", False, 41, 60, "5 mph", "Rain Likely"),      # today: night only
+        per("Saturday", "2026-12-05T06:00:00-08:00", True, 49, 20, "5 to 10 mph", "Mostly Cloudy"),
+        per("Saturday Night", "2026-12-05T18:00:00-08:00", False, 38, 30, "5 mph", "Chance Light Rain"),
+        per("Sunday", "2026-12-06T06:00:00-08:00", True, 50, 70, "10 mph", "Rain"),               # last day: no night
+    ]
+    got = {d["date"]: d for d in webapp.build_daily(periods, [])}
+    want = [("2026-12-04", True, 60), ("2026-12-05", False, 30), ("2026-12-06", True, 70)]
+    return [{"date": d, "expected_indoor": e, "got_indoor": got[d]["recommend_indoor"],
+             "precip_max": got[d]["precip_prob"], "expected_precip_max": pm, "low_f": got[d]["low_f"],
+             "ok": got[d]["recommend_indoor"] == e and got[d]["precip_prob"] == pm} for d, e, pm in want]
 
 
 def a3() -> dict:
@@ -92,11 +110,13 @@ def a4() -> dict:
 
 
 def main() -> None:
-    res = {"A1_formulas": a1(), "A2_rules": a2(), "A3_ranking": a3(), "A4_api": a4()}
+    res = {"A1_formulas": a1(), "A2_rules": a2(), "A2b_daily": a2b(), "A3_ranking": a3(), "A4_api": a4()}
     (OUT / "app_eval.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     L = ["# App evaluation\n", "## A1 formulas vs NWS charts\n", "```", json.dumps(res["A1_formulas"], indent=1), "```\n",
          "## A2 rule scenarios\n", "| scenario | expected | got | ok |", "|---|---|---|---|"]
     L += [f"| {r['scenario']} | {r['expected_indoor']} | {r['got_indoor']} | {r['ok']} |" for r in res["A2_rules"]]
+    L += ["\n## A2b 7-day strip (day/night periods merged per date)\n", "| date | expected indoor | got | max rain chance | ok |", "|---|---|---|---|---|"]
+    L += [f"| {r['date']} | {r['expected_indoor']} | {r['got_indoor']} | {r['precip_max']} | {r['ok']} |" for r in res["A2b_daily"]]
     L += ["\n## A3 ranking\n", "```", json.dumps(res["A3_ranking"], indent=1), "```\n",
           "## A4 API\n", "```", json.dumps(res["A4_api"], indent=1), "```\n"]
     (OUT / "app_eval.md").write_text("\n".join(L), encoding="utf-8")

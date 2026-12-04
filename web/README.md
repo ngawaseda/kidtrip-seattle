@@ -1,6 +1,8 @@
 # KidTrip Seattle — POI Explorer (React + FastAPI)
 
-Local-first family POI explorer: filters (Seattle / WA-wide, theme, age, seasonality, exposure, accessibility), checkbox shortlist, Google Map + transport modes, and NWS weather rules that prefer indoor venues when rain / heat index ≥ 90°F / wind chill ≤ 20°F.
+Local-first family POI explorer: filters (Seattle / WA-wide, theme, age, seasonality, exposure, accessibility), checkbox shortlist, Google Map + transport modes, and NWS weather rules that prefer indoor venues when the chance of rain, snow, storm or similar is ≥ 50%, heat index ≥ 90°F or wind chill ≤ 20°F.
+
+Layout: sort/filters : results : map = 2 : 3 : 5. The page scrolls as one when the pointer is on the background; a card scrolls on its own when the pointer is on it. Theme: orange `#FE5D26` page, dark-green cards, mint `#90DCCA`, amber `#F5C46B`, coral `#E65747`. The result list is paged (First / Previous / Next / Last, 10, 20 or 50 per page, the choice is remembered). The weather card shows the current conditions and the NWS 7-day forecast; click a day to re-rank the list with that day's rule (`GET /api/weather` returns a `daily` list, cached for 5 minutes).
 
 ## Prerequisites
 

@@ -21,7 +21,30 @@ export interface Poi {
   avg_rating: number | null;
 }
 
+export type WeatherIcon = "sun" | "partly" | "cloudy" | "rain" | "snow" | "storm" | "fog";
+
+/** One day of the NWS 7-day forecast (GET /api/weather -> daily), with that day's indoor rule. */
+export interface DailyForecast {
+  date: string; // YYYY-MM-DD, local date of the forecast
+  name?: string | null;
+  high_f: number | null;
+  low_f: number | null;
+  precip_prob: number | null;
+  short_forecast: string;
+  icon: WeatherIcon | string;
+  wind_mph: number | null;
+  heat_index_f: number | null;
+  wind_chill_f: number | null;
+  is_rainy: boolean;
+  recommend_indoor: boolean;
+  reasons: string[];
+}
+
 export interface WeatherPayload {
+  /** Set only on the "planned day" copy built in App: the day the list is ranked for. */
+  date?: string;
+  icon?: WeatherIcon | string;
+  daily?: DailyForecast[];
   lat: number;
   lon: number;
   start_time?: string;
