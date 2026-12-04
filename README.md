@@ -55,19 +55,19 @@ forecast.
 | 0 | Smoke check | `00_smoke_check.py` | – |
 | 1 | **Download & extract.** Google Local WA metadata/reviews; Seattle subset (address + bounding box); split into Seattle vs Outside with distance to the Seattle border | `01_download_google_local.sh`, `02_extract_seattle.py`, `06_split_wa_seattle_distance.py` | `Seattle_WA.json.gz` (15,168), `Outside_Seattle_WA.json.gz` (106,136), `seattle_business.parquet`, `seattle_review.parquet` (local only) |
 | 2 | **Shared DB.** Schema, Seattle open data (play areas, park features, libraries), source catalogue, businesses → Render Postgres; pull back a local copy | `db/schema.sql`, `03_load_open_data.py`, `04_push_businesses.py`, `05_load_source_catalog.py`, `07_pull_render_to_local.py`, `db/migrate_venue_label_types.sql` | `render_export/*.parquet|csv` |
-| 3 | **Seeds.** Hand-curated and scraped gold labels, matched to `gmap_id` by name + address | `10_curate_seattleattractions_labels.py`, `11_scrape_seed_list_pages.py`, `12_ingest_play_equipment_ages.py`, `scrape_seattleattractions.py` | `ml/seed_*.csv`, `raw/scrapes/**` |
-| 4 | **Family-friendly scoring & adult filter.** Unsupervised + supervised family scores; city/state 21+ lists cleaned into hard negatives | `08_family_friendly_models.py`, `09_clean_21plus_negatives.py` | `ml/predictions.csv`, `ml/seed_negatives_21plus.csv`, `ml/report.md` |
+| 3 | **Seeds.** Hand-curated and scraped gold labels, matched to `gmap_id` by name + address | `10_curate_seattleattractions_labels.py`, `11_scrape_seed_list_pages.py`, `12_ingest_play_equipment_ages.py`, `27_match_kid_dining.py` (kid-friendly dining gold list), `scrape_seattleattractions.py` | `ml/seed_*.csv` (incl. `seed_kid_dining.csv`), `raw/scrapes/**` |
+| 4 | **Family-friendly scoring & adult filter.** Unsupervised + supervised family scores (name + category + all-review TF-IDF; kid-dining gold positives); city/state 21+ lists cleaned into hard negatives | `08_family_friendly_models.py`, `09_clean_21plus_negatives.py` | `ml/predictions.csv`, `ml/seed_negatives_21plus.csv`, `ml/report.md` |
 | 5 | **Label rules & classifiers.** Category → default labels; TF-IDF + LogisticRegression for exposure / age / theme; seasonality rules; accessibility from Google `MISC` + list text | `label_rules.py`, `13_build_category_defaults.py`, `14_train_label_classifiers.py`, `15_assign_seasonality.py`, `16_accessibility_from_misc.py`, `17_export_venue_labels.py` | `ml/category_label_defaults.csv`, `ml/models/*.joblib`, `ml/venue_{seasonality,accessibility}.csv`, `ml/venue_labels_export.csv` |
 | 6 | **Classify all POIs** (Seattle + Outside). Priority: seed override → category default → ML model → keyword rule | `18_classify_all_pois.py` | `ml/poi_label_predictions.{parquet,csv.gz}`, `ml/poi_label_predictions_report.md` |
-| 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining); cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (~4.5K), `explorer/pois_wa.json` (~31K), `explorer/category_groups.tsv` |
+| 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining; gold dining places always kept); merge duplicate listings; cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (4,648), `explorer/pois_wa.json` (27,458 outside Seattle; 32,106 total), `explorer/category_groups.tsv` |
 | 8 | **Web app** | `web/` | – |
-| 9 | **Evaluation.** Label-source comparison on curated seeds, landmark and adult-leakage audits; weather-formula checks vs NWS charts, ranking effect, API latency | `21_evaluate_labels.py`, `22_evaluate_app.py` | `ml/label_eval.{json,md}`, `ml/app_eval.{json,md}` |
+| 9 | **Evaluation & EDA.** Label-source comparison on curated seeds, landmark and adult-leakage audits; weather-formula checks vs NWS charts, ranking effect, API latency; exploratory data analysis | `21_evaluate_labels.py`, `22_evaluate_app.py`, `26_eda.py` | `ml/label_eval.{json,md}`, `ml/app_eval.{json,md}`, `ml/eda.{json,md}` |
 
 Scripts are numbered in run order; each docstring lists its inputs and outputs.
 
 **Relevant-category filter (applied once).** `scripts/23_build_relevant_dataset.py` keeps only POIs
 with at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
-all dining; ~34.9k of 120.6k WA businesses) and writes the result to `data/processed/relevant/`
+all dining; 34,885 of 121,304 WA businesses) and writes the result to `data/processed/relevant/`
 (`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered `seed_*.csv`). Only that filtered
 dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read it directly — retraining never
 re-filters. Re-run `23` only if `relevant_categories.tsv` or the full extracts change (the full
@@ -107,8 +107,9 @@ Defined in [`docs/labels.md`](docs/labels.md): activity themes, **age group**
 `mixed`), **seasonality** (`summer` / `winter` / `yearround`; ambiguous `seasonal_other` is shown as year-round),
 **accessibility** flags, and `adult_only`.
 
-Seed-set cross-validation macro-F1 for the all-POI classifiers: exposure 0.56, age 0.41,
-seasonality 0.47 — labels outside the seed lists lean heavily on category defaults, so treat
+Seed-set macro-F1: the text classifiers alone score exposure 0.56, age 0.41, seasonality 0.47
+(0.54 with review text); the full cascade (seed → category default → model → keyword) scores
+exposure 0.86, age 0.39, seasonality 0.52 — labels outside the seed lists lean heavily on category defaults, so treat
 them as best-effort (see `data/processed/ml/poi_label_predictions_report.md`).
 
 ### Category groups
@@ -211,7 +212,7 @@ Apply the schema with `psql "$DATABASE_URL" -f db/schema.sql` (and
 
 ```
 db/            Postgres schema + migrations
-scripts/       numbered pipeline scripts (00 … 20) and shared helpers (label_rules.py, lib/)
+scripts/       numbered pipeline scripts (00 … 27) and shared helpers (label_rules.py, lib/)
 data/raw/      downloads, open data, scraped pages, 21+ lists
 data/processed extracts, ML seeds/models/predictions, explorer dataset, Render export
 docs/          label scheme, team charter, task list, data summary
@@ -224,7 +225,7 @@ web/           FastAPI app + React frontend
 - **Google Local Data (2021)**, UCSD McAuley Lab — Washington business metadata and reviews.
 - **Seattle open data** — Parks Play Area, Park Features by PMAID, Play Equipment (age design),
   Seattle Public Libraries.
-- **Curated lists** — Visit Seattle family list, seattleattractions.com, ParentMap, Vibemap,
+- **Curated lists** — Visit Seattle family list, kid-friendly dining list (`project files/kid_friendly_dining_wa.csv`), seattleattractions.com, ParentMap, Vibemap,
   LA Parent, Fox in a Box teen lists (see `project files/kid-poi-source-catalog (1).md`).
 - **21+ lists** — city / state business licence data (alcohol, tobacco, cannabis) used only as
   negative seeds.
@@ -235,20 +236,23 @@ The Google Local data is for academic use under its original terms; keep this re
 ## Results at a glance
 
 Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) (source:
-`team162report.tex`). Headline findings (details and caveats in the report, Sec. 5–6):
+`team162report.tex`). Headline findings (details and caveats in the report, Sec. 4–7):
 
-- **Catalogue:** ~31K family-relevant POIs (~4.5K in Seattle) after the relevant-category and
-  adult-only filters; 9 category groups.
+- **Catalogue:** 32,106 family-relevant POIs (4,648 in Seattle) after the relevant-category,
+  adult-only and duplicate filters; 9 category groups.
 - **Labels:** a cascade of seeds → category defaults → TF-IDF + logistic regression → keywords reaches
-  macro-F1 ≈ 0.85 for exposure and ≈ 0.51 for seasonality on curated seeds, but only ≈ 0.4 for age
+  macro-F1 ≈ 0.86 for exposure and ≈ 0.52 for seasonality on curated seeds, but only ≈ 0.4 for age
   group (preschool / children have ≤ 23 seeds). ~78% of POIs inherit a category default.
 - **Adult filter:** plain substring matching silently removed family attractions (e.g. the Space
   Needle via a secondary *Wine bar* category); word-boundary matching + primary-category logic fixes it.
+- **Family-friendliness:** all 4.1M reviews feed the models as term counts per POI; the 60 gold kid-friendly
+  restaurants are positives, and held-out recall on them is 40–45% (LR / SVC), so treat scores as a ranking aid.
 - **Weather rules:** heat-index and wind-chill formulas match NWS charts within 1 °F; unsafe weather
   moves indoor POIs to the top of the list.
 - **Limitations:** small gold set, no human audit or user study, accessibility data only for Seattle.
 
-Reproduce the numbers with `python scripts/21_evaluate_labels.py` and `python scripts/22_evaluate_app.py`.
+Reproduce the numbers with `python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py` and
+`python scripts/26_eda.py`.
 
 ## Course submission (`team162final.zip`)
 

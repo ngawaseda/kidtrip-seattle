@@ -18,7 +18,7 @@ places rise to the top when it rains, the heat index is >= 90 F or the wind chil
 <= 20 F (pediatric guidance).
 
 The package contains (a) the explorer, with the prebuilt catalogue and frontend so it runs
-immediately, and (b) the numbered data/ML pipeline (scripts/01 ... 22) that produced the
+immediately, and (b) the numbered data/ML pipeline (scripts/01 ... 27) that produced the
 catalogue, plus the evaluation scripts behind the report. See DOC/team162report.pdf.
 
 INSTALLATION
