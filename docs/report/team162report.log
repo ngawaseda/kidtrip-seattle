@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.12)  5 DEC 2026 02:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.11.12)  5 DEC 2026 02:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -941,11 +941,11 @@ Package rerunfilecheck Info: File `team162report.out' has not changed.
 (rerunfilecheck)             Checksum: E117015BFE157F203E9674A823CF5225;3042.
  ) 
 Here is how much of TeX's memory you used:
- 24655 strings out of 473190
- 448711 string characters out of 5715799
+ 24670 strings out of 473190
+ 448855 string characters out of 5715799
  863386 words of memory out of 5000000
  47076 multiletter control sequences out of 15000+600000
- 639658 words of font info for 377 fonts, out of 8000000 for 9000
+ 640685 words of font info for 387 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,10n,87p,1213b,765s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
@@ -963,7 +963,7 @@ exlive/2025/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/local/texlive/2025
 e1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/ti
 mes/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8
 a.pfb>
-Output written on team162report.pdf (7 pages, 592290 bytes).
+Output written on team162report.pdf (7 pages, 592106 bytes).
 PDF statistics:
  262 PDF objects out of 1000 (max. 8388607)
  217 compressed objects within 3 object streams

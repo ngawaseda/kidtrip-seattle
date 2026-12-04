@@ -283,8 +283,7 @@ Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) 
   group (preschool / children have ≤ 23 seeds). ~78% of POIs inherit a category default.
 - **Adult filter:** plain substring matching silently removed family attractions (e.g. the Space
   Needle via a secondary *Wine bar* category); word-boundary matching + primary-category logic fixes it.
-- **Family-friendliness:** all 4.1M reviews feed the models as term counts per POI; the 60 gold kid-friendly
-  restaurants are positives, and held-out recall on them is 40–45% (LR / SVC), so treat scores as a ranking aid.
+- **Family-friendliness:** supervised models train on gold labels with those POIs' review bags of words (TF-IDF); unsupervised models (lexicon, k-means, GMM, NMF) use review text without labels. Category rules alone would waste that review signal. Seed-CV F1 is high but held-out recall on 60 kid-friendly restaurants is 40–45% (LR / SVC).
 - **Weather rules:** heat-index and wind-chill formulas match NWS charts within 1 °F; unsafe weather
   (precip chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list
   (correctness check: top-10 indoor 40% → 100%). The 7-day card applies the same rules per day.
