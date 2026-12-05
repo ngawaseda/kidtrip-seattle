@@ -1,0 +1,27 @@
+{
+  "annotator": "single author (Thi Linh Nga Nguyen)",
+  "protocol": "offline evidence from place_details + name/categories; cascade and category-default table not consulted",
+  "n": 150,
+  "tier_counts": {
+    "2": 83,
+    "3": 67
+  },
+  "exposure_counts": {
+    "indoor": 92,
+    "unknown": 33,
+    "mixed": 13,
+    "outdoor": 12
+  },
+  "age_single_counts": {
+    "mixed_age": 65,
+    "children": 52,
+    "unknown": 33
+  },
+  "self_agreement_n30": {
+    "exposure": 0.8333333333333334,
+    "age_single": 0.43333333333333335,
+    "family_tier": 0.5333333333333333,
+    "n": 30
+  },
+  "limitation": "No second annotator; self-agreement is a same-day stricter second pass (name+categories only), not a delayed re-annotation."
+}

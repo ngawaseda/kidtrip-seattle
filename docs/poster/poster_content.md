@@ -41,7 +41,7 @@ Today they juggle a map app, kid-activity lists and a weather app.
 
 **Why it matters:** a rainy, very hot or very cold day can ruin a trip, and heat and cold are real health risks for children (pediatric guidance: stay indoors at heat index >= 90 F or wind chill <= 20 F). A good answer saves families time and keeps them comfortable and safe.
 
-**Goal:** a trustworthy list of kid-suitable places that **changes with today's weather**, never lists bars, and plans the route.
+**Goal:** a trustworthy list of kid-suitable places that **changes with today's weather**, excludes venues our adult-only rules flag (residual leakage ~2%), and plans the route.
 
 ### B. Our approach
 **Step 1. Keep only places families visit.** Reviewed 3,295 Google categories, kept 513 (parks, museums, pools, restaurants...). Removed adult-only venues (bars, breweries, cannabis, 21+ lists): about 2,700 places (but kept 24 places that a curated list marks kid-friendly even though Google files them under a bar category), and merged 75 duplicate listings (reviews pooled).
@@ -68,7 +68,7 @@ The explorer has sort and filters, a map where one tap opens a place card (photo
 |---|---|
 | **Google Local (Washington)** | downloaded (UCSD Google Local 2021): **121,304 places**, 27 MB metadata (gz) and **16.5 M reviews**, 1.3 GB (gz) |
 | **Time span** | static snapshot; reviews 2010-2021 |
-| **After our filters** | 34,885 relevant places -> **32,106 family places** (4,648 in Seattle) |
+| **After our filters** | 34,986 relevant places -> **32,106 family places** (4,648 in Seattle) |
 | **Gold labels** | about 250 places from curated lists, **collected** from 6 sites (seattleattractions, ParentMap, Visit Seattle...) plus Seattle Parks play-equipment ages |
 | **Adult negatives** | 874 venues from city/state 21+ licence **downloads** |
 | **Weather** | National Weather Service hourly forecast, live API (free) |

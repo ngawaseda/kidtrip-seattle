@@ -1,0 +1,19 @@
+{
+  "relevant_kept_seattle": 5376,
+  "relevant_kept_outside": 29610,
+  "relevant_total": 34986,
+  "classified_pois": 34986,
+  "note_34885": "Older report text said 34,885; the current relevant+classified count is 34,986 (=5,376 Seattle + 29,610 outside). No separate 101-exception set.",
+  "adult_excluded": 2712,
+  "kid_dining_kept_despite_adult_flag": 24,
+  "removed_repeated_gmap_id": 93,
+  "merged_duplicate_listings": 75,
+  "final_catalogue": 32106,
+  "arithmetic_check": "34986 - 2712 - 93 - 75 = 32106 (matches n_kept=32106)",
+  "seasonality_majority_macro_f1": 0.219,
+  "seasonality_majority_note": "Four classes (yearround/summer/winter/seasonal_other), majority yearround 176/226. Macro-F1\u22480.22 is correct; a 3-class majority baseline (~0.29) does not apply.",
+  "cascade_seasonality_uses_review_model": true,
+  "cascade_seasonality_macro_f1": 0.52,
+  "lr_without_reviews_macro_f1": 0.466,
+  "lr_with_reviews_macro_f1": 0.54
+}

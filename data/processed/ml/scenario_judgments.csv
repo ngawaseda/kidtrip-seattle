@@ -1,0 +1,701 @@
+scenario,method,rank,gmap_id,name,score
+rainy_young,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+rainy_young,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+rainy_young,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+rainy_young,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+rainy_young,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+rainy_young,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,2
+rainy_young,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+rainy_young,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,2
+rainy_young,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+rainy_young,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+rainy_young,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+rainy_young,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+rainy_young,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+rainy_young,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+rainy_young,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+rainy_young,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+rainy_young,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+rainy_young,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+rainy_young,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+rainy_young,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+rainy_young,B3,1,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+rainy_young,B3,2,0x549015376fa53699:0x24bcec9735f8ba40,Charlotte Martin Theatre,3
+rainy_young,B3,3,0x54906b545e70b7c7:0xc2fdc72f2d61905a,Peet’s Coffee,3
+rainy_young,B3,4,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+rainy_young,B3,5,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+rainy_young,B3,6,0x549015241a61de47:0x9a140a8aacbce6a7,Lake Union Hot Tub Boats,3
+rainy_young,B3,7,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+rainy_young,B3,8,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+rainy_young,B3,9,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+rainy_young,B3,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+rainy_young,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+rainy_young,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+rainy_young,B4,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+rainy_young,B4,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+rainy_young,B4,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+rainy_young,B4,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+rainy_young,B4,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+rainy_young,B4,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+rainy_young,B4,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+rainy_young,B4,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+rainy_young,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+rainy_young,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+rainy_young,B5,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+rainy_young,B5,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+rainy_young,B5,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+rainy_young,B5,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+rainy_young,B5,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+rainy_young,B5,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+rainy_young,B5,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+rainy_young,B5,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+sunny_school_age,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,3
+sunny_school_age,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,1
+sunny_school_age,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,1
+sunny_school_age,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,3
+sunny_school_age,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,1
+sunny_school_age,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+sunny_school_age,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,1
+sunny_school_age,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,3
+sunny_school_age,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,1
+sunny_school_age,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,1
+sunny_school_age,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,1
+sunny_school_age,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,1
+sunny_school_age,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,2
+sunny_school_age,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,1
+sunny_school_age,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,1
+sunny_school_age,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,1
+sunny_school_age,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,3
+sunny_school_age,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,1
+sunny_school_age,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,1
+sunny_school_age,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,3
+sunny_school_age,B3,1,0x549040560510798d:0xf865ae735abc9497,Hot Chocolat,3
+sunny_school_age,B3,2,0x54901503ddd60925:0x6e5cd2881a92ddd9,Lake Union Waterworks,3
+sunny_school_age,B3,3,0x5490115c2dbb2305:0xa7a247c23598cd52,Menen Coffee,1
+sunny_school_age,B3,4,0x549015ce4de00899:0x1a5a4e8dfef8f545,Little Free Library,1
+sunny_school_age,B3,5,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+sunny_school_age,B3,6,0x5490147a8c64afc9:0xc896af7f7df78fb3,Whitaker Park,3
+sunny_school_age,B3,7,0x54906b4664d82579:0x7d7dbcc1bf57bd64,Sweet Alchemy Ice Creamery,3
+sunny_school_age,B3,8,0x54901448fbed9861:0xd916ab6684fc0420,Barred Owl Exhibit,0
+sunny_school_age,B3,9,0x54901384b3759675:0xfff26035c27ef359,E&S Tree House of Horrors or at least Imminent Danger,3
+sunny_school_age,B3,10,0x5490139bd5f8b1f5:0x109ba518b574aab,Promontory Point,3
+sunny_school_age,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,1
+sunny_school_age,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,1
+sunny_school_age,B4,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,1
+sunny_school_age,B4,4,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+sunny_school_age,B4,5,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+sunny_school_age,B4,6,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,1
+sunny_school_age,B4,7,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+sunny_school_age,B4,8,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+sunny_school_age,B4,9,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+sunny_school_age,B4,10,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+sunny_school_age,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,1
+sunny_school_age,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,1
+sunny_school_age,B5,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,1
+sunny_school_age,B5,4,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+sunny_school_age,B5,5,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+sunny_school_age,B5,6,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,1
+sunny_school_age,B5,7,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+sunny_school_age,B5,8,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+sunny_school_age,B5,9,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+sunny_school_age,B5,10,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+hot_preschool,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+hot_preschool,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+hot_preschool,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+hot_preschool,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+hot_preschool,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+hot_preschool,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,2
+hot_preschool,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+hot_preschool,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,2
+hot_preschool,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+hot_preschool,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+hot_preschool,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+hot_preschool,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+hot_preschool,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+hot_preschool,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+hot_preschool,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+hot_preschool,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+hot_preschool,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+hot_preschool,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+hot_preschool,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+hot_preschool,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+hot_preschool,B3,1,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+hot_preschool,B3,2,0x549015376fa53699:0x24bcec9735f8ba40,Charlotte Martin Theatre,3
+hot_preschool,B3,3,0x54906b545e70b7c7:0xc2fdc72f2d61905a,Peet’s Coffee,3
+hot_preschool,B3,4,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+hot_preschool,B3,5,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+hot_preschool,B3,6,0x549015241a61de47:0x9a140a8aacbce6a7,Lake Union Hot Tub Boats,3
+hot_preschool,B3,7,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+hot_preschool,B3,8,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+hot_preschool,B3,9,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+hot_preschool,B3,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+hot_preschool,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+hot_preschool,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+hot_preschool,B4,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+hot_preschool,B4,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+hot_preschool,B4,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+hot_preschool,B4,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+hot_preschool,B4,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+hot_preschool,B4,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+hot_preschool,B4,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+hot_preschool,B4,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+hot_preschool,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+hot_preschool,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+hot_preschool,B5,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+hot_preschool,B5,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+hot_preschool,B5,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+hot_preschool,B5,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+hot_preschool,B5,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+hot_preschool,B5,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+hot_preschool,B5,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+hot_preschool,B5,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+cold_toddler,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+cold_toddler,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+cold_toddler,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+cold_toddler,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+cold_toddler,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+cold_toddler,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,1
+cold_toddler,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+cold_toddler,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,1
+cold_toddler,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+cold_toddler,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+cold_toddler,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+cold_toddler,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+cold_toddler,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+cold_toddler,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+cold_toddler,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+cold_toddler,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+cold_toddler,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+cold_toddler,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+cold_toddler,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+cold_toddler,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+cold_toddler,B3,1,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+cold_toddler,B3,2,0x549015376fa53699:0x24bcec9735f8ba40,Charlotte Martin Theatre,3
+cold_toddler,B3,3,0x54906b545e70b7c7:0xc2fdc72f2d61905a,Peet’s Coffee,3
+cold_toddler,B3,4,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+cold_toddler,B3,5,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+cold_toddler,B3,6,0x549015241a61de47:0x9a140a8aacbce6a7,Lake Union Hot Tub Boats,3
+cold_toddler,B3,7,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+cold_toddler,B3,8,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+cold_toddler,B3,9,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+cold_toddler,B3,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+cold_toddler,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+cold_toddler,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+cold_toddler,B4,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+cold_toddler,B4,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+cold_toddler,B4,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+cold_toddler,B4,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+cold_toddler,B4,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+cold_toddler,B4,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+cold_toddler,B4,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+cold_toddler,B4,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+cold_toddler,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+cold_toddler,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+cold_toddler,B5,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+cold_toddler,B5,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+cold_toddler,B5,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+cold_toddler,B5,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+cold_toddler,B5,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+cold_toddler,B5,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+cold_toddler,B5,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+cold_toddler,B5,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+no_car,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+no_car,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,1
+no_car,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+no_car,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+no_car,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,1
+no_car,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+no_car,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,1
+no_car,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,3
+no_car,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+no_car,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+no_car,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+no_car,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+no_car,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+no_car,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+no_car,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+no_car,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+no_car,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,3
+no_car,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+no_car,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+no_car,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,3
+no_car,B3,1,0x54906b4664d82579:0x7d7dbcc1bf57bd64,Sweet Alchemy Ice Creamery,3
+no_car,B3,2,0x54906b6dfefccce3:0xc6e1a757d2fa7d60,Doake’s Barbecue Louisiana Style,0
+no_car,B3,3,0x54906abe9359376d:0x3eef06d2d5918c80,Emerald Night Market,3
+no_car,B3,4,0x54906abaa608308f:0x91a0948d6278c1a5,The Pioneer Square Totem Pole (Seattle Totem Pole),3
+no_car,B3,5,0x54906b245f1da35f:0x244fed87ee1d129f,E Pine Street End,3
+no_car,B3,6,0x549015963182f8d7:0x29e17cda4f14420c,Metropolitan Cafe & Deli,3
+no_car,B3,7,0x5490142185eff3d7:0xc718e507c1336d65,Candere Cruising,3
+no_car,B3,8,0x54901524d2553ecd:0xbd8bdcc1883e7306,Arnold Library,3
+no_car,B3,9,0x54906ab2dda5955b:0x879521f181d10716,Aqua,3
+no_car,B3,10,0x54906abc4ebebfbb:0xdf926a9e808f0afa,Crazy Pho Cajun,3
+no_car,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+no_car,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+no_car,B4,3,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+no_car,B4,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+no_car,B4,5,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+no_car,B4,6,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+no_car,B4,7,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+no_car,B4,8,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+no_car,B4,9,0x54906b9ff3d68a7f:0x396856bb51f389d4,Yifang Taiwan Fruit Tea,3
+no_car,B4,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+no_car,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+no_car,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+no_car,B5,3,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+no_car,B5,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+no_car,B5,5,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+no_car,B5,6,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+no_car,B5,7,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+no_car,B5,8,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+no_car,B5,9,0x54906b9ff3d68a7f:0x396856bb51f389d4,Yifang Taiwan Fruit Tea,3
+no_car,B5,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+short_outing,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+short_outing,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,1
+short_outing,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+short_outing,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+short_outing,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,1
+short_outing,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,1
+short_outing,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,1
+short_outing,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,1
+short_outing,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+short_outing,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+short_outing,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+short_outing,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+short_outing,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+short_outing,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+short_outing,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+short_outing,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+short_outing,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,3
+short_outing,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+short_outing,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+short_outing,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,3
+short_outing,B3,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+short_outing,B3,2,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+short_outing,B3,3,0x54906a86628fb571:0x6d3111516390797a,El Delicioso Deli,3
+short_outing,B3,4,0x54906b6220aca285:0x620d9076807f373d,The Stop,3
+short_outing,B3,5,0x54906ac88a4119d1:0x4d9e4a65b3599e12,Taqwsheblu Vi Hilbert Ethnobotanical Garden,3
+short_outing,B3,6,0x54906abc4ebebfbb:0xdf926a9e808f0afa,Crazy Pho Cajun,3
+short_outing,B3,7,0x54906b75180bd0df:0x2dae6c5a7d7f6644,Boon Boona Coffee,3
+short_outing,B3,8,0x54906bc4d0c585cf:0xa3732069e8849513,Safeco Field’s entrance,3
+short_outing,B3,9,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+short_outing,B3,10,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+short_outing,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+short_outing,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+short_outing,B4,3,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+short_outing,B4,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+short_outing,B4,5,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+short_outing,B4,6,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+short_outing,B4,7,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+short_outing,B4,8,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+short_outing,B4,9,0x54906b9ff3d68a7f:0x396856bb51f389d4,Yifang Taiwan Fruit Tea,3
+short_outing,B4,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+short_outing,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+short_outing,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+short_outing,B5,3,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+short_outing,B5,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+short_outing,B5,5,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+short_outing,B5,6,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+short_outing,B5,7,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+short_outing,B5,8,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+short_outing,B5,9,0x54906b9ff3d68a7f:0x396856bb51f389d4,Yifang Taiwan Fruit Tea,3
+short_outing,B5,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+budget,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,3
+budget,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,1
+budget,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,1
+budget,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,3
+budget,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,2
+budget,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+budget,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,1
+budget,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,3
+budget,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,1
+budget,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,1
+budget,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,1
+budget,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,1
+budget,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+budget,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,1
+budget,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,1
+budget,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,1
+budget,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,3
+budget,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,1
+budget,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,1
+budget,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+budget,B3,1,0x549017bbd503842d:0x8793c424de1ec7b,Golden Gardens Bathhouse,3
+budget,B3,2,0x5491715eb6b32991:0x239c74e0a20853be,Dickson's Tennis Services,3
+budget,B3,3,0x54901503ddd60925:0x6e5cd2881a92ddd9,Lake Union Waterworks,3
+budget,B3,4,0x5490147a8c64afc9:0xc896af7f7df78fb3,Whitaker Park,3
+budget,B3,5,0x5490151f0ba14a21:0x723840f859ed817b,Boston Street End,3
+budget,B3,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+budget,B3,7,0x5490130c77683711:0xd2e37c88abdb3fdb,Promontory Ponds,3
+budget,B3,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,3
+budget,B3,9,0x549011cd8d96ac17:0x2ce7718667c4f8db,Lake City Arch,3
+budget,B3,10,0x5490148b343254db:0xb93c4be1f112d53f,Parklet on the Ave,3
+budget,B4,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+budget,B4,2,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+budget,B4,3,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+budget,B4,4,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+budget,B4,5,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+budget,B4,6,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+budget,B4,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+budget,B4,8,0x549014dedcbee911:0x4c9eba51431db101,Grand Army of the Republic Cemetery,3
+budget,B4,9,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+budget,B4,10,0x5490139bd5f8b1f5:0x109ba518b574aab,Promontory Point,3
+budget,B5,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+budget,B5,2,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+budget,B5,3,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+budget,B5,4,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+budget,B5,5,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+budget,B5,6,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+budget,B5,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+budget,B5,8,0x549014dedcbee911:0x4c9eba51431db101,Grand Army of the Republic Cemetery,3
+budget,B5,9,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+budget,B5,10,0x5490139bd5f8b1f5:0x109ba518b574aab,Promontory Point,3
+rain_teens,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+rain_teens,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+rain_teens,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+rain_teens,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+rain_teens,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+rain_teens,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,1
+rain_teens,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+rain_teens,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,1
+rain_teens,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+rain_teens,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+rain_teens,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+rain_teens,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+rain_teens,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+rain_teens,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+rain_teens,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+rain_teens,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+rain_teens,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+rain_teens,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+rain_teens,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+rain_teens,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+rain_teens,B3,1,0x54906abaa2604913:0x80848890647d5b5e,Marcela's Creole Cookery | Dinner Menu Authentic Cajun & Creole Cuisine,3
+rain_teens,B3,2,0x549015ffd90a0b27:0xfca09fc70c27ac6e,Kelly Ethnic Cultural Theatre(ECT),3
+rain_teens,B3,3,0x549015963182f8d7:0x29e17cda4f14420c,Metropolitan Cafe & Deli,3
+rain_teens,B3,4,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+rain_teens,B3,5,0x54906b545e70b7c7:0xc2fdc72f2d61905a,Peet’s Coffee,3
+rain_teens,B3,6,0x549014ed850db049:0x7415567cf8dc7729,UW Planetarium,3
+rain_teens,B3,7,0x549014e0c71c39f9:0x8307ac8935b6fcd6,Seattle's Best Pizza,3
+rain_teens,B3,8,0x549015458e79c221:0x21d04a22b289c988,Willard Smith Planetarium,3
+rain_teens,B3,9,0x549069a393532a19:0x38b46a29347ecf34,Off Alley,3
+rain_teens,B3,10,0x54906b7a031b7899:0x623f58b96f75f6a3,The Rolling Dish,3
+rain_teens,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+rain_teens,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+rain_teens,B4,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+rain_teens,B4,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+rain_teens,B4,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+rain_teens,B4,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+rain_teens,B4,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+rain_teens,B4,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+rain_teens,B4,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+rain_teens,B4,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+rain_teens,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+rain_teens,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+rain_teens,B5,3,0x549014f259c00013:0xadabc7fdbdf5bc2e,Built Environments Library,3
+rain_teens,B5,4,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+rain_teens,B5,5,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+rain_teens,B5,6,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+rain_teens,B5,7,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+rain_teens,B5,8,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+rain_teens,B5,9,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+rain_teens,B5,10,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+snow_play,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,3
+snow_play,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,0
+snow_play,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,0
+snow_play,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,3
+snow_play,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,1
+snow_play,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+snow_play,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,0
+snow_play,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,3
+snow_play,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,0
+snow_play,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,0
+snow_play,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,1
+snow_play,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,0
+snow_play,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,1
+snow_play,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,1
+snow_play,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,0
+snow_play,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,0
+snow_play,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,3
+snow_play,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,0
+snow_play,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,0
+snow_play,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,3
+snow_play,B3,1,0x549015588e08a3f3:0x9327dd29277a0158,Montlake Spite House,3
+snow_play,B3,2,0x5490139bd5f8b1f5:0x109ba518b574aab,Promontory Point,3
+snow_play,B3,3,0x5490411888cd30ad:0x3c631ed4cc171e6c,Dolcetta Artisan Sweets,3
+snow_play,B3,4,0x549041bda69703a7:0x685dbabb1e4caf72,Captain’s Park,3
+snow_play,B3,5,0x54901384b3759675:0xfff26035c27ef359,E&S Tree House of Horrors or at least Imminent Danger,3
+snow_play,B3,6,0x549017bbd503842d:0x8793c424de1ec7b,Golden Gardens Bathhouse,3
+snow_play,B3,7,0x549014908b203917:0xf76861a8e8f78561,Shoveler's Pond,3
+snow_play,B3,8,0x54901475b8d3695f:0xe5a6ff599657cdb1,"Mach 2 Arts, inc.",3
+snow_play,B3,9,0x549015316d604559:0x12943684f6fd0dd4,UW Farm at the Center for Urban Horticulture,3
+snow_play,B3,10,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+snow_play,B4,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+snow_play,B4,2,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,2
+snow_play,B4,3,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+snow_play,B4,4,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+snow_play,B4,5,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+snow_play,B4,6,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+snow_play,B4,7,0x54906b9ff3d68a7f:0x396856bb51f389d4,Yifang Taiwan Fruit Tea,3
+snow_play,B4,8,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+snow_play,B4,9,0x5490411888cd30ad:0x3c631ed4cc171e6c,Dolcetta Artisan Sweets,3
+snow_play,B4,10,0x54906b9862663a87:0xaff251b7631af22f,Shikorina Pastries,3
+snow_play,B5,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+snow_play,B5,2,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,2
+snow_play,B5,3,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+snow_play,B5,4,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+snow_play,B5,5,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+snow_play,B5,6,0x5490153e93ae71cf:0x6b1587fa00f08729,Custom Smoothie,3
+snow_play,B5,7,0x54906b9ff3d68a7f:0x396856bb51f389d4,Yifang Taiwan Fruit Tea,3
+snow_play,B5,8,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+snow_play,B5,9,0x5490411888cd30ad:0x3c631ed4cc171e6c,Dolcetta Artisan Sweets,3
+snow_play,B5,10,0x54906b9862663a87:0xaff251b7631af22f,Shikorina Pastries,3
+museum_day,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+museum_day,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,2
+museum_day,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,2
+museum_day,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,1
+museum_day,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+museum_day,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,1
+museum_day,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,2
+museum_day,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,1
+museum_day,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,2
+museum_day,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,2
+museum_day,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,2
+museum_day,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,2
+museum_day,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+museum_day,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,2
+museum_day,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,2
+museum_day,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,2
+museum_day,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+museum_day,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,2
+museum_day,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,2
+museum_day,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+museum_day,B3,1,0x549015241a61de47:0x9a140a8aacbce6a7,Lake Union Hot Tub Boats,3
+museum_day,B3,2,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+museum_day,B3,3,0x5490142185eff3d7:0xc718e507c1336d65,Candere Cruising,3
+museum_day,B3,4,0x549041eb67606425:0x1a156a78afc65eaf,Friends of Georgetown History,3
+museum_day,B3,5,0x549015458e79c221:0x21d04a22b289c988,Willard Smith Planetarium,3
+museum_day,B3,6,0x549014ed850db049:0x7415567cf8dc7729,UW Planetarium,3
+museum_day,B3,7,0x5490144f283cb131:0xe37512b89926c2ef,Tropical Asia: Trail of Vines Biome,3
+museum_day,B3,8,0x549015e843ea9bef:0x1f6650276da9b2e9,Salmon Bay Bridge,3
+museum_day,B3,9,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+museum_day,B3,10,0x549015ffd90a0b27:0xfca09fc70c27ac6e,Kelly Ethnic Cultural Theatre(ECT),3
+museum_day,B4,1,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+museum_day,B4,2,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+museum_day,B4,3,0x549015e843ea9bef:0x1f6650276da9b2e9,Salmon Bay Bridge,3
+museum_day,B4,4,0x549041eb67606425:0x1a156a78afc65eaf,Friends of Georgetown History,3
+museum_day,B4,5,0x549015ffd90a0b27:0xfca09fc70c27ac6e,Kelly Ethnic Cultural Theatre(ECT),3
+museum_day,B4,6,0x549015376fa53699:0x24bcec9735f8ba40,Charlotte Martin Theatre,3
+museum_day,B4,7,0x5490144f283cb131:0xe37512b89926c2ef,Tropical Asia: Trail of Vines Biome,3
+museum_day,B4,8,0x549014ed850db049:0x7415567cf8dc7729,UW Planetarium,3
+museum_day,B4,9,0x549015458e79c221:0x21d04a22b289c988,Willard Smith Planetarium,3
+museum_day,B4,10,0x5490142185eff3d7:0xc718e507c1336d65,Candere Cruising,3
+museum_day,B5,1,0x549015be4ff3e1a7:0x7f973ec13e063d2,DB mural,3
+museum_day,B5,2,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+museum_day,B5,3,0x549015e843ea9bef:0x1f6650276da9b2e9,Salmon Bay Bridge,3
+museum_day,B5,4,0x549041eb67606425:0x1a156a78afc65eaf,Friends of Georgetown History,3
+museum_day,B5,5,0x549015ffd90a0b27:0xfca09fc70c27ac6e,Kelly Ethnic Cultural Theatre(ECT),3
+museum_day,B5,6,0x549015376fa53699:0x24bcec9735f8ba40,Charlotte Martin Theatre,3
+museum_day,B5,7,0x5490144f283cb131:0xe37512b89926c2ef,Tropical Asia: Trail of Vines Biome,3
+museum_day,B5,8,0x549014ed850db049:0x7415567cf8dc7729,UW Planetarium,3
+museum_day,B5,9,0x549015458e79c221:0x21d04a22b289c988,Willard Smith Planetarium,3
+museum_day,B5,10,0x5490142185eff3d7:0xc718e507c1336d65,Candere Cruising,3
+park_picnic,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,3
+park_picnic,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,1
+park_picnic,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,1
+park_picnic,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,3
+park_picnic,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,1
+park_picnic,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+park_picnic,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,1
+park_picnic,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,3
+park_picnic,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,1
+park_picnic,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,1
+park_picnic,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,1
+park_picnic,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,1
+park_picnic,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,1
+park_picnic,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,1
+park_picnic,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,1
+park_picnic,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,1
+park_picnic,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,3
+park_picnic,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,1
+park_picnic,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,1
+park_picnic,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,3
+park_picnic,B3,1,0x5490130c77683711:0xd2e37c88abdb3fdb,Promontory Ponds,3
+park_picnic,B3,2,0x549014f731f08819:0xe9790f8c610efe70,Burke-Gilman Trail Orchard,3
+park_picnic,B3,3,0x549014908b203917:0xf76861a8e8f78561,Shoveler's Pond,3
+park_picnic,B3,4,0x549015316d604559:0x12943684f6fd0dd4,UW Farm at the Center for Urban Horticulture,3
+park_picnic,B3,5,0x54904064642251b3:0x633f5f2316848d2e,Alki Adventure Camp,3
+park_picnic,B3,6,0x549014e30a002a7f:0xbd1fe85f97070093,Hamlin Shoreline Street End,3
+park_picnic,B3,7,0x54901409ee97b68d:0x25717b4d2ebb5c2e,Maple Leaf Reservoir Park Pickleball Courts,3
+park_picnic,B3,8,0x549042048cad1aab:0x4df7a069cb4b5f72,Austin Park,3
+park_picnic,B3,9,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+park_picnic,B3,10,0x5490146388966bff:0xea2aa7bd547e524a,Shiga's P-Patch Community Garden,3
+park_picnic,B4,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+park_picnic,B4,2,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+park_picnic,B4,3,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+park_picnic,B4,4,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+park_picnic,B4,5,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+park_picnic,B4,6,0x549014dedcbee911:0x4c9eba51431db101,Grand Army of the Republic Cemetery,3
+park_picnic,B4,7,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+park_picnic,B4,8,0x5490139bd5f8b1f5:0x109ba518b574aab,Promontory Point,3
+park_picnic,B4,9,0x549015d07dbb2ebd:0x1bb648dfc0801f29,Kiwanas Ravine Park,3
+park_picnic,B4,10,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+park_picnic,B5,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+park_picnic,B5,2,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+park_picnic,B5,3,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+park_picnic,B5,4,0x5490153c06e98e71:0x85f262c6848da729,Dragon Boat Dock,3
+park_picnic,B5,5,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+park_picnic,B5,6,0x549014dedcbee911:0x4c9eba51431db101,Grand Army of the Republic Cemetery,3
+park_picnic,B5,7,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+park_picnic,B5,8,0x5490139bd5f8b1f5:0x109ba518b574aab,Promontory Point,3
+park_picnic,B5,9,0x549015d07dbb2ebd:0x1bb648dfc0801f29,Kiwanas Ravine Park,3
+park_picnic,B5,10,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,3
+wet_food_break,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,1
+wet_food_break,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+wet_food_break,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+wet_food_break,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,1
+wet_food_break,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+wet_food_break,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,1
+wet_food_break,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+wet_food_break,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,1
+wet_food_break,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+wet_food_break,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+wet_food_break,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+wet_food_break,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+wet_food_break,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+wet_food_break,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+wet_food_break,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+wet_food_break,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+wet_food_break,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,1
+wet_food_break,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+wet_food_break,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+wet_food_break,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+wet_food_break,B3,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+wet_food_break,B3,2,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+wet_food_break,B3,3,0x549041ce7e8d572f:0x6ed7014eb6534938,Costco Bakery,3
+wet_food_break,B3,4,0x54906b6dfefccce3:0xc6e1a757d2fa7d60,Doake’s Barbecue Louisiana Style,0
+wet_food_break,B3,5,0x549015ab356de95d:0xe8e39d86b6fb955d,ThirdLeaf NW,3
+wet_food_break,B3,6,0x5490115c2dbb2305:0xa7a247c23598cd52,Menen Coffee,3
+wet_food_break,B3,7,0x54906abaa2604913:0x80848890647d5b5e,Marcela's Creole Cookery | Dinner Menu Authentic Cajun & Creole Cuisine,3
+wet_food_break,B3,8,0x54906b6220aca285:0x620d9076807f373d,The Stop,3
+wet_food_break,B3,9,0x549015c88a6d3181:0xec16e1eb4dbd8482,Garden Sushi,3
+wet_food_break,B3,10,0x549015bbd43c0e49:0x429076964c615b57,Cafe An'Clair - Fairview & Republican,3
+wet_food_break,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+wet_food_break,B4,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+wet_food_break,B4,3,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+wet_food_break,B4,4,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+wet_food_break,B4,5,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+wet_food_break,B4,6,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+wet_food_break,B4,7,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+wet_food_break,B4,8,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+wet_food_break,B4,9,0x549015bbd43c0e49:0x429076964c615b57,Cafe An'Clair - Fairview & Republican,3
+wet_food_break,B4,10,0x549015c88a6d3181:0xec16e1eb4dbd8482,Garden Sushi,3
+wet_food_break,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+wet_food_break,B5,2,0x54906b5052cf8c7d:0xf5182d591ee7748,Hansen Central,3
+wet_food_break,B5,3,0x54906baa64fb91af:0x6910df71aa58c33f,The Pastry Project,3
+wet_food_break,B5,4,0x549011376e76e039:0xf93208599fd234aa,Dreamland,3
+wet_food_break,B5,5,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+wet_food_break,B5,6,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+wet_food_break,B5,7,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+wet_food_break,B5,8,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+wet_food_break,B5,9,0x549015bbd43c0e49:0x429076964c615b57,Cafe An'Clair - Fairview & Republican,3
+wet_food_break,B5,10,0x549015c88a6d3181:0xec16e1eb4dbd8482,Garden Sushi,3
+active_kids,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,3
+active_kids,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,1
+active_kids,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,1
+active_kids,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,3
+active_kids,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,2
+active_kids,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,2
+active_kids,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,1
+active_kids,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,2
+active_kids,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,1
+active_kids,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,1
+active_kids,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,1
+active_kids,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,1
+active_kids,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,2
+active_kids,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,1
+active_kids,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,1
+active_kids,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,1
+active_kids,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+active_kids,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,1
+active_kids,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,1
+active_kids,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+active_kids,B3,1,0x549041eb67606425:0x1a156a78afc65eaf,Friends of Georgetown History,3
+active_kids,B3,2,0x549015c38b0920fd:0xd51fe44b83bc0bf0,Stabbert Marine & Industrial (SMI) Shipyard,3
+active_kids,B3,3,0x5491715eb6b32991:0x239c74e0a20853be,Dickson's Tennis Services,3
+active_kids,B3,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,3
+active_kids,B3,5,0x54901537889fc4b3:0xdc9476b97c022da7,Emerald City Music,3
+active_kids,B3,6,0x549015ffd90a0b27:0xfca09fc70c27ac6e,Kelly Ethnic Cultural Theatre(ECT),3
+active_kids,B3,7,0x54901448fbed9861:0xd916ab6684fc0420,Barred Owl Exhibit,0
+active_kids,B3,8,0x54901409ee97b68d:0x25717b4d2ebb5c2e,Maple Leaf Reservoir Park Pickleball Courts,3
+active_kids,B3,9,0x5490147a8c64afc9:0xc896af7f7df78fb3,Whitaker Park,3
+active_kids,B3,10,0x549015d07dbb2ebd:0x1bb648dfc0801f29,Kiwanas Ravine Park,3
+active_kids,B4,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+active_kids,B4,2,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+active_kids,B4,3,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+active_kids,B4,4,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+active_kids,B4,5,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+active_kids,B4,6,0x549014dedcbee911:0x4c9eba51431db101,Grand Army of the Republic Cemetery,3
+active_kids,B4,7,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+active_kids,B4,8,0x54901384b3759675:0xfff26035c27ef359,E&S Tree House of Horrors or at least Imminent Danger,3
+active_kids,B4,9,0x549015d07dbb2ebd:0x1bb648dfc0801f29,Kiwanas Ravine Park,3
+active_kids,B4,10,0x54906bc4d0c585cf:0xa3732069e8849513,Safeco Field’s entrance,3
+active_kids,B5,1,0x54906ab0e33eb031:0xa4552d1dc227caba,Fourth & Madison Rooftop Plaza,3
+active_kids,B5,2,0x549015f5ba0786b7:0x1188400d785bbbca,Historic Ships Wharf,3
+active_kids,B5,3,0x54906aecc7134f97:0x4ac71bd0bbea103e,Central Park Trail,3
+active_kids,B5,4,0x54901529be42b7ff:0x6542b95b2974ccc2,Spraypark,3
+active_kids,B5,5,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+active_kids,B5,6,0x549014dedcbee911:0x4c9eba51431db101,Grand Army of the Republic Cemetery,3
+active_kids,B5,7,0x549015502a903e93:0xb5b677edd7073ce,South Lily Pond,3
+active_kids,B5,8,0x54901384b3759675:0xfff26035c27ef359,E&S Tree House of Horrors or at least Imminent Danger,3
+active_kids,B5,9,0x549015d07dbb2ebd:0x1bb648dfc0801f29,Kiwanas Ravine Park,3
+active_kids,B5,10,0x54906bc4d0c585cf:0xa3732069e8849513,Safeco Field’s entrance,3
+accessible,B1,1,0x549041863f6b2685:0xe16341c4169190c1,Hazard Factory LLC,2
+accessible,B1,2,0x54906b9d6ca9c69f:0x18d4250a3c27d592,Archipelago,3
+accessible,B1,3,0x5490153559bd61b3:0x6ee7c51e5140648,Tuk Tuk Mobile Feast,3
+accessible,B1,4,0x54906a6840e870df:0xe30ada24ff561da7,Sierra Place,2
+accessible,B1,5,0x5490412ab71d89b9:0x22b5e69b7d838c5e,Black Power Epicenter,3
+accessible,B1,6,0x54901504796f90e1:0x48f712dee0b05672,Japanese Maples,1
+accessible,B1,7,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+accessible,B1,8,0x549014ef57c420ed:0x480d0ef05565c123,Shelby Street End,1
+accessible,B1,9,0x5490155284add703:0xc1eece022108ffb3,Caaya Cafe,3
+accessible,B1,10,0x54906b29486b47c5:0xf91a3b6c9d785924,Cask Conditioned Ales,3
+accessible,B2,1,0x54906ab13c9dffdb:0x99d38c75868105ab,Chocolati Café.,3
+accessible,B2,2,0x54906ab0d6110d71:0x3139024f7ed94bf2,Cafe Five,3
+accessible,B2,3,0x5490415b59cb97e7:0xb3a044a779f5fdd2,Seattle Public Library-Central Library,3
+accessible,B2,4,0x54906b8075ca6afb:0x67513ffd10f1f128,Retro Coffee,3
+accessible,B2,5,0x54906ab15995c775:0x873a7fd3de925af2,Belle Epicurean Bakery & Catering,3
+accessible,B2,6,0x5490151a0bfefceb:0x50ced0dc2ff24214,Amazon Go,3
+accessible,B2,7,0x54906ab0c1fc2b25:0xfcf2a6c7f7b36c78,The Rainier Club,2
+accessible,B2,8,0x54906ab6d072e531:0x2d97eaf6457c3aff,The Fig and the Judge,3
+accessible,B2,9,0x54906ab12218a97b:0xe905588365a545a9,Sushi Kudasai,3
+accessible,B2,10,0x54906ab13ce5a1db:0xb30d48a630920175,Safeco Plaza,1
+accessible,B3,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+accessible,B3,2,0x54901537975c0709:0xbd1d1fd54261c4f8,Box Nature Sushi,3
+accessible,B3,3,0x54906b7a031b7899:0x623f58b96f75f6a3,The Rolling Dish,3
+accessible,B3,4,0x549014ed850db049:0x7415567cf8dc7729,UW Planetarium,3
+accessible,B3,5,0x54906bc70bc460f3:0x9a9d4005d71ff538,Central Cafe and Juice Bar,0
+accessible,B3,6,0x549015367a00bed1:0x8991a37875957f2a,Bell's Cookie Co,3
+accessible,B3,7,0x5490144f283cb131:0xe37512b89926c2ef,Tropical Asia: Trail of Vines Biome,3
+accessible,B3,8,0x54906a8be911926f:0xb10024878705cf45,Ventures Nonprofit,3
+accessible,B3,9,0x5490156a66a5a839:0x75fe615d91a10740,Mas Cafe,3
+accessible,B3,10,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+accessible,B4,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+accessible,B4,2,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+accessible,B4,3,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+accessible,B4,4,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+accessible,B4,5,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+accessible,B4,6,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+accessible,B4,7,0x549015c88a6d3181:0xec16e1eb4dbd8482,Garden Sushi,3
+accessible,B4,8,0x549041ce7e8d572f:0x6ed7014eb6534938,Costco Bakery,3
+accessible,B4,9,0x549015963182f8d7:0x29e17cda4f14420c,Metropolitan Cafe & Deli,3
+accessible,B4,10,0x549014e0c71c39f9:0x8307ac8935b6fcd6,Seattle's Best Pizza,3
+accessible,B5,1,0x54906ad1f83f2271:0xace5d4d692669216,Baguette Vietnamese Sandwiches,3
+accessible,B5,2,0x5490151331f38d31:0x9ddbb299f3af2213,Navy Strength Coffee + Juice,3
+accessible,B5,3,0x5490435dd55c286b:0xca1fb7468bbc2cc7,Sea Mar Museum of Chicano/a/Latino/a Culture,3
+accessible,B5,4,0x54906bcff1a66bc7:0x270ef44fe2583a4f,Good Shape Pizza,3
+accessible,B5,5,0x549015819d7ceceb:0x55a89c851698a4e9,The Bodega South Lake Union,3
+accessible,B5,6,0x5490416c9c3917b7:0xbd3a45787119860b,Lloyd's House of Mac,3
+accessible,B5,7,0x549015c88a6d3181:0xec16e1eb4dbd8482,Garden Sushi,3
+accessible,B5,8,0x549041ce7e8d572f:0x6ed7014eb6534938,Costco Bakery,3
+accessible,B5,9,0x549015963182f8d7:0x29e17cda4f14420c,Metropolitan Cafe & Deli,3
+accessible,B5,10,0x549014e0c71c39f9:0x8307ac8935b6fcd6,Seattle's Best Pizza,3

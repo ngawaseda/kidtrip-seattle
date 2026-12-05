@@ -61,21 +61,22 @@ forecast.
 | 6 | **Classify all POIs** (Seattle + Outside). Priority: seed override → category default → ML model → keyword rule | `18_classify_all_pois.py` | `ml/poi_label_predictions.{parquet,csv.gz}`, `ml/poi_label_predictions_report.md` |
 | 7 | **Explorer dataset.** Join labels + coordinates + accessibility; exclude `adult_only`; keep only family/leisure-relevant categories (core attractions + all dining; gold dining places always kept); merge duplicate listings; cluster 513 categories into 9 groups | `19_build_explorer_pois.py`, `20_build_category_groups.py` | `explorer/pois_seattle.json` (4,648), `explorer/pois_wa.json` (27,458 outside Seattle; 32,106 total), `explorer/category_groups.tsv` |
 | 8 | **Web app** | `web/` | – |
-| 9 | **Evaluation & EDA.** Label-source comparison on curated seeds, landmark and adult-leakage audits; weather-formula checks vs NWS charts, ranking effect, API latency; exploratory data analysis | `21_evaluate_labels.py`, `22_evaluate_app.py`, `26_eda.py` | `ml/label_eval.{json,md}`, `ml/app_eval.{json,md}`, `ml/eda.{json,md}` |
+| 9 | **Evaluation & EDA.** Independent audit, scenario benchmark, closure sample; label-source comparison; weather checks; EDA | `21_evaluate_labels.py`, `22_evaluate_app.py`, `26_eda.py`, `28_sample_audit.py`, `28_label_audit.py`, `28_audit_eval.py`, `29_scenario_eval.py`, `30_closure_sample.py` | `ml/label_eval.*`, `ml/app_eval.*`, `ml/eda.*`, `ml/audit_*`, `ml/scenario_*`, `ml/closure_sample.*` |
 
 Scripts are numbered in run order; each docstring lists its inputs and outputs.
 
 **Relevant-category filter (applied once).** `scripts/23_build_relevant_dataset.py` keeps only POIs
 with at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
-all dining; 34,885 of 121,304 WA businesses) and writes the result to `data/processed/relevant/`
-(`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered `seed_*.csv`). Only that filtered
-dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read it directly — retraining never
-re-filters. Re-run `23` only if `relevant_categories.tsv` or the full extracts change (the full
-extracts stay local). Pass `--all-categories` to `18` to use the full local extracts instead.
+all dining; 34,986 of 121,304 WA businesses after keeping three gold taprooms) and writes the
+result to `data/processed/relevant/` (`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered
+`seed_*.csv`). Only that filtered dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read
+it directly — retraining never re-filters. Re-run `23` only if `relevant_categories.tsv` or the full
+extracts change (the full extracts stay local). Pass `--all-categories` to `18` to use the full
+local extracts instead.
 
 **Review text as ML features (all reviews).** `scripts/24_build_review_text.py` streams the raw review dump
 twice (~4 min): it fits a 6,000-term unigram + bigram vocabulary, then turns **every** text review of every
-relevant POI (4.12M reviews, 34,225 of 34,885 POIs) into term counts summed per business, plus review-keyword
+relevant POI (4.12M reviews, 34,225 of 34,986 POIs) into term counts summed per business, plus review-keyword
 hit counts (indoor/outdoor, age bands, seasons). Nothing is truncated or sampled for modeling. The output is
 `data/processed/relevant/review_bow.npz` (~32 MB), `review_vocab.json` and `review_stats.parquet`
 (committed); `scripts/review_features.py` exposes it as a TF-IDF block (`ReviewTfidf`) next to the
@@ -283,15 +284,22 @@ Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) 
   group (preschool / children have ≤ 23 seeds). ~78% of POIs inherit a category default.
 - **Adult filter:** plain substring matching silently removed family attractions (e.g. the Space
   Needle via a secondary *Wine bar* category); word-boundary matching + primary-category logic fixes it.
-- **Family-friendliness:** all 4.1M reviews feed the models as term counts per POI; the 60 gold kid-friendly
-  restaurants are positives, and held-out recall on them is 40–45% (LR / SVC), so treat scores as a ranking aid.
+- **Family-friendliness:** supervised models train on gold labels with those POIs' review bags of words (TF-IDF); unsupervised models (lexicon, k-means, GMM, NMF) use review text without labels. Category rules alone would waste that review signal. Seed-CV F1 is high but held-out recall on 60 kid-friendly restaurants is 40–45% (LR / SVC).
 - **Weather rules:** heat-index and wind-chill formulas match NWS charts within 1 °F; unsafe weather
-  (rain, snow or storm chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list;
-  the 7-day strip applies the same rules to each forecast day.
-- **Limitations:** small gold set, no human audit or user study, accessibility data only for Seattle.
+  (precip chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list
+  (correctness check: top-10 indoor 40% → 100%). The 7-day card applies the same rules per day.
+- **Independent audit & scenarios:** scripts `28`–`30` rebuild an audit of 150 held-out Seattle POIs
+  (hybrid exposure macro-F1 ≈ .54; age ≈ .19), a 14-scenario ranking benchmark (filters/weather beat
+  rating/distance baselines under an author rubric), and a 100-POI closure sample (≈24% permanently closed live).
+- **Limitations:** seed-CV F1 is an upper bound (circular); single-author audit/rubric; age mostly `mixed_age`;
+  family score unused in ranking; no parent user study; accessibility data only for Seattle.
 
-Reproduce the numbers with `python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py` and
-`python scripts/26_eda.py`.
+Reproduce the numbers with:
+`python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py`,
+`python scripts/26_eda.py`, then the review-driven suite
+`python scripts/28_sample_audit.py && python scripts/28_label_audit.py && python scripts/28_audit_eval.py`,
+`python scripts/29_scenario_eval.py`, and `python scripts/30_closure_sample.py`
+(outputs under `data/processed/ml/audit_*`, `scenario_*`, `closure_sample.*`, `count_reconciliation.json`).
 
 ## Course submission (`team162final.zip`)
 

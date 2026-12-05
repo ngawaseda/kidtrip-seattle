@@ -1,0 +1,151 @@
+gmap_id,name,categories,stratum,family_tier,exposure,age_0_3,age_4_6,age_7_12,age_13_17,age_single,notes
+0x5490152ca437d79b:0x6062d2940a7ec0f8,Moli Bento,Asian restaurant;Deli;Japanese restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab00bbf2803:0xe7b4ebaaf86b18ac,Cherry Street Coffee House,Coffee shop;Bagel shop;Breakfast restaurant;Espresso bar;Lunch restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490140b316d3947:0x6aba45034a2a4327,"Rooster's Espresso, Inc.",Espresso bar;Coffee shop,with_category_default,2,unknown,0,1,1,0,children,pass=full; tier=2
+0x5490152737e8e8ad:0xb31731a334f45a63,Zeeks Pizza,Pizza restaurant;Beer hall;Family restaurant;Pizza delivery;Pizza Takeout;Restaurant,with_category_default,2,mixed,0,1,1,1,mixed_age,pass=full; tier=2
+0x549015d4c917b607:0x6ae9c5d2f494539a,Spice Waala,Indian restaurant;Asian restaurant;Halal restaurant;Indian takeaway;Restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab2ff1d41db:0x444c584987fdbe52,Hard Rock Cafe,American restaurant,with_category_default,2,mixed,0,1,1,0,children,pass=full; tier=2
+0x549013dc0f463f49:0x2b2745091f6b4b6c,Brown Study Coffee Space,Coffee shop;Bubble tea store;Cafe,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54901459a6192055:0x5456e0789846f988,Ezell's Famous Chicken,American restaurant;Restaurant;Soul food restaurant,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54904032ccb37a03:0x77ddb6a0ca062c13,SODO Pizza,Pizza restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906abc558cd7e3:0x485ad7ed698c769a,663 Bistro,Cantonese restaurant;Barbecue restaurant;Chinese restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549015cc04d08c55:0x9ebd8e9d22b3df4c,Taco Bell,Fast food restaurant;Breakfast restaurant;Burrito restaurant;Lunch restaurant;Takeout Restaurant;Mexican restaurant;Restaurant;Taco restaurant;Tex-Mex restaurant;Vegetarian restaurant,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906ab18629269d:0xedaadeb56cffd544,Italian Family Pizza,Pizza restaurant,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906aa5465fc7b5:0x3b91552c23405a09,Planet Java Diner,Diner;American restaurant;Breakfast restaurant;Brunch restaurant;Fine dining restaurant;Traditional American restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906be35835f8e9:0xabaedb50f1673a71,The Barque Brontes Bakery Café,Cafe,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490150c7f825be9:0x8c07dbac393d30d3,How To Cook A Wolf - Madison Park,Restaurant,with_category_default,2,mixed,0,0,1,1,mixed_age,pass=full; tier=2
+0x5490154d0f760b21:0xd78b37d906062423,Local Coffee Spot (Formerly Cherry Street),Coffee shop;Bagel shop;Breakfast restaurant;Internet cafe;Lunch restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab33fcb060b:0x5e99a9453e488ed4,Pita Bite,Greek restaurant;European restaurant;Mediterranean restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906b18ff41bb07:0x587540628e45d1dd,Good Neighbor Cafe,Cafe;Ethiopian restaurant;Restaurant;Sandwich shop,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab173721467:0xe10c67797c80f858,Kigo Kitchen,Wok restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015c56c84a08d:0x8fec883a30263a6,Kimchi House,Korean restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549043de70834fd7:0x66c4fa9be43e3e1,Pho 99 Vietnamese Noodle House,Vietnamese restaurant;Noodle shop;Restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54901492a22b8a77:0xa5acdd25704e0baa,Starbucks,Cafe;Restaurant,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x549015033118192d:0x8f58b2e3cd3bacab,Kigo Kitchen,Asian fusion restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906abaaca56cd5:0x49fa2d9114dd9f5c,Pittsburgh Lunch & Superette,Catering food and drink supplier;Restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549011c4352aa6e5:0xe7449159ea04c84b,La boheme bakery,Coffee shop,with_category_default,2,unknown,0,1,1,0,children,pass=full; tier=2
+0x54906ab1ed0bfe07:0x1747428a1a34a8dc,Post Alley Pizza,Pizza restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906af3dd160427:0x8a080b3af4339a30,QED Coffee,Coffee shop,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906ab4a65be833:0x1189790ddf6f5499,Auntie Anne's Pretzels,Pretzel store;Bakery;Cafe;Restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490146019ce753f:0xf549b560d647f94f,OH! Bear Cafe & TeaHouse,Cafe,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549015b561180947:0x933b3031e3a0382a,Ballard Mandarin Chinese Restaurant,Chinese restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549015ace2a1dfc1:0xc05c4e038b9a982,Lighthouse Roasters,Coffee roasters;Coffee shop,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906ab3cb8fb7e1:0xf3a61c0c5726c496,Benaroya Hall,Performing arts theater,with_category_default,2,mixed,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906a8c00f47d89:0x25cb4a45d2f9b130,Burger King,Fast food restaurant,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x5490156d059bde49:0x720dc8f47db0ace4,The Halal Guys,Halal restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490416769bf9433:0x2c5ec72bd264357d,Starbucks,Coffee shop;Breakfast restaurant;Cafe;Coffee store;Espresso bar;Internet cafe,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x549015414c7db27f:0xd9d4d8eee855875,Cornish Playhouse,Performing arts theater,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54901536601a97a9:0x6470240b7a2f5f9e,Soup Daddy Soups,Fast food restaurant;Caterer,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490143b39cb3619:0x20958a091d6e6ba8,Caffe Vita,Coffee roasters;Coffee shop,with_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54901157614ca37d:0xdbafa484069ef881,Taco Del Mar - Northgate,Fast food restaurant;Mexican restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490427184d828f5:0x5c1e0589d1ecddbd,KFC,Chicken restaurant;Fast food restaurant,with_category_default,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x549016a2f1ab0e7d:0x319ec2dd789b4a22,Little Caesars Pizza,Pizza restaurant;Pizza Takeout,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54901580f596db61:0xe08c3623f558a52d,Luigis Pizza & Pasta,Pizza delivery,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490154ac155e335:0xbdd65d98692427b1,Juicy Cafe,Restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015465cf6f0ff:0xbe1abd39e287c116,Pantry By Plum Bistro,Vegan restaurant;Dessert shop;Juice shop;Lunch restaurant;Sandwich shop,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549015c6569e267d:0x148164861c3f258f,Gracia,Mexican restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906acc2cd0e951:0xb3174f84f8dfcd9f,Osteria la Spiga,Italian restaurant;Restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015cdb4a5d58b:0x5896fb9c77f65639,Benito's Chicago Eatery,Pizza restaurant;American restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490154538f43a01:0xb816c6ba8a133413,Plaza Garibaldi,Mexican restaurant,with_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54901512f046678f:0x3d6375145ad25dd5,Pasta & Co,Gourmet grocery store;Restaurant,with_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490113725640d7d:0xe92fce72518af2a0,Kiki Bakery,Bakery,with_category_default,3,unknown,0,0,1,1,mixed_age,pass=full; tier=3
+0x54906be1238f797b:0x2e6eda53c78e070d,Homegrown,Sandwich shop,without_category_default,2,unknown,0,1,1,0,children,pass=full; tier=2
+0x54906a9e3873f8bd:0x61d788774d165072,Showbox SoDo,Live music venue;Concert hall,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906b31da5b8b47:0xa56dc92b698c586c,Leschi North Moorage,Marina,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549015c6faacc60d:0x458bad9664349f57,Seattle Gymnastics Academy - Ballard,Gymnastics center,without_category_default,2,mixed,0,1,1,1,mixed_age,pass=full; tier=2
+0x5490179c8bac0607:0x8ba217f4847811f3,Andy Smith Christmas Trees,Christmas tree farm,without_category_default,2,outdoor,0,0,0,0,unknown,pass=full; tier=2
+0x5490152870c43c29:0x68cbd9c9e1a18f72,Volunteer Park Reservoir,Reservoir,without_category_default,2,outdoor,0,0,1,1,mixed_age,pass=full; tier=2
+0x5490148ae679b555:0x4615def8971b1d5b,Yunnie Bubble Tea,Bubble tea store;Tea house,without_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549014f37186cac9:0x1e9be41abd5e6464,GuoC100,Dessert shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54903fd62b5e7f83:0xba5763b94abbaf6d,Elliott Bay Marina,Marina,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549015c67826cd8b:0x77805f411fc79ba0,Salt & Straw,Ice cream shop,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54901556fa1f354b:0x84316a1a30c92b08,Mochinut South Lake Union,Donut shop,without_category_default,3,unknown,0,0,1,1,mixed_age,pass=full; tier=3
+0x5490154517e513bf:0x7096961112db785e,Metropolitan Deli and Cafe,Deli,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490142d22da994f:0xbe75c7e678736b69,Frankie & Jo's Ballard,Ice cream shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x5490422ab8c829a5:0x79d519a05a5288d3,Breaktime Deli & Cafe,Deli,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906b36003cb2a9:0xab5e2f6bc4ac3fbf,Medzo Gelato Bar,Ice cream shop;Dessert shop,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015fd6956d4f1:0x85a2993010e951b,Seattle's Giant Sequoia Tree,Historical landmark,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54906a82763941cd:0xe3f375e64fd22be4,Emerald City Trapeze Arts,Art center,without_category_default,3,mixed,0,1,1,0,children,pass=full; tier=3
+0x549013084fbf4cf7:0x5129f7c31da28125,Kite Hill,Mountain peak,without_category_default,2,outdoor,0,0,1,1,mixed_age,pass=full; tier=2
+0x54906ab54952f745:0xfd91bd83f5bbcb3a,Art Exhibit,Exhibit,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549015dce9dcf147:0x83b5edb18ed87210,Bird Alley,Bird watching area,without_category_default,2,unknown,0,1,1,0,children,pass=full; tier=2
+0x54906accfcd58f89:0xfbebe3cc4c31ccb9,Cal Anderson Tennis Courts,Tennis court,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549015d669e5d0d5:0x1929031cd8b26be9,Dont Yell At Me,Bubble tea store,without_category_default,2,unknown,0,1,1,0,children,pass=full; tier=2
+0x549015d2c1579949:0x28e771206279bb69,Scandinavian Specialties,Grocery store;Deli;Gourmet grocery store,without_category_default,2,indoor,0,0,1,1,mixed_age,pass=full; tier=2
+0x5490154c576492f5:0xd216fbf6f400dbb5,Puzzle Break - Room Escape & Team Games,Escape room center;Corporate entertainment service;Event venue,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015c65db6a8a5:0xf8a9893f8885d352,D'Ambrosio Gelato,Ice cream shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549013bf711b827f:0x48b8627fb82bfb8a,Burke Gilman Trail,Hiking area,without_category_default,2,outdoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x5490169aabdc2f2f:0xdbe840f9a33f39d4,Soundview NW Soccer Field,Soccer field;Soccer,without_category_default,3,outdoor,0,0,0,0,unknown,pass=full; tier=3
+0x54906b4079535ee7:0x49a16c57e74eea74,TP TEA 茶湯會,Bubble tea store,without_category_default,2,unknown,0,1,1,0,children,pass=full; tier=2
+0x5490152524b3acf7:0x99560256ea86a461,Lakeview Blvd Viewpoint,Vista point,without_category_default,3,outdoor,0,0,0,0,unknown,pass=full; tier=3
+0x549014dd48269a5f:0x1d039bc7effcb695,Montlake Playfield Tennis Courts (2),Tennis court,without_category_default,3,outdoor,0,0,0,0,unknown,pass=full; tier=3
+0x549015d96343fa05:0x1f8cc57b063c5237,South Beach Trail,Hiking area,without_category_default,2,outdoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906ab5d67dcf01:0xc81e2ceea578f11a,Han's Deli & Grocery,Grocery store;Deli,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54901509385f74c1:0x3a6bc567834c4dfc,David Rodgers Tennis Courts,Tennis court,without_category_default,3,mixed,0,0,0,0,unknown,pass=full; tier=3
+0x549015449d6bced1:0x13dfd08ada7deb16,Seattle Hospitality Group,Holding company;Bus company;Bus tour agency;Event management company;Hotel,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54901507139a7683:0x9f5c750aa7d2654c,Custom Smoothie,Juice shop;Health food store;Vitamin & supplements store,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54901543c5aa039d:0x7bd55f02d1c9f790,The Other Coast Cafe,Sandwich shop,without_category_default,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab4ca27ef19:0xa6f3d98f1844a2ff,Sugarfina at Nordstrom,Candy store;Chocolate shop;Confectionery;Corporate gift supplier;Gift shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549041eb9d4a6389:0x418ce6fc27039866,Maruta Japanese Market & Deli,Deli,without_category_default,2,mixed,0,0,0,0,unknown,pass=full; tier=2
+0x5490152e70ecfadd:0x53e8d3eb7eda269,Menchie's Frozen Yogurt,Frozen yogurt shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549014b5b6f3b0c5:0xf4d723838552f7cc,Madison Park Tennis Courts,Tennis court,without_category_default,2,outdoor,0,0,1,1,mixed_age,pass=full; tier=2
+0x5490153c059e9caf:0x41da1c90f9c3c7cf,Kenmore Air - Lake Union,Airline;Sightseeing tour agency;Tour agency;Whale watching tour agency,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549015f360f9864b:0xaccffafcbf34ff43,Chapel - Ft. Lawton Historic District,Historical landmark,without_category_default,2,outdoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906bac1882159d:0x5c4e020e9c7158ad,trübistro,Bistro,without_category_default,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490154a88da1b47:0x62d6a0f6cc7efdd7,Nyc Deli,Deli;Sandwich shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54904138957d8abb:0x6b7b529e0094ae25,Tang Foodmart,Deli,without_category_default,2,mixed,0,0,0,0,unknown,pass=full; tier=2
+0x549015aafe596373:0x8fbe6f1ed6fbcd74,Power House,Art center;Art,without_category_default,3,mixed,0,0,0,0,unknown,pass=full; tier=3
+0x5490153b95a132ad:0x173b08c2a2617b05,Emerald City Pirates,Boat tour agency,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x5490418e2108414b:0x4756fcc8d7d6fd72,9th and Hennepin Donuts,Donut shop,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54906ab0f9e32805:0xb7c8d6da69c0417c,Marion Court Food Court,Food court,without_category_default,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x5490418081839e4f:0x150fe2a14c312773,Full circle farm,Farm,without_category_default,2,outdoor,0,0,0,0,unknown,pass=full; tier=2
+0x549014468705e011:0xe60187eac2ca6fcd,Green Lake Aqua Theater,Historical landmark,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549014ed44cb910d:0x5f7e1a3d97a7a024,Drumheller Fountain,Fountain;Tourist attraction,rule_model_disagree,2,mixed,0,1,1,0,children,pass=full; tier=2
+0x54906aae2309c60f:0x8694a18647002616,The Frankfurter,Hot dog stand;American restaurant;Fast food restaurant;Hot dog restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490151324ea37bf:0x34fe40f4b87cdcbc,emmer&rye,Restaurant;American restaurant;Brunch restaurant;Fine dining restaurant;Organic restaurant,rule_model_disagree,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549041251e7d3a61:0x7917b5831d0f0626,The Missing Piece,Cafe;Coffee shop;Game store,rule_model_disagree,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x549015c5aebbc0ff:0xf32b7cb29a008976,Toast Ballard,Cafe;Restaurant,rule_model_disagree,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906b6ca4ef2003:0xbe6e10f0e8c3d3dc,Tacos Chukis,Restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54904066f07bffa1:0x14b7bb856e895d5e,Freshy's,Coffee shop,rule_model_disagree,2,unknown,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906abdca40b047:0x11ea097e0297d297,Tsue Chong - Retail Store,Bakery;Grocery store,rule_model_disagree,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x549014f35c33f1ef:0xe66019b273c48ceb,the BoB,Korean restaurant;Korean beef restaurant;Korean rib restaurant;Traditional restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549015766270123d:0xdb8fdd9af65e7d04,Interbay P-Patch Community Garden,Community garden;Garden,rule_model_disagree,2,outdoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x5490154c4d40c62b:0x8a1a4e49f3bdff00,The Bear and the Bee,Sandwich shop;Restaurant,rule_model_disagree,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54904380f1b1dac7:0x7b42d4b4aa80d412,Little Pat's Place,American restaurant;Restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906a94846179ef:0xaaa0ff71842ffb87,San Fernando Roasted Peruvian Chicken,Peruvian restaurant;Restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54901500d19d4ae3:0xc819449f3aebd0d6,Agrodolce,Southern Italian restaurant;Brunch restaurant;Italian restaurant;Lunch restaurant;Pasta shop,rule_model_disagree,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906ab3c7cb41a3:0xa107d9b690545514,Honor Coffee and Tea,Coffee shop,rule_model_disagree,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54906a05b3ab8a4d:0x42d5758b7e7f804f,Tin Umbrella Coffee,Coffee shop;Cafe,rule_model_disagree,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906abcf0ad91d5:0xa240f25e482cc910,Phở Hòa + Jazen Tea - Weller,Vietnamese restaurant;Bubble tea store;Noodle shop;Pho restaurant;Southeast Asian restaurant;Tea house,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490142185eff3d7:0xc718e507c1336d65,Candere Cruising,Tour operator;Boat tour agency;Sightseeing tour agency;Tour agency;Tourist attraction,rule_model_disagree,2,unknown,0,0,1,1,mixed_age,pass=full; tier=2
+0x54906abb3e903ab5:0xc46a024d608a5a35,Salumi,Italian restaurant;Deli;Meat products;Restaurant;Sandwich shop,rule_model_disagree,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54901392459bc715:0x35abb724637eeb84,Wedgwood Broiler,Steak house,rule_model_disagree,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54901517dc917c89:0xace4a26d71cc9d30,SUBWAY,Sandwich shop;Caterer;Fast food restaurant;Restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab483280faf:0x2d96fcc2661aef14,Nordstrom Ebar Artisan Coffee,Coffee shop,rule_model_disagree,3,mixed,0,0,0,0,unknown,pass=full; tier=3
+0x549015497767e769:0x13c84429f4a9ca40,The Hurricane Cafe,Cafe;Food and drink;Restaurant,rule_model_disagree,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549040fed3a180c1:0xf53347e5712a3c78,MOD Pizza,Pizza restaurant;Restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906aae223d6325:0x15bed440fd7877ba,Seattle Bicycle Tours,Sightseeing tour agency;Bicycle rental service;Tour operator,rule_model_disagree,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54901543909f3435:0xcb0301e450b13542,Pung Kang Noodle Place,Thai restaurant,rule_model_disagree,2,mixed,0,1,1,0,children,pass=full; tier=2
+0x5490159756087dbd:0xfcc69e989ac50f1e,Nana’s Green Tea,Japanese sweets restaurant;Ice cream shop;Authentic Japanese restaurant;Japanese curry restaurant;Japanese restaurant;Tea house,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549040f7c9c75331:0xde38b4d2f9be8132,Firefly Café and Creperie,Cafe;Crêperie;Takeout Restaurant,rule_model_disagree,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54906b3831aff98f:0xde40dfdf8f492e65,Trophy Pizza,Pizza restaurant,rule_model_disagree,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab2fe9acb81:0xeffe55f16dc9bbcc,Starbucks,Coffee shop;Breakfast restaurant;Cafe;Coffee store;Espresso bar;Internet cafe,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54901417c13ce833:0xc2a67fb25b034322,Pho Thân Brothers,Vietnamese restaurant,restaurant_cafe,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x54905cd3a5a3038b:0x70b8e7fb9d72c2b6,Bagels Etc,Vegetarian cafe and deli;Restaurant,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906acc3373f9d7:0x1627e2ed249210c6,Cupcake Royale,Cupcake shop;Bakery;Cafe;Coffee shop;Dessert shop;Ice cream shop,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906ace878ee0a3:0x64990bce6bbb789d,Wicked Good Grinders,Caterer;American restaurant;Restaurant,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015f3cb9ff249:0x8a4c1f51718b2891,Bakery Honore,Bakery;Cafe,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x54906b7a1be2dfcf:0x5a61197a3d89e0aa,PHO 4 YOU,Restaurant,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab23ecafac7:0xe093093d1562e9ec,Fonté Café - Seattle,Coffee shop;Breakfast restaurant;European restaurant,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549015c663eb3711:0x29ebaa696c119a36,Caffe Umbria,Cafe,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906ab36e7372ff:0x9f6b67e27e7748cb,Fresh Table Cafe,Cafe;Restaurant,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549011599ad9421d:0x923c90593ace95e9,Bark Espresso,Cafe,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54906adc1d3e88c7:0x87a59ff485cebc38,Agelgil Ethiopia Restaurant,Ethiopian restaurant,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54901543c0aee62d:0x2d0a7df72e31cea4,Pagliacci Pizza,Pizza restaurant;Caterer;Pizza delivery;Pizza Takeout,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x5490145337df6f8b:0xd376fd7787eaa78b,Suga,Japanese restaurant,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x5490148585ac7723:0x40362c55b97cc833,Subway,Sandwich shop;Caterer;Fast food restaurant;Takeout Restaurant;Restaurant,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x54901451540f3799:0x152d1d1fdeff725,Tutta Bella Neapolitan Pizzeria - Wallingford,Pizza restaurant;Italian restaurant,restaurant_cafe,2,indoor,0,1,1,1,mixed_age,pass=full; tier=2
+0x549015ec8bbabd49:0x1091f7ac830dd4e6,Daniel’s Broiler - Downtown,Restaurant,restaurant_cafe,3,indoor,1,1,1,1,mixed_age,pass=full; tier=3
+0x549041ce7e8d572f:0x6ed7014eb6534938,Costco Bakery,Bakery,restaurant_cafe,3,unknown,0,0,0,0,unknown,pass=full; tier=3
+0x54906ab06e86ec95:0x8712d629b1055996,Poke Bar,Hawaiian restaurant;Asian fusion restaurant;Fast food restaurant,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2
+0x549043e709a9cfed:0x4a62cc0709a7c029,White Center Pizza & Spaghetti House,Pizza restaurant;Italian restaurant;Sandwich shop,restaurant_cafe,2,indoor,0,1,1,0,children,pass=full; tier=2

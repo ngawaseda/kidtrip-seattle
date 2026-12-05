@@ -1,0 +1,13 @@
+{
+  "seed": 6242,
+  "n": 150,
+  "strata": {
+    "with_category_default": 50,
+    "without_category_default": 50,
+    "rule_model_disagree": 30,
+    "restaurant_cafe": 20
+  },
+  "n_excluded_seeds": 7979,
+  "n_pool": 3954,
+  "note": "Evidence only; cascade predictions deliberately omitted for blind labeling."
+}
