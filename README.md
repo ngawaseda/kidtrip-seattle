@@ -67,15 +67,16 @@ Scripts are numbered in run order; each docstring lists its inputs and outputs.
 
 **Relevant-category filter (applied once).** `scripts/23_build_relevant_dataset.py` keeps only POIs
 with at least one category in `data/processed/explorer/relevant_categories.tsv` (core attractions +
-all dining; 34,885 of 121,304 WA businesses) and writes the result to `data/processed/relevant/`
-(`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered `seed_*.csv`). Only that filtered
-dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read it directly — retraining never
-re-filters. Re-run `23` only if `relevant_categories.tsv` or the full extracts change (the full
-extracts stay local). Pass `--all-categories` to `18` to use the full local extracts instead.
+all dining; 34,986 of 121,304 WA businesses after keeping three gold taprooms) and writes the
+result to `data/processed/relevant/` (`Seattle_WA.json.gz`, `Outside_Seattle_WA.json.gz`, filtered
+`seed_*.csv`). Only that filtered dataset is pushed to GitHub, and `08`, `14`, `18`, `19`, `21` read
+it directly — retraining never re-filters. Re-run `23` only if `relevant_categories.tsv` or the full
+extracts change (the full extracts stay local). Pass `--all-categories` to `18` to use the full
+local extracts instead.
 
 **Review text as ML features (all reviews).** `scripts/24_build_review_text.py` streams the raw review dump
 twice (~4 min): it fits a 6,000-term unigram + bigram vocabulary, then turns **every** text review of every
-relevant POI (4.12M reviews, 34,225 of 34,885 POIs) into term counts summed per business, plus review-keyword
+relevant POI (4.12M reviews, 34,225 of 34,986 POIs) into term counts summed per business, plus review-keyword
 hit counts (indoor/outdoor, age bands, seasons). Nothing is truncated or sampled for modeling. The output is
 `data/processed/relevant/review_bow.npz` (~32 MB), `review_vocab.json` and `review_stats.parquet`
 (committed); `scripts/review_features.py` exposes it as a TF-IDF block (`ReviewTfidf`) next to the
@@ -288,13 +289,17 @@ Full write-up: [`docs/report/team162report.pdf`](docs/report/team162report.pdf) 
   (precip chance ≥ 50%, heat index ≥ 90 °F, wind chill ≤ 20 °F) moves indoor POIs to the top of the list
   (correctness check: top-10 indoor 40% → 100%). The 7-day card applies the same rules per day.
 - **Independent audit & scenarios:** scripts `28`–`30` rebuild an audit of 150 held-out Seattle POIs
-  (hybrid exposure macro-F1 ≈ .54; age ≈ .18), a 14-scenario ranking benchmark (filters/weather beat
-  rating/distance baselines under an author rubric), and a 100-POI closure sample (≈23% permanently closed live).
+  (hybrid exposure macro-F1 ≈ .54; age ≈ .19), a 14-scenario ranking benchmark (filters/weather beat
+  rating/distance baselines under an author rubric), and a 100-POI closure sample (≈24% permanently closed live).
 - **Limitations:** seed-CV F1 is an upper bound (circular); single-author audit/rubric; age mostly `mixed_age`;
   family score unused in ranking; no parent user study; accessibility data only for Seattle.
 
-Reproduce the numbers with `python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py` and
-`python scripts/26_eda.py`.
+Reproduce the numbers with:
+`python scripts/21_evaluate_labels.py`, `python scripts/22_evaluate_app.py`,
+`python scripts/26_eda.py`, then the review-driven suite
+`python scripts/28_sample_audit.py && python scripts/28_label_audit.py && python scripts/28_audit_eval.py`,
+`python scripts/29_scenario_eval.py`, and `python scripts/30_closure_sample.py`
+(outputs under `data/processed/ml/audit_*`, `scenario_*`, `closure_sample.*`, `count_reconciliation.json`).
 
 ## Course submission (`team162final.zip`)
 

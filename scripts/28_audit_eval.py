@@ -329,10 +329,54 @@ def main() -> None:
             )
         results["threshold_sweep"][task] = sweep
 
-    # Family-friendliness note: hard-set restaurants in audit.
+    # Family-friendliness models on audited supporting / family venues (tier 2–3).
     hard = df[df["family_tier"].isin([2, 3])]
     results["family_tier_distribution"] = df["family_tier"].value_counts().sort_index().to_dict()
     results["n_tier23"] = int(len(hard))
+    fam_path = ML / "predictions.csv"
+    if fam_path.exists():
+        fam = pd.read_csv(fam_path)
+        cols = [
+            c
+            for c in (
+                "gmap_id",
+                "lexicon_score",
+                "sup_logit_pred",
+                "sup_logit_score",
+                "sup_svc_pred",
+                "sup_svc_score",
+                "unsup_kmeans_k8_mapped",
+            )
+            if c in fam.columns
+        ]
+        merged = df.merge(fam[cols], on="gmap_id", how="left")
+        amb = merged[merged["family_tier"].isin([2, 3])]
+        unsuit = merged[merged["family_tier"] == 4]
+
+        def _rate(frame: pd.DataFrame, pred_col: str) -> float | None:
+            if pred_col not in frame.columns or frame.empty:
+                return None
+            s = frame[pred_col].dropna()
+            if s.empty:
+                return None
+            return round(float((s.astype(float) > 0).mean() if s.dtype != object else (s == 1).mean()), 4)
+
+        results["family_models_on_audit"] = {
+            "n_tier23_matched": int(amb["sup_logit_score"].notna().sum()) if "sup_logit_score" in amb else 0,
+            "n_tier4_matched": int(unsuit["sup_logit_score"].notna().sum()) if "sup_logit_score" in unsuit else 0,
+            "tier23_mean_logit_score": None
+            if "sup_logit_score" not in amb or amb["sup_logit_score"].dropna().empty
+            else round(float(amb["sup_logit_score"].mean()), 4),
+            "tier23_positive_rate_logit": _rate(amb, "sup_logit_pred"),
+            "tier23_positive_rate_svc": _rate(amb, "sup_svc_pred"),
+            "tier23_positive_rate_lexicon": _rate(amb, "lexicon_score")
+            if "lexicon_score" in amb
+            else None,
+            "tier4_positive_rate_logit": _rate(unsuit, "sup_logit_pred"),
+            "note": "Family models scored on audit tiers; not used in ranking today.",
+        }
+    else:
+        results["family_models_on_audit"] = {"note": "predictions.csv missing"}
 
     # Self-agreement from meta.
     meta_path = ML / "audit_labels_meta.json"
@@ -348,7 +392,13 @@ def main() -> None:
 def render_md(R: dict) -> str:
     lines = ["# Independent audit evaluation", "", f"n = {R['n_audit']}", ""]
     if R.get("self_agreement"):
-        lines += ["## Self-agreement (n=30, reviews-ablated second pass)", "```", json.dumps(R["self_agreement"], indent=2), "```", ""]
+        lines += [
+            "## Self-agreement (n=30, same-day name+categories-only second pass)",
+            "```",
+            json.dumps(R["self_agreement"], indent=2),
+            "```",
+            "",
+        ]
     for task, block in R.get("tasks", {}).items():
         lines.append(f"## {task} (n_scored={block['n_scored']}, dropped_unknown={block['n_dropped_unknown']})")
         lines.append("")
@@ -386,6 +436,16 @@ def render_md(R: dict) -> str:
                 f"| {row['threshold']} | {row['coverage']} | {row['accuracy_given_prediction']} | {row['macro_f1_given_prediction']} |"
             )
         lines.append("")
+    fam = R.get("family_models_on_audit") or {}
+    if fam:
+        lines += [
+            "## Family-friendliness models on audit tiers",
+            "",
+            "```",
+            json.dumps(fam, indent=2),
+            "```",
+            "",
+        ]
     return "\n".join(lines)
 
 

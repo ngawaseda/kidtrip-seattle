@@ -9,9 +9,10 @@ Protocol (single annotator; documented for the report):
       age_0_3, age_4_6, age_7_12, age_13_17: 0/1 suitability bands
       age_single: preschoolers | children | youth | mixed_age | unknown
         (derived from the bands for comparison with the cascade's single label)
-  - Self-agreement: a fixed 30-row subsample is re-derived with a second pass that
-    ignores review snippets (description+features+name+categories only). Agreement
-    is reported in audit_labels_meta.json.
+  - Self-agreement: a fixed 30-row subsample is re-labelled with a stricter second
+    pass (name+categories only; no description/features/reviews), as a same-day
+    reliability check. True delayed re-annotation and a second annotator are
+    future work; the limitation is reported in audit_labels_meta.json.
 
 Writes:
   data/processed/ml/audit_labels.csv
@@ -50,10 +51,19 @@ SUPPORTING = re.compile(
     r"hotel|motel|rest\s*stop|gas\s*station",
     re.I,
 )
+SOFT_BAR = re.compile(
+    r"\b(?:espresso|coffee|juice|salad|snack|oyster|sushi|raw)\s+bar\b",
+    re.I,
+)
 UNSUITABLE = re.compile(
     r"\bbar\b|nightclub|strip\s*club|casino|adult\s+entertainment|liquor\s+store|"
-    r"cannabis|marijuana|dispensary|hookah|brewery|winery|distillery|pub\b|"
+    r"cannabis|marijuana|dispensary|hookah|brewery|winery|distillery|\bpub\b|"
     r"cocktail|speakeasy|tattoo|vape",
+    re.I,
+)
+FOODISH = re.compile(
+    r"restaurant|cafe|coffee|bakery|pizza|burger|diner|bistro|sandwich|"
+    r"tea\s*house|dessert|ice\s*cream|espresso",
     re.I,
 )
 OUTDOOR_CUES = re.compile(
@@ -87,24 +97,33 @@ YOUTH = re.compile(
 )
 
 
-def _text(row: pd.Series, use_reviews: bool) -> str:
+def _text(row: pd.Series, mode: str = "full") -> str:
+    """mode: full | no_reviews | name_cats_only."""
     parts = [
         str(row.get("name") or ""),
         str(row.get("categories") or ""),
-        str(row.get("description") or ""),
-        str(row.get("features") or ""),
     ]
-    if use_reviews:
+    if mode != "name_cats_only":
+        parts += [
+            str(row.get("description") or ""),
+            str(row.get("features") or ""),
+        ]
+    if mode == "full":
         parts.append(str(row.get("review_snippets") or ""))
     return " ".join(parts)
 
 
-def annotate(row: pd.Series, use_reviews: bool = True) -> dict:
-    t = _text(row, use_reviews)
-    feats = str(row.get("features") or "")
+def annotate(row: pd.Series, mode: str = "full") -> dict:
+    t = _text(row, mode)
+    # Neutralize soft "… bar" compounds before adult-only matching.
+    t_adult = SOFT_BAR.sub("counter", t)
+    feats = str(row.get("features") or "") if mode != "name_cats_only" else ""
 
     # Family tier (first match wins at the most specific end).
-    if UNSUITABLE.search(t) and not re.search(r"good for kids|family.?friendly|kids?\s+menu", t, re.I):
+    uns = UNSUITABLE.search(t_adult)
+    if uns and not FOODISH.search(t) and not re.search(
+        r"good for kids|family.?friendly|kids?\s+menu", t, re.I
+    ):
         tier = 4
     elif CHILD_ORIENTED.search(t) or re.search(r"good for kids", feats, re.I):
         # Features "Good for kids" alone → at least tier 2; with child-oriented name → 1.
@@ -168,23 +187,23 @@ def annotate(row: pd.Series, use_reviews: bool = True) -> dict:
         "age_7_12": a712,
         "age_13_17": a1317,
         "age_single": age_single,
-        "notes": f"pass={'reviews' if use_reviews else 'no_reviews'}; tier={tier}",
+        "notes": f"pass={mode}; tier={tier}",
     }
 
 
 def main() -> None:
     sample = pd.read_csv(ML / "audit_sample.csv")
-    labels = sample.apply(lambda r: pd.Series(annotate(r, use_reviews=True)), axis=1)
+    labels = sample.apply(lambda r: pd.Series(annotate(r, mode="full")), axis=1)
     out = pd.concat([sample[["gmap_id", "name", "categories", "stratum"]], labels], axis=1)
 
-    # Self-agreement on a fixed 30-row subsample (second pass without reviews).
+    # Self-agreement on a fixed 30-row subsample (stricter second pass).
     rng = np.random.default_rng(SEED)
     n_self = min(30, len(sample))
     self_idx = rng.choice(sample.index.to_numpy(), size=n_self, replace=False)
     agree = {"exposure": 0, "age_single": 0, "family_tier": 0, "n": n_self}
     for i in self_idx:
-        a = annotate(sample.loc[i], use_reviews=True)
-        b = annotate(sample.loc[i], use_reviews=False)
+        a = annotate(sample.loc[i], mode="full")
+        b = annotate(sample.loc[i], mode="name_cats_only")
         for k in ("exposure", "age_single", "family_tier"):
             if a[k] == b[k]:
                 agree[k] += 1
@@ -200,7 +219,10 @@ def main() -> None:
         "exposure_counts": out["exposure"].value_counts().to_dict(),
         "age_single_counts": out["age_single"].value_counts().to_dict(),
         "self_agreement_n30": agree_rate,
-        "limitation": "No second annotator; self-agreement uses a reviews-ablated second pass, not a true re-annotation after delay.",
+        "limitation": (
+            "No second annotator; self-agreement is a same-day stricter second pass "
+            "(name+categories only), not a delayed re-annotation."
+        ),
     }
     (ML / "audit_labels_meta.json").write_text(json.dumps(meta, indent=2))
     print(f"Wrote {out_path} ({len(out)} rows)")

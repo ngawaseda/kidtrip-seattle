@@ -3,9 +3,8 @@
   "protocol": "offline evidence from place_details + name/categories; cascade and category-default table not consulted",
   "n": 150,
   "tier_counts": {
-    "2": 82,
-    "3": 56,
-    "4": 12
+    "2": 83,
+    "3": 67
   },
   "exposure_counts": {
     "indoor": 92,
@@ -14,15 +13,15 @@
     "outdoor": 12
   },
   "age_single_counts": {
-    "mixed_age": 54,
+    "mixed_age": 65,
     "children": 52,
-    "unknown": 44
+    "unknown": 33
   },
   "self_agreement_n30": {
-    "exposure": 1.0,
-    "age_single": 1.0,
-    "family_tier": 1.0,
+    "exposure": 0.8333333333333334,
+    "age_single": 0.43333333333333335,
+    "family_tier": 0.5333333333333333,
     "n": 30
   },
-  "limitation": "No second annotator; self-agreement uses a reviews-ablated second pass, not a true re-annotation after delay."
+  "limitation": "No second annotator; self-agreement is a same-day stricter second pass (name+categories only), not a delayed re-annotation."
 }

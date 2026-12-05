@@ -18,7 +18,7 @@ places rise to the top when it rains, the heat index is >= 90 F or the wind chil
 <= 20 F (pediatric guidance).
 
 The package contains (a) the explorer, with the prebuilt catalogue and frontend so it runs
-immediately, and (b) the numbered data/ML pipeline (scripts/01 ... 27) that produced the
+immediately, and (b) the numbered data/ML pipeline (scripts/01 ... 30) that produced the
 catalogue, plus the evaluation scripts behind the report. See DOC/team162report.pdf.
 
 INSTALLATION
@@ -52,6 +52,9 @@ Reproduce the evaluation (needs only the shipped data):
   pip install -r requirements.txt
   python scripts/21_evaluate_labels.py     # label-source comparison, landmark + adult audits
   python scripts/22_evaluate_app.py        # weather formulas/rules, ranking, API latency
+  python scripts/28_sample_audit.py && python scripts/28_label_audit.py && python scripts/28_audit_eval.py
+  python scripts/29_scenario_eval.py       # scenario ranking benchmark
+  python scripts/30_closure_sample.py      # 100-POI closure / staleness sample
 
 Rebuild the catalogue from the raw Google Local dump (multi-GB download; see README.md):
   bash scripts/01_download_google_local.sh

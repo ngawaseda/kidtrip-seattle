@@ -145,7 +145,7 @@ Kid lists, dining list & \hl{scrape}, team CSV & $\sim$300 places, 96 restaurant
 \kblock{Exploring the data first (EDA)}{
 \textbf{(a) Most of the dump is not leisure}\\[1mm]
 \begin{tikzpicture}[x=\ux,y=\ux]
-\foreach \fy/\fw/\flx/\flab/\fcol in {2.8/26/0.3/{121,304 WA places}/klgrey, 1.4/7.4/7.9/{34,885 family-relevant (29\%)}/kgold!60, 0/6.8/7.3/{32,106 in the catalogue}/kgold} {
+\foreach \fy/\fw/\flx/\flab/\fcol in {2.8/26/0.3/{121,304 WA places}/klgrey, 1.4/7.4/7.9/{34,986 family-relevant (29\%)}/kgold!60, 0/6.8/7.3/{32,106 in the catalogue}/kgold} {
   \fill[\fcol] (0,\fy) rectangle ++(\fw,1.3);
   \node[anchor=west, font=\normalsize\bfseries, text=black, inner sep=0pt] at (\flx,\fy+0.65) {\flab};
 }
@@ -297,7 +297,7 @@ Linear SVM & \textbf{.996} & \textbf{.991} & \textbf{.994} & \textbf{.998} & \te
 \vspace{2mm}
 \begin{bul}
 \item \textbf{Supervised word models classify family-friendliness best;} filtering to relevant places first mattered as much as the model.
-\item \hlo{Limits:} seed F1 is circular; independent audit exposure F1 .54 / age .18; age mostly \emph{mixed}; 23\% closed in a live sample; no parent study.
+\item \hlo{Limits:} seed F1 is circular; independent audit exposure F1 .54 / age .19; age mostly \emph{mixed}; 24\% closed in a live sample; no parent study.
 \end{bul}
 \vspace{1mm}
 {\bfseries References}\\

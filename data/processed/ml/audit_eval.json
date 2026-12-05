@@ -286,18 +286,18 @@
       }
     },
     "age_group": {
-      "n_scored": 106,
-      "n_dropped_unknown": 44,
+      "n_scored": 117,
+      "n_dropped_unknown": 33,
       "A_category_only": {
-        "n": 106,
-        "coverage": 0.7925,
-        "accuracy_given_prediction": 0.4762,
-        "macro_f1_given_prediction": 0.1613,
-        "macro_f1_abstain_as_error": 0.1449,
-        "macro_f1_bootstrap_mean": 0.1609,
+        "n": 117,
+        "coverage": 0.7863,
+        "accuracy_given_prediction": 0.5217,
+        "macro_f1_given_prediction": 0.1714,
+        "macro_f1_abstain_as_error": 0.1529,
+        "macro_f1_bootstrap_mean": 0.1712,
         "macro_f1_ci95": [
-          0.1348,
-          0.1842
+          0.1489,
+          0.1913
         ],
         "per_class": {
           "preschoolers": {
@@ -319,10 +319,10 @@
             "support": 0
           },
           "mixed_age": {
-            "precision": 0.47619047619047616,
+            "precision": 0.5217391304347826,
             "recall": 1.0,
-            "f1": 0.6451612903225806,
-            "support": 40
+            "f1": 0.6857142857142857,
+            "support": 48
           }
         },
         "confusion_matrix": {
@@ -355,13 +355,13 @@
               0,
               0,
               0,
-              40
+              48
             ]
           ]
         }
       },
       "B_keyword_only": {
-        "n": 106,
+        "n": 117,
         "coverage": 0.0,
         "accuracy_given_prediction": null,
         "macro_f1_given_prediction": null,
@@ -383,15 +383,15 @@
         }
       },
       "C_model_only": {
-        "n": 106,
+        "n": 117,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.4528,
-        "macro_f1_given_prediction": 0.1726,
-        "macro_f1_abstain_as_error": 0.1726,
-        "macro_f1_bootstrap_mean": 0.1713,
+        "accuracy_given_prediction": 0.4786,
+        "macro_f1_given_prediction": 0.1781,
+        "macro_f1_abstain_as_error": 0.1781,
+        "macro_f1_bootstrap_mean": 0.1776,
         "macro_f1_ci95": [
-          0.1444,
-          0.2025
+          0.1527,
+          0.2057
         ],
         "per_class": {
           "preschoolers": {
@@ -413,10 +413,10 @@
             "support": 0
           },
           "mixed_age": {
-            "precision": 0.5222222222222223,
-            "recall": 0.8703703703703703,
-            "f1": 0.6527777777777778,
-            "support": 54
+            "precision": 0.5612244897959183,
+            "recall": 0.8461538461538461,
+            "f1": 0.6748466257668712,
+            "support": 65
           }
         },
         "confusion_matrix": {
@@ -448,22 +448,22 @@
             [
               0,
               0,
-              7,
-              47
+              10,
+              55
             ]
           ]
         }
       },
       "H_hybrid_cascade": {
-        "n": 106,
+        "n": 117,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783,
-        "macro_f1_bootstrap_mean": 0.177,
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866,
+        "macro_f1_bootstrap_mean": 0.1859,
         "macro_f1_ci95": [
-          0.151,
-          0.2061
+          0.1627,
+          0.2151
         ],
         "per_class": {
           "preschoolers": {
@@ -485,10 +485,10 @@
             "support": 0
           },
           "mixed_age": {
-            "precision": 0.52,
-            "recall": 0.9629629629629629,
-            "f1": 0.6753246753246753,
-            "support": 54
+            "precision": 0.5636363636363636,
+            "recall": 0.9538461538461539,
+            "f1": 0.7085714285714285,
+            "support": 65
           }
         },
         "confusion_matrix": {
@@ -520,22 +520,22 @@
             [
               0,
               0,
-              2,
-              52
+              3,
+              62
             ]
           ]
         }
       },
       "H_stored_cascade": {
-        "n": 106,
+        "n": 117,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783,
-        "macro_f1_bootstrap_mean": 0.177,
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866,
+        "macro_f1_bootstrap_mean": 0.1859,
         "macro_f1_ci95": [
-          0.151,
-          0.2061
+          0.1627,
+          0.2151
         ],
         "per_class": {
           "preschoolers": {
@@ -557,10 +557,10 @@
             "support": 0
           },
           "mixed_age": {
-            "precision": 0.52,
-            "recall": 0.9629629629629629,
-            "f1": 0.6753246753246753,
-            "support": 54
+            "precision": 0.5636363636363636,
+            "recall": 0.9538461538461539,
+            "f1": 0.7085714285714285,
+            "support": 65
           }
         },
         "confusion_matrix": {
@@ -592,8 +592,8 @@
             [
               0,
               0,
-              2,
-              52
+              3,
+              62
             ]
           ]
         }
@@ -663,72 +663,81 @@
       {
         "threshold": 0.3,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.35,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.4,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.45,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.5,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.55,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.6,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       },
       {
         "threshold": 0.7,
         "coverage": 1.0,
-        "accuracy_given_prediction": 0.5,
-        "macro_f1_given_prediction": 0.1783,
-        "macro_f1_abstain_as_error": 0.1783
+        "accuracy_given_prediction": 0.5385,
+        "macro_f1_given_prediction": 0.1866,
+        "macro_f1_abstain_as_error": 0.1866
       }
     ]
   },
   "family_score_note": null,
   "family_tier_distribution": {
-    "2": 82,
-    "3": 56,
-    "4": 12
+    "2": 83,
+    "3": 67
   },
-  "n_tier23": 138,
+  "n_tier23": 150,
+  "family_models_on_audit": {
+    "n_tier23_matched": 149,
+    "n_tier4_matched": 0,
+    "tier23_mean_logit_score": 0.4857,
+    "tier23_positive_rate_logit": 0.4966,
+    "tier23_positive_rate_svc": 0.4631,
+    "tier23_positive_rate_lexicon": 0.4228,
+    "tier4_positive_rate_logit": null,
+    "note": "Family models scored on audit tiers; not used in ranking today."
+  },
   "self_agreement": {
-    "exposure": 1.0,
-    "age_single": 1.0,
-    "family_tier": 1.0,
+    "exposure": 0.8333333333333334,
+    "age_single": 0.43333333333333335,
+    "family_tier": 0.5333333333333333,
     "n": 30
   }
 }
